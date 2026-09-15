@@ -1,0 +1,442 @@
+<header class="navbar-wrapper" [class.is-scrolled]="isScrolled()">
+  <div class="shell nav-container">
+    <!-- Brand Logo -->
+    <a routerLink="/" class="brand-logo" (click)="closeMobileMenu()">
+      <!-- <div class="logo-badge"> -->
+        <!-- <svg viewBox="0 0 24 24" class="logo-icon" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+          <path d="M4.14 15h15.72"/>
+        </svg> -->
+        <img src="assets/images/kodaikanallogo.png" class="brand-logo-img" alt="Kodaikanal Adventure Tours">
+      <!-- </div> -->
+      <div class="brand-text">
+        <span class="brand-name">{{ translationService.text('KODAIKANAL', 'கொடைக்கானல்') }}</span>
+        <span class="brand-tag">{{ translationService.text('ADVENTURE TOURS', 'அட்வென்ச்சர் டூர்ஸ்') }}</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <nav class="desktop-nav">
+      <!-- Home -->
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">
+        {{ translationService.t('nav.home') }}
+      </a>
+
+      <!-- Tour Packages Dropdown with Sticky Mega Menu -->
+      <div 
+        class="nav-item dropdown-trigger" 
+        (mouseenter)="setDropdown('tours')" 
+        (mouseleave)="scheduleCloseDropdown()">
+        <a style="margin-top:8px;"
+          routerLink="/tours" 
+          routerLinkActive="active" 
+          class="nav-link dropdown-toggle" 
+          [class.active]="activeDropdown() === 'tours'"
+          (click)="closeDropdown()">
+          {{ translationService.t('nav.tourPackages') }}
+          <svg viewBox="0 0 24 24" class="chevron" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </a>
+
+        @if (activeDropdown() === 'tours') {
+          <div 
+            class="mega-menu mega-tours animate-fade-in"
+            (mouseenter)="cancelCloseDropdown()" 
+            (mouseleave)="scheduleCloseDropdown()">
+            <div class="mega-grid">
+              <div class="mega-links">
+                <span class="menu-label">{{ translationService.text('POPULAR CIRCUITS', 'பிரபலமான சுற்றுலாக்கள்') }}</span>
+                <a routerLink="/tours/full-day-local" (click)="closeDropdown()" class="mega-item">
+                  <div class="item-bullet"></div>
+                  <div>
+                    <strong>{{ translationService.text('Full Day Local Tour', 'முழு நாள் உள்ளூர் சுற்றுலா') }}</strong>
+                    <span>{{ translationService.text('12 Iconic Sightseeing Spots', '12 முக்கிய சுற்றுலா தலங்கள்') }}</span>
+                  </div>
+                </a>
+                <a routerLink="/tours/forest-tour" (click)="closeDropdown()" class="mega-item">
+                  <div class="item-bullet"></div>
+                  <div>
+                    <strong>{{ translationService.text('Forest Tour & Berijam Lake', 'காட்டு உலா & பெரிஜம் ஏரி') }}</strong>
+                    <span>{{ translationService.text('Deep Shola Eco-Zone E-Permit', 'சோலைக்காடு வனத்துறை அனுமதி') }}</span>
+                  </div>
+                </a>
+                <a routerLink="/tours/village-tour" (click)="closeDropdown()" class="mega-item">
+                  <div class="item-bullet"></div>
+                  <div>
+                    <strong>{{ translationService.text('Poombarai Village & Terraces', 'பூம்பாறை கிராமம் & படிமுறை நிலங்கள்') }}</strong>
+                    <span>{{ translationService.text('3000-Yr Step Farms & Sheep Lake', '3000 வருட பழமையான கிராமம் & ஏரி') }}</span>
+                  </div>
+                </a>
+                <a routerLink="/tours/honeymoon-tour" (click)="closeDropdown()" class="mega-item">
+                  <div class="item-bullet"></div>
+                  <div>
+                    <strong>{{ translationService.text('Honeymoon Romantic Special', 'ஹனிமூன் சிறப்பு சுற்றுலா') }}</strong>
+                    <span>{{ translationService.text('Shikara Boat, Mist & Chocolates', 'ஷிகாரா படகு, பனிமூட்டம் & சாக்லேட்') }}</span>
+                  </div>
+                </a>
+              </div>
+
+              <div class="mega-links">
+                <span class="menu-label">{{ translationService.text('THEMATIC & OUTSTATION', 'சிறப்பு & வெளிவட்டார சுற்றுலாக்கள்') }}</span>
+                <a routerLink="/tours/park-tours" (click)="closeDropdown()" class="mega-item">
+                  <div class="item-bullet"></div>
+                  <div>
+                    <strong>{{ translationService.text('Park & Botanical Tour', 'பூங்காக்கள் & தாவரவியல் சுற்றுலா') }}</strong>
+                    <span>{{ translationService.text('Bryant Park, Roses & Kurinji', 'பிரையண்ட் பார்க், ரோஜா & குறிஞ்சி') }}</span>
+                  </div>
+                </a>
+                <a routerLink="/tours/temples-tour" (click)="closeDropdown()" class="mega-item">
+                  <div class="item-bullet"></div>
+                  <div>
+                    <strong>{{ translationService.text('Temples & Heritage Tour', 'கோவில்கள் & ஆன்மீக சுற்றுலா') }}</strong>
+                    <span>{{ translationService.text('Kurinji Andavar & Bogar Shrines', 'குறிஞ்சி ஆண்டவர் & போகர் கோவில்') }}</span>
+                  </div>
+                </a>
+                <a routerLink="/tours/hills-tour" (click)="closeDropdown()" class="mega-item">
+                  <div class="item-bullet"></div>
+                  <div>
+                    <strong>{{ translationService.text('Kodaikanal - Ooty Hills Tour', 'கொடைக்கானல் - ஊட்டி சுற்றுலா') }}</strong>
+                    <span>{{ translationService.text('4N/5D Mysore & Bangalore Circuit', '4 இரவு / 5 பகல் மைசூர் & பெங்களூர்') }}</span>
+                  </div>
+                </a>
+                <a routerLink="/tours/kerala-tours" (click)="closeDropdown()" class="mega-item">
+                  <div class="item-bullet"></div>
+                  <div>
+                    <strong>{{ translationService.text('Kerala Munnar & Alleppey Tour', 'கேரளா மூணார் & ஆலப்புழா சுற்றுலா') }}</strong>
+                    <span>{{ translationService.text('5N/6D Thekkady & Houseboat Stay', '5 இரவு / 6 பகல் தேக்கடி & படகு வீடு') }}</span>
+                  </div>
+                </a>
+              </div>
+
+              <!-- Featured Preview Card -->
+              <div class="mega-preview">
+                <div class="preview-card">
+                  <img src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=400&q=80" alt="Berijam Forest" />
+                  <div class="preview-overlay">
+                    <span class="preview-tag">{{ translationService.text('FOREST PERMIT', 'வனத்துறை அனுமதி') }}</span>
+                    <h4>{{ translationService.text('Berijam Lake Safari', 'பெரிஜம் ஏரி சவாரி') }}</h4>
+                    <p>{{ translationService.text('Experience pristine shola silence & wildlife', 'அமைதியான சோலைக்காடுகள் & வனவிலங்குகள்') }}</p>
+                    <a routerLink="/tours/forest-tour" (click)="closeDropdown()" class="preview-btn">{{ translationService.text('View Package →', 'விவரம் பார்க்க →') }}</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Adventure Activities (Dropdown Removed as requested) -->
+      <a routerLink="/adventure" routerLinkActive="active" class="nav-link">
+        {{ translationService.t('nav.adventure') }}
+      </a>
+
+      <!-- Hotels & Stays Dropdown (Tent Stay added into Hotels dropdown) -->
+      <div 
+        class="nav-item dropdown-trigger" 
+        (mouseenter)="setDropdown('hotels')" 
+        (mouseleave)="scheduleCloseDropdown()">
+        <a style="margin-top: 8px;"
+          routerLink="/hotels" 
+          routerLinkActive="active" 
+          class="nav-link dropdown-toggle" 
+          [class.active]="activeDropdown() === 'hotels'"
+          (click)="closeDropdown()">
+          {{ translationService.t('nav.hotels') }}
+          <svg viewBox="0 0 24 24" class="chevron" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </a>
+
+        @if (activeDropdown() === 'hotels') {
+          <div 
+            class="dropdown-menu animate-fade-in"
+            (mouseenter)="cancelCloseDropdown()" 
+            (mouseleave)="scheduleCloseDropdown()">
+            <a routerLink="/hotels" (click)="closeDropdown()" class="dropdown-item">
+              <span class="icon">🏨</span>
+              <div>
+                <strong>{{ translationService.text('Curated Hotels & Resorts', 'ஹோட்டல்கள் & ரிசார்ட்கள்') }}</strong>
+                <span>{{ translationService.text('Valley-view suites, fireplace & cottages', 'பள்ளத்தாக்கு பார்வை, நெருப்பு & காட்டேஜ்கள்') }}</span>
+              </div>
+            </a>
+            <a routerLink="/tent-stay" (click)="closeDropdown()" class="dropdown-item">
+              <span class="icon">🏕</span>
+              <div>
+                <strong>{{ translationService.t('nav.tentStay') }}</strong>
+                <span>{{ translationService.text('Ridge camping, campfire, BBQ & stargazing', 'மலை உச்சி கேம்பிங், கேம்ப்ஃபையர் & விண்மீன் பார்வை') }}</span>
+              </div>
+            </a>
+            <!-- <a href="https://wa.me/919786443258?text=Hello%20Kodaikanal%20Adventure%20Tours,%20I%20want%20to%20book%20a%20Hotel%20/%20Cottage.%20Please%20share%20options%20and%20tariffs." target="_blank" (click)="closeDropdown()" class="dropdown-item wa-dropdown-item">
+              <span class="icon">💬</span>
+              <div>
+                <strong>{{ translationService.text('Book Hotel via WhatsApp', 'வாட்ஸ்அப் ஹோட்டல் முன்பதிவு') }}</strong>
+                <span>{{ translationService.text('Direct reservation & quick confirmation', 'நேரடி வாட்ஸ்அப் முன்பதிவு') }}</span>
+              </div>
+            </a>
+            <a href="https://wa.me/919786443258?text=Hello%20Kodaikanal%20Adventure%20Tours,%20I%20want%20to%20book%20a%20Tent%20Stay%20/%20Campfire%20package.%20Please%20share%20details." target="_blank" (click)="closeDropdown()" class="dropdown-item wa-dropdown-item">
+              <span class="icon">⛺</span>
+              <div>
+                <strong>{{ translationService.text('Book Tent via WhatsApp', 'வாட்ஸ்அப் கூடார முன்பதிவு') }}</strong>
+                <span>{{ translationService.text('Campfire, BBQ & stargazing slots', 'கேம்ப்ஃபையர் & கூடார இடங்கள்') }}</span>
+              </div>
+            </a> -->
+          </div>
+        }
+      </div>
+
+      <!-- Car/Taxi Dropdown with Sticky Menu -->
+      <div 
+        class="nav-item dropdown-trigger" 
+        (mouseenter)="setDropdown('taxi')" 
+        (mouseleave)="scheduleCloseDropdown()">
+        <a style="margin-top: 8px;"
+          routerLink="/car-taxi" 
+          routerLinkActive="active" 
+          class="nav-link dropdown-toggle" 
+          [class.active]="activeDropdown() === 'taxi'"
+          (click)="closeDropdown()">
+          {{ translationService.t('nav.carTaxi') }}
+          <svg viewBox="0 0 24 24" class="chevron" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </a>
+
+        @if (activeDropdown() === 'taxi') {
+          <div 
+            class="dropdown-menu taxi-dropdown animate-fade-in"
+            (mouseenter)="cancelCloseDropdown()" 
+            (mouseleave)="scheduleCloseDropdown()">
+            <a routerLink="/car-taxi" [queryParams]="{tab: 'sightseeing'}" (click)="closeDropdown()" class="dropdown-item">
+              <span class="icon">🚖</span>
+              <div>
+                <strong>{{ translationService.text('Sightseeing Tariff', 'சுற்றுலா டாக்சி கட்டணம்') }}</strong>
+                <span>{{ translationService.text('7-Points, 12-Points, Village Circuit', '7 இடங்கள், 12 இடங்கள், கிராம சுற்றுலா') }}</span>
+              </div>
+            </a>
+            <a routerLink="/car-taxi" [queryParams]="{tab: 'pickup'}" (click)="closeDropdown()" class="dropdown-item">
+              <span class="icon">🚉</span>
+              <div>
+                <strong>{{ translationService.text('Pickup & Drop Tariff', 'பிக்அப் & டிராப் கட்டணம்') }}</strong>
+                <span>{{ translationService.text('Madurai, Kodai Road, Dindigul, CBE', 'மதுரை, கொடை ரோடு, திண்டுக்கல், கோவை') }}</span>
+              </div>
+            </a>
+            <a routerLink="/car-taxi" [queryParams]="{tab: 'rental'}" (click)="closeDropdown()" class="dropdown-item">
+              <span class="icon">⏱</span>
+              <div>
+                <strong>{{ translationService.text('Day Rental Tariff', 'ஒரு நாள் வாடகை கட்டணம்') }}</strong>
+                <span>{{ translationService.text('4-Hr, 8-Hr & 12-Hr Packages', '4 மணி, 8 மணி & முழு நாள் பேக்கேஜ்') }}</span>
+              </div>
+            </a>
+            <a routerLink="/car-taxi" [queryParams]="{tab: 'bus'}" (click)="closeDropdown()" class="dropdown-item">
+              <span class="icon">🚌</span>
+              <div>
+                <strong>{{ translationService.text('Bus Ticket Booking', 'பஸ் டிக்கெட் முன்பதிவு') }}</strong>
+                <span>{{ translationService.text('Sleeper & Volvo Coach reservations', 'ஸ்லீப்பர் & வோல்வோ பஸ் முன்பதிவு') }}</span>
+              </div>
+            </a>
+          </div>
+        }
+      </div>
+
+      <!-- Booking Dropdown with Tours, Taxi, Hotels & Tent Stay -->
+      <div 
+        class="nav-item dropdown-trigger" 
+        (mouseenter)="setDropdown('booking')" 
+        (mouseleave)="scheduleCloseDropdown()">
+        <a style="margin-top: 8px;"
+          routerLink="/booking" 
+          routerLinkActive="active" 
+          class="nav-link dropdown-toggle" 
+          [class.active]="activeDropdown() === 'booking'"
+          (click)="closeDropdown()">
+          {{ translationService.t('nav.booking') }}
+          <svg viewBox="0 0 24 24" class="chevron" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </a>
+
+        @if (activeDropdown() === 'booking') {
+          <div 
+            class="dropdown-menu booking-dropdown animate-fade-in"
+            (mouseenter)="cancelCloseDropdown()" 
+            (mouseleave)="scheduleCloseDropdown()">
+            <a routerLink="/booking" (click)="closeDropdown()" class="dropdown-item">
+              <span class="icon">🏞</span>
+              <div>
+                <strong>{{ translationService.text('Tours Booking', 'சுற்றுலா முன்பதிவு') }}</strong>
+                <span>{{ translationService.text('Local & holiday packages, cottages & payment', 'உள்ளூர் சுற்றுலா, காட்டேஜ் & கட்டண முறை') }}</span>
+              </div>
+            </a>
+            <a routerLink="/taxi-booking" (click)="closeDropdown()" class="dropdown-item">
+              <span class="icon">🚖</span>
+              <div>
+                <strong>{{ translationService.text('Taxi Booking', 'டாக்சி முன்பதிவு') }}</strong>
+                <span>{{ translationService.text('Pickup, drop & outstation car reservation', 'பிக்அப், டிராப் & வெளியூர் டாக்சி முன்பதிவு') }}</span>
+              </div>
+            </a>
+            <!-- <a href="https://wa.me/919786443258?text=Hello%20Kodaikanal%20Adventure%20Tours,%20I%20want%20to%20book%20a%20Hotel%20/%20Resort%20/%20Cottage.%20Please%20share%20available%20options%20and%20tariffs." target="_blank" (click)="closeDropdown()" class="dropdown-item wa-dropdown-item">
+              <span class="icon">🏨</span>
+              <div>
+                <strong>{{ translationService.text('Hotel Booking (WhatsApp)', 'ஹோட்டல் முன்பதிவு (வாட்ஸ்அப்)') }}</strong>
+                <span>{{ translationService.text('Instant chat with hotel desk (+91 97864 43258)', 'உடனடி வாட்ஸ்அப் உதவி (+91 97864 43258)') }}</span>
+              </div>
+            </a>
+            <a href="https://wa.me/919786443258?text=Hello%20Kodaikanal%20Adventure%20Tours,%20I%20want%20to%20book%20a%20Tent%20Stay%20/%20Campfire%20experience.%20Please%20share%20available%20dates%20and%20packages." target="_blank" (click)="closeDropdown()" class="dropdown-item wa-dropdown-item">
+              <span class="icon">🏕</span>
+              <div>
+                <strong>{{ translationService.text('Tent Stay Booking (WhatsApp)', 'கூடார முன்பதிவு (வாட்ஸ்அப்)') }}</strong>
+                <span>{{ translationService.text('Camping, 3 meals & campfire reservation', 'கேம்பிங் & 3 வேளை உணவு பதிவு') }}</span>
+              </div>
+            </a> -->
+          </div>
+        }
+      </div>
+      <a routerLink="/planner" routerLinkActive="active" class="nav-link">
+        {{ translationService.t('nav.planner') }}
+      </a>
+      <a routerLink="/map" routerLinkActive="active" class="nav-link">
+        {{ translationService.t('nav.map') }}
+      </a>
+    </nav>
+
+    <!-- Right Utility Area: Language Switcher + Hamburger -->
+    <div class="nav-actions">
+      <!-- Bilingual Toggle -->
+      <button class="lang-switch-btn" (click)="translationService.toggleLanguage()" [title]="'Switch language'">
+        <span [class.active-lang]="!translationService.isTamil()">EN</span>
+        <span class="lang-sep">|</span>
+        <span [class.active-lang]="translationService.isTamil()">தமிழ்</span>
+      </button>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="hamburger-btn" (click)="toggleMobileMenu()" aria-label="Toggle Navigation">
+        <span class="bar" [class.open]="isMobileMenuOpen()"></span>
+        <span class="bar" [class.open]="isMobileMenuOpen()"></span>
+        <span class="bar" [class.open]="isMobileMenuOpen()"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Offcanvas Drawer -->
+  @if (isMobileMenuOpen()) {
+    <div class="mobile-drawer-backdrop" (click)="closeMobileMenu()"></div>
+    <div class="mobile-drawer animate-slide-in">
+      <div class="drawer-header">
+        <div class="drawer-brand">
+          <img src="assets/images/kodaikanallogo.png" class="brand-logo-img" alt="Kodaikanal Adventure Tours">
+          <div class="brand-text">
+            <span class="brand-name">{{ translationService.text('KODAIKANAL', 'கொடைக்கானல்') }}</span>
+            <span class="brand-tag">{{ translationService.text('ADVENTURE TOURS', 'அட்வென்ச்சர் டூர்ஸ்') }}</span>
+          </div>
+        </div>
+        <button class="drawer-close" (click)="closeMobileMenu()" aria-label="Close menu">✕</button>
+      </div>
+
+      <div class="drawer-content">
+        <!-- Language Switcher in Drawer -->
+        <div class="drawer-lang">
+          <button class="drawer-lang-btn" (click)="translationService.toggleLanguage()">
+            🌐 Language: <strong>{{ translationService.isTamil() ? 'தமிழ்' : 'English' }}</strong> (Tap to toggle)
+          </button>
+        </div>
+
+        <nav class="drawer-nav">
+          <a routerLink="/" (click)="closeMobileMenu()" class="drawer-link">
+            🏠 {{ translationService.t('nav.home') }}
+          </a>
+
+          <div class="drawer-accordion">
+            <button class="accordion-head" (click)="toggleDropdown('mobile-tours')">
+              <span>🏞 {{ translationService.t('nav.tourPackages') }}</span>
+              <span>{{ activeDropdown() === 'mobile-tours' ? '−' : '+' }}</span>
+            </button>
+            @if (activeDropdown() === 'mobile-tours') {
+              <div class="accordion-body">
+                <a routerLink="/tours" (click)="closeMobileMenu()">{{ translationService.text('All 8 Packages Overview', 'அனைத்து 8 தொகுப்புகள்') }}</a>
+                <a routerLink="/tours/full-day-local" (click)="closeMobileMenu()">{{ translationService.text('Full Day Local Tour (12 Pts)', 'முழு நாள் உள்ளூர் சுற்றுலா (12 இடங்கள்)') }}</a>
+                <a routerLink="/tours/forest-tour" (click)="closeMobileMenu()">{{ translationService.text('Forest Tour & Berijam Lake', 'காட்டு உலா & பெரிஜம் ஏரி') }}</a>
+                <a routerLink="/tours/village-tour" (click)="closeMobileMenu()">{{ translationService.text('Poombarai & Mannavanur', 'பூம்பாறை & மன்னவனூர் கிராமம்') }}</a>
+                <a routerLink="/tours/honeymoon-tour" (click)="closeMobileMenu()">{{ translationService.text('Honeymoon Romantic Tour', 'ஹனிமூன் சிறப்பு சுற்றுலா') }}</a>
+                <a routerLink="/tours/park-tours" (click)="closeMobileMenu()">{{ translationService.text('Park & Botanical Tour', 'பூங்காக்கள் & தாவரவியல் சுற்றுலா') }}</a>
+                <a routerLink="/tours/temples-tour" (click)="closeMobileMenu()">{{ translationService.text('Temples & Spiritual Tour', 'கோவில்கள் & ஆன்மீக சுற்றுலா') }}</a>
+                <a routerLink="/tours/hills-tour" (click)="closeMobileMenu()">{{ translationService.text('Kodaikanal - Ooty Hills Tour', 'கொடைக்கானல் - ஊட்டி சுற்றுலா') }}</a>
+                <a routerLink="/tours/kerala-tours" (click)="closeMobileMenu()">{{ translationService.text('Kerala Munnar & Alleppey Tour', 'கேரளா மூணார் & ஆலப்புழா சுற்றுலா') }}</a>
+              </div>
+            }
+          </div>
+
+          <a routerLink="/adventure" (click)="closeMobileMenu()" class="drawer-link">
+            🥾 {{ translationService.t('nav.adventure') }}
+          </a>
+
+          <!-- Mobile Stays Accordion -->
+          <div class="drawer-accordion">
+            <button class="accordion-head" (click)="toggleDropdown('mobile-hotels')">
+              <span>🏨 {{ translationService.t('nav.hotels') }}</span>
+              <span>{{ activeDropdown() === 'mobile-hotels' ? '−' : '+' }}</span>
+            </button>
+            @if (activeDropdown() === 'mobile-hotels') {
+              <div class="accordion-body">
+                <a routerLink="/hotels" (click)="closeMobileMenu()">{{ translationService.text('Curated Hotels & Resorts', 'ஹோட்டல்கள் & ரிசார்ட்கள்') }}</a>
+                <a routerLink="/tent-stay" (click)="closeMobileMenu()">{{ translationService.t('nav.tentStay') }} & {{ translationService.text('Camping', 'கேம்பிங்') }}</a>
+                <!-- <a href="https://wa.me/919786443258?text=Hello%20Kodaikanal%20Adventure%20Tours,%20I%20want%20to%20book%20a%20Hotel%20/%20Cottage.%20Please%20share%20options%20and%20tariffs." target="_blank" (click)="closeMobileMenu()" class="drawer-wa-item">💬 {{ translationService.text('Book Hotel via WhatsApp', 'வாட்ஸ்அப் ஹோட்டல் முன்பதிவு') }}</a>
+                <a href="https://wa.me/919786443258?text=Hello%20Kodaikanal%20Adventure%20Tours,%20I%20want%20to%20book%20a%20Tent%20Stay%20/%20Campfire%20package.%20Please%20share%20details." target="_blank" (click)="closeMobileMenu()" class="drawer-wa-item">⛺ {{ translationService.text('Book Tent via WhatsApp', 'வாட்ஸ்அப் கூடார முன்பதிவு') }}</a> -->
+              </div>
+            }
+          </div>
+
+          <!-- Mobile Taxi Accordion -->
+          <div class="drawer-accordion">
+            <button class="accordion-head" (click)="toggleDropdown('mobile-taxi')">
+              <span>🚖 {{ translationService.t('nav.carTaxi') }}</span>
+              <span>{{ activeDropdown() === 'mobile-taxi' ? '−' : '+' }}</span>
+            </button>
+            @if (activeDropdown() === 'mobile-taxi') {
+              <div class="accordion-body">
+                <a routerLink="/car-taxi" [queryParams]="{tab: 'sightseeing'}" (click)="closeMobileMenu()">{{ translationService.text('Sightseeing Tariff', 'சுற்றுலா டாக்சி கட்டணம்') }}</a>
+                <a routerLink="/car-taxi" [queryParams]="{tab: 'pickup'}" (click)="closeMobileMenu()">{{ translationService.text('Pickup & Drop Tariff', 'பிக்அப் & டிராப் கட்டணம்') }}</a>
+                <a routerLink="/car-taxi" [queryParams]="{tab: 'rental'}" (click)="closeMobileMenu()">{{ translationService.text('Hourly Day Rentals', 'ஒரு நாள் வாடகை கட்டணம்') }}</a>
+                <a routerLink="/car-taxi" [queryParams]="{tab: 'bus'}" (click)="closeMobileMenu()">{{ translationService.text('Bus Ticket Booking', 'பஸ் டிக்கெட் முன்பதிவு') }}</a>
+              </div>
+            }
+          </div>
+
+          <!-- Mobile Booking Accordion -->
+          <div class="drawer-accordion">
+            <button class="accordion-head" (click)="toggleDropdown('mobile-booking')">
+              <span>📅 {{ translationService.t('nav.booking') }}</span>
+              <span>{{ activeDropdown() === 'mobile-booking' ? '−' : '+' }}</span>
+            </button>
+            @if (activeDropdown() === 'mobile-booking') {
+              <div class="accordion-body">
+                <a routerLink="/booking" (click)="closeMobileMenu()">{{ translationService.text('Tours Booking', 'சுற்றுலா முன்பதிவு') }}</a>
+                <a routerLink="/taxi-booking" (click)="closeMobileMenu()">{{ translationService.text('Taxi Booking', 'டாக்சி முன்பதிவு') }}</a>
+                <!-- <a href="https://wa.me/919786443258?text=Hello%20Kodaikanal%20Adventure%20Tours,%20I%20want%20to%20book%20a%20Hotel%20/%20Resort%20/%20Cottage.%20Please%20share%20available%20options%20and%20tariffs." target="_blank" (click)="closeMobileMenu()" class="drawer-wa-item">🏨 {{ translationService.text('Hotel Booking (WhatsApp)', 'ஹோட்டல் முன்பதிவு (வாட்ஸ்அப்)') }}</a>
+                <a href="https://wa.me/919786443258?text=Hello%20Kodaikanal%20Adventure%20Tours,%20I%20want%20to%20book%20a%20Tent%20Stay%20/%20Campfire%20experience.%20Please%20share%20available%20dates%20and%20packages." target="_blank" (click)="closeMobileMenu()" class="drawer-wa-item">🏕 {{ translationService.text('Tent Stay Booking (WhatsApp)', 'கூடார முன்பதிவு (வாட்ஸ்அப்)') }}</a> -->
+              </div>
+            }
+          </div>
+          <a routerLink="/planner" (click)="closeMobileMenu()" class="drawer-link">
+            🤖 {{ translationService.t('nav.planner') }}
+          </a>
+          <a routerLink="/map" (click)="closeMobileMenu()" class="drawer-link">
+            📍 {{ translationService.t('nav.map') }}
+          </a>
+          <a routerLink="/contact" (click)="closeMobileMenu()" class="drawer-link">
+            📞 {{ translationService.t('nav.contact') }}
+          </a>
+        </nav>
+
+        <div class="drawer-actions">
+          <button class="btn btn-primary" style="width:100%" (click)="chatbotService.toggleChat(); closeMobileMenu()">
+            💬 {{ translationService.text('Ask Kodai Guide AI', 'AI வழிகாட்டியிடம் கேட்க') }}
+          </button>
+          <a href="https://wa.me/919786443258" target="_blank" class="btn btn-whatsapp" style="width:100%; margin-top:10px;">
+            {{ translationService.text('WhatsApp Enquiry', 'வாட்ஸ்அப் உதவி') }}
+          </a>
+        </div>
+      </div>
+    </div>
+  }
+</header>

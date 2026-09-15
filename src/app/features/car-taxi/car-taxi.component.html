@@ -1,0 +1,1469 @@
+<div class="page-wrapper">
+  <!-- Hero Section -->
+  <section class="page-hero">
+    <div class="shell hero-inner">
+      <span class="section-tag">VERIFIED MOUNTAIN FLEET</span>
+      <h1 class="page-title">{{ translationService.t('taxi.title') }}</h1>
+      <p class="page-subtitle">
+        {{ translationService.t('taxi.subtitle') }}
+      </p>
+
+      <!-- Sub Tabs -->
+      <div class="taxi-tabs">
+        <button class="t-btn" [class.active]="activeTab() === 'sightseeing'" (click)="setTab('sightseeing')">
+          {{ translationService.text('🚖 Sightseeing Tariff', '🚖 சுற்றுலா டாக்சி கட்டணம்') }}
+        </button>
+        <button class="t-btn" [class.active]="activeTab() === 'pickup'" (click)="setTab('pickup')">
+          {{ translationService.text('🚖 Pickup & Drop Service', '🚖 பிக்அப் & டிராப் சேவை') }}
+        </button>
+        <button class="t-btn" [class.active]="activeTab() === 'rental'" (click)="setTab('rental')">
+          {{ translationService.text('⏱ Hourly Day Rentals', '⏱ ஒரு நாள் வாடகை கட்டணம்') }}
+        </button>
+        <button class="t-btn" [class.active]="activeTab() === 'bus'" (click)="setTab('bus')">
+          {{ translationService.text('🚌 Bus Ticket Booking', '🚌 பஸ் டிக்கெட் முன்பதிவு') }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="shell tab-content-area">
+    <!-- TAB 1: Sightseeing Tariff Tables (Client Requirement) -->
+    @if (activeTab() === 'sightseeing') {
+      <div class="sightseeing-container animate-fade-in">
+        
+        <!-- Client Intro & Value Pillars Banner -->
+        <div class="client-overview-panel">
+          <div class="overview-grid">
+            <div class="overview-main">
+              <span class="sub-badge">{{ translationService.text('AFFORDABLE & TRANSPARENT PRICING', 'மலிவான & வெளிப்படையான கட்டணங்கள்') }}</span>
+              <h2 class="overview-title">
+                {{ translationService.isTamil() ? 'கொடைக்கானல் டாக்சி சுற்றுலா கட்டண விபரம்' : 'Kodaikanal Taxi Sightseeing Tours Tariff' }}
+              </h2>
+              <p class="overview-lead">
+                {{ translationService.isTamil() 
+                  ? 'எங்களின் நன்கு திட்டமிடப்பட்ட கொடைக்கானல் டாக்சி சுற்றுலாக் கட்டணங்கள் மூலம் கொடைக்கானலின் அழகை முழுமையாகக் கண்டுகளியுங்கள். தனியாக, தம்பதியராக அல்லது குடும்பத்துடன் பயணிக்கும் அனைவருக்கும் மிகச் சிறந்த சொகுசு டாக்சிகளை நியாயமான கட்டணத்தில் வழங்குகிறோம்.' 
+                  : 'Explore the beauty of Kodaikanal with our well-planned Kodaikanal sightseeing tours. Whether you’re a solo traveler, a couple, or a family, we provide the best cabs in Kodaikanal for sightseeing, ensuring a comfortable and memorable trip.' }}
+              </p>
+
+              <div class="fare-explanation-box">
+                <h4>
+                  <span class="dot-indicator"></span> 
+                  {{ translationService.isTamil() ? 'கொடைக்கானல் உள்ளூர் டாக்சி கட்டண விவரம்' : 'Kodaikanal Sightseeing Taxi Fare' }}
+                </h4>
+                <p>
+                  {{ translationService.isTamil() 
+                    ? 'எங்களின் கொடைக்கானல் உள்ளூர் டாக்சி கட்டணம் மிகவும் சிக்கனமானது மற்றும் நீங்கள் தேர்வு செய்யும் வாகனத்தின் வகையைப் பொறுத்தது. சிறிய மற்றும் பெரிய குழுக்களுக்காக ஹேட்ச்பேக், செடான், எஸ்யூவி மற்றும் டெம்போ டிராவலர்களை வழங்குகிறோம். அனைத்து முக்கிய இடங்களையும் காண்பிக்கும் வகையில் எங்களின் தொழில்முறை ஓட்டுநர்கள் பாதுகாப்பான பயணத்தை உறுதி செய்கின்றனர்.' 
+                    : 'Our Kodaikanal local sightseeing taxi fare is affordable and depends on the type of vehicle you choose. We offer Hatchbacks, Sedans, SUVs, and Tempo Travelers for small to large groups. Our professional drivers ensure a smooth journey while covering all major tourist spots.' }}
+                </p>
+              </div>
+            </div>
+
+            <!-- Popular Packages Box -->
+            <div class="packages-summary-card">
+              <h3>
+                🏆 {{ translationService.isTamil() ? 'பிரபலமான டாக்சி பேக்கேஜ்கள்' : 'Popular Sightseeing Packages' }}
+              </h3>
+              <p class="pkg-sub">
+                {{ translationService.isTamil() 
+                  ? 'உங்கள் வசதிக்கேற்ப வடிவமைக்கப்பட்ட பல்வேறு டூர் திட்டங்கள்:' 
+                  : 'We offer multiple Kodaikanal sightseeing packages tailored to your preferences:' }}
+              </p>
+
+              <div class="pkg-list">
+                <div class="pkg-item">
+                  <div class="pkg-item-header">
+                    <span class="pkg-bullet">1</span>
+                    <strong>{{ translationService.isTamil() ? 'அரை நாள் சுற்றுலா பேக்கேஜ்' : 'Half-Day Sightseeing Package' }}</strong>
+                  </div>
+                  <p>{{ translationService.isTamil() ? 'கோக்கர்ஸ் வாக், பிரையண்ட் பார்க், கொடை ஏரி மற்றும் சில்வர் கேஸ்கேட் அருவி.' : 'Covers Coaker’s Walk, Bryant Park, Kodai Lake, and Silver Cascade Waterfalls.' }}</p>
+                </div>
+
+                <div class="pkg-item">
+                  <div class="pkg-item-header">
+                    <span class="pkg-bullet">2</span>
+                    <strong>{{ translationService.isTamil() ? 'முழு நாள் சுற்றுலா பேக்கேஜ்' : 'Full-Day Sightseeing Package' }}</strong>
+                  </div>
+                  <p>{{ translationService.isTamil() ? 'பில்லர் ராக்ஸ், குணா குகை, பைன் காடு, டால்பின்ஸ் நோஸ் உள்ளிட்ட அனைத்து முக்கிய இடங்கள்.' : 'Includes all major attractions like Pillar Rocks, Guna Caves, Pine Forest, and Dolphin’s Nose.' }}</p>
+                </div>
+
+                <div class="pkg-item">
+                  <div class="pkg-item-header">
+                    <span class="pkg-bullet">3</span>
+                    <strong>{{ translationService.isTamil() ? 'விருப்பத்திற்கேற்ப மாற்றக்கூடிய சுற்றுலா' : 'Customizable Sightseeing Package' }}</strong>
+                  </div>
+                  <p>{{ translationService.isTamil() ? 'உங்களுக்குப் பிடித்த இடங்களைத் தேர்வு செய்து, உங்கள் சொந்த நேரத்தில் ரசித்துச் செல்லுங்கள்.' : 'Choose your preferred spots and explore Kodaikanal at your own pace without hurry.' }}</p>
+                </div>
+              </div>
+
+              <!-- Instant Call Desk -->
+              <div class="quick-call-box">
+                <div class="call-text">
+                  <small>{{ translationService.isTamil() ? 'நேரடி புக்கிங் & ஆலோசனை' : 'Official Taxi Helpdesk' }}</small>
+                  <strong>+91 97864 43258 / 88382 69450</strong>
+                </div>
+                <a href="tel:+919786443258" class="btn-call-desk">📞 {{ translationService.text('Call Now', 'அழைக்கவும்') }}</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Why Choose Our Kodaikanal Taxi Services -->
+          <div class="why-taxi-section">
+            <h3 class="section-subheading">
+              {{ translationService.isTamil() ? 'எங்கள் கொடைக்கானல் டாக்சி சேவையை ஏன் தேர்வு செய்ய வேண்டும்?' : 'Why Choose Our Kodaikanal Taxi Services?' }}
+            </h3>
+            <div class="why-taxi-grid">
+              @for (h of taxiService.taxiHighlights(); track h.title) {
+                <div class="why-taxi-card">
+                  <span class="why-icon">{{ h.icon }}</span>
+                  <div class="why-body">
+                    <h4>{{ translationService.isTamil() ? h.tamilTitle : h.title }}</h4>
+                    <p>{{ h.description }}</p>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Client Fleet Showcase Photos -->
+          <div class="fleet-showcase-section">
+            <div class="fleet-showcase-header">
+              <div>
+                <h3 class="section-subheading">
+                  {{ translationService.isTamil() ? 'எங்கள் சுற்றுலா வாகன அணிவகுப்பு' : 'Our Verified Sightseeing Fleet' }}
+                </h3>
+                <p class="section-desc">
+                  {{ translationService.isTamil() 
+                    ? 'சுத்தமான, அனுபவமிக்க ஓட்டுநர்களுடன் கூடிய ஹேட்ச்பேக், செடான், இன்னோவா மற்றும் டெம்போ டிராவலர்கள்' 
+                    : 'Sanitized, inspected mountain vehicles equipped for Western Ghats terrain with licensed local drivers' }}
+                </p>
+              </div>
+            </div>
+
+            <div class="fleet-gallery-grid">
+              @for (img of taxiService.taxiGallery(); track img.src) {
+                <div class="fleet-gallery-card" (click)="openImage(img.src)">
+                  <div class="fleet-img-wrapper">
+                    <img [src]="img.src" [alt]="img.alt" loading="lazy" />
+                    <div class="fleet-overlay">
+                      <span class="zoom-btn">🔍 {{ translationService.text('View Photo', 'படம் பார்க்க') }}</span>
+                    </div>
+                  </div>
+                  <div class="fleet-info">
+                    <h4>{{ translationService.isTamil() ? img.tamilTitle : img.title }}</h4>
+                    <p>{{ img.caption }}</p>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls Toolbar: Circuit Filter & Season Switcher -->
+        <div class="tariff-controls-bar">
+          <!-- Circuit Filters -->
+          <div class="circuit-filter-pills">
+            <button 
+              type="button"
+              class="filter-pill" 
+              [class.active]="activeCircuitFilter() === 'all'" 
+              (click)="setCircuitFilter('all')">
+              {{ translationService.text('🌟 All 4 Tour Tariffs', '🌟 அனைத்து 4 சுற்றுலா கட்டணங்கள்') }}
+            </button>
+            <button 
+              type="button"
+              class="filter-pill" 
+              [class.active]="activeCircuitFilter() === 'fullday-tour'" 
+              (click)="setCircuitFilter('fullday-tour')">
+              {{ translationService.text('1. Fullday Tour', '1. முழு நாள் சுற்றுலா') }}
+            </button>
+            <button 
+              type="button"
+              class="filter-pill" 
+              [class.active]="activeCircuitFilter() === 'park-tour'" 
+              (click)="setCircuitFilter('park-tour')">
+              {{ translationService.text('2. Park Tour', '2. பூங்கா சுற்றுலா') }}
+            </button>
+            <button 
+              type="button"
+              class="filter-pill" 
+              [class.active]="activeCircuitFilter() === 'forest-tour'" 
+              (click)="setCircuitFilter('forest-tour')">
+              {{ translationService.text('3. Forest Tour', '3. வனப்பகுதி சுற்றுலா') }}
+            </button>
+            <button 
+              type="button"
+              class="filter-pill" 
+              [class.active]="activeCircuitFilter() === 'village-tour'" 
+              (click)="setCircuitFilter('village-tour')">
+              {{ translationService.text('4. Village Tour', '4. கிராமப்புற சுற்றுலா') }}
+            </button>
+          </div>
+
+          <!-- Season / Off-Season Toggle Button -->
+          <div class="season-toggle-wrapper">
+            <span class="season-label">{{ translationService.isTamil() ? 'பருவக்காலம்:' : 'Pricing Mode:' }}</span>
+            <div class="season-toggle-btns">
+              <button 
+                type="button"
+                class="btn-season" 
+                [class.active]="selectedSeason() === 'season'" 
+                (click)="setSeason('season')">
+                {{ translationService.text('☀️ Season Rates', '☀️ சீசன் கட்டணங்கள்') }}
+              </button>
+              <button 
+                type="button"
+                class="btn-season" 
+                [class.active]="selectedSeason() === 'off-season'" 
+                (click)="setSeason('off-season')">
+                {{ translationService.text('🌧️ Off Season Rates', '🌧️ ஆஃப் சீசன் கட்டணங்கள்') }}
+              </button>
+            </div>
+          </div>
+
+          <!-- View Mode Toggle (Cards vs Table) -->
+          <div class="view-mode-wrapper">
+            <span class="view-mode-label">{{ translationService.isTamil() ? 'காட்சி முறை:' : 'View Mode:' }}</span>
+            <div class="view-mode-btns">
+              <button 
+                type="button" 
+                class="btn-view-mode" 
+                [class.active]="viewMode() === 'cards'" 
+                (click)="setViewMode('cards')">
+                {{ translationService.text('🎴 Modern Cards', '🎴 நவீன கார்டுகள்') }}
+              </button>
+              <button 
+                type="button" 
+                class="btn-view-mode" 
+                [class.active]="viewMode() === 'table'" 
+                (click)="setViewMode('table')">
+                {{ translationService.text('📊 Matrix Table', '📊 அட்டவணை வடிவம்') }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODERN CARDS VIEW (New Look 2025/2026 Travel Cards) -->
+        @if (viewMode() === 'cards') {
+          <div class="modern-tours-stack">
+            @for (tour of displayedSightseeingTours(); track tour.id; let idx = $index) {
+              <div class="modern-tour-card" [id]="tour.id" [style.animation-delay]="(idx * 0.12) + 's'">
+                
+                <!-- Top Decorative Gradient Glow -->
+                <div class="tour-glow-header-line"></div>
+
+                <!-- Modern Tour Header -->
+                <div class="tour-card-banner">
+                  <div class="banner-content-left">
+                    <div class="banner-tag-strip">
+                      <span class="circuit-chip">CIRCUIT {{ idx + 1 < 10 ? '0' + (idx + 1) : (idx + 1) }}</span>
+                      @if (tour.badge) {
+                        <span class="badge-accent">{{ tour.badge }}</span>
+                      }
+                      <span class="spots-chip">🎯 {{ tour.coveredPoints.length }} {{ translationService.text('Sights Covered', 'இடங்கள் உள்ளடக்கம்') }}</span>
+                      <span class="instant-book-chip">⚡ {{ translationService.text('Instant Confirmation', 'உடனடி உறுதிப்படுத்தல்') }}</span>
+                    </div>
+
+                    <h3 class="modern-tour-title">
+                      {{ translationService.isTamil() && tour.tamilTitle ? tour.tamilTitle : tour.title }}
+                    </h3>
+
+                    <div class="modern-tour-meta">
+                      @if (!translationService.isTamil() && tour.tamilTitle) {
+                        <span class="meta-tamil">{{ tour.tamilTitle }}</span>
+                        <span class="meta-dot">•</span>
+                      }
+                      <span class="meta-item"><i class="meta-icon">⏱️</i> {{ tour.duration }}</span>
+                      <span class="meta-dot">•</span>
+                      <span class="meta-item"><i class="meta-icon">📍</i> {{ tour.distanceKm }} {{ translationService.text('Circuit', 'சுற்று') }}</span>
+                      <span class="meta-dot">•</span>
+                      <span class="meta-item"><i class="meta-icon">🚗</i> {{ translationService.text('6 Cab Types Available', '6 வகை வாகனங்கள் உள்ளன') }}</span>
+                    </div>
+                  </div>
+
+                  <div class="banner-content-right">
+                    <div class="starting-price-tag">
+                      <span class="label">{{ translationService.text('Starting From', 'கட்டணம் தொடக்கம்') }}</span>
+                      <div class="price-val">
+                        <span class="curr">₹</span>
+                        <span class="val">{{ getStartingPrice(tour) | number }}</span>
+                        <span class="unit">{{ translationService.text('/ trip', '/ பயணம்') }}</span>
+                      </div>
+                      <span class="season-pill-hint">
+                        {{ selectedSeason() === 'season' ? translationService.text('☀️ Season Rate', '☀️ சீசன் கட்டணம்') : translationService.text('🌧️ Off-Season Rate', '🌧️ ஆஃப்-சீசன் கட்டணம்') }}
+                      </span>
+                    </div>
+
+                    <div class="banner-btn-row">
+                      <button 
+                        type="button" 
+                        class="btn-banner-book" 
+                        (click)="bookTour(tour)">
+                        <span>{{ translationService.text('Book This Circuit', 'இந்த சுற்றை புக் செய்') }}</span>
+                        <span class="btn-icon">➔</span>
+                      </button>
+                      <button 
+                        type="button" 
+                        class="btn-banner-wa" 
+                        (click)="bookViaWhatsApp(tour)"
+                        title="Inquire on WhatsApp">
+                        <span>💬 WhatsApp</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Places Covered Modern Cloud -->
+                <div class="modern-places-showcase">
+                  <div class="places-cloud-header">
+                    <span class="cloud-title">
+                      📍 <strong>{{ translationService.isTamil() ? 'பார்வையிடும் இடங்கள் (' + tour.coveredPoints.length + ' இடங்கள்):' : 'Key Attractions Covered (' + tour.coveredPoints.length + ' Spots):' }}</strong>
+                    </span>
+                  </div>
+                  <div class="places-chip-cloud">
+                    @for (pt of tour.coveredPoints; track pt) {
+                      <span class="modern-spot-chip">
+                        <span class="chip-sparkle">✦</span>
+                        {{ pt }}
+                      </span>
+                    }
+                  </div>
+                </div>
+
+                <!-- 6 Modern Vehicle Price Cards Grid -->
+                <div class="modern-vehicles-header">
+                  <span class="vehicles-header-title">
+                    🚘 {{ translationService.text('Choose Your Vehicle (6 Mountain Fleet Options)', 'வாகனக் கட்டண விவரங்கள் (6 விருப்பங்கள்)') }}
+                  </span>
+                  <span class="vehicles-header-sub">
+                    {{ translationService.text('Click any vehicle card to book with all permits, driver bata & fuel included.', 'அனுமதி, ஓட்டுநர் படி, எரிபொருள் உள்ளிட்ட கட்டணத்தில் புக் செய்ய ஏதேனும் ஒரு காரை தேர்வு செய்யவும்.') }}
+                  </span>
+                </div>
+
+                <div class="modern-vehicles-grid">
+                  @for (v of tour.vehicles; track v.vehicle) {
+                    <div 
+                      class="modern-vehicle-card" 
+                      [class.popular-highlight]="v.vehicle.includes('Innova') || v.vehicle.includes('Etios')"
+                      (click)="bookTour(tour, v)">
+                      
+                      <!-- Card Top Tag & Capacity -->
+                      <div class="vehicle-card-top">
+                        <span class="v-class-chip" [ngClass]="getVehicleBadge(v.vehicle).class">
+                          {{ getVehicleBadge(v.vehicle).label }}
+                        </span>
+                        <span class="v-seats-chip">
+                          👥 {{ v.seats ? (translationService.isTamil() ? v.seats.replace('Seater', 'இருக்கைகள்') : v.seats) : v.seats }}
+                        </span>
+                      </div>
+
+                      <!-- Vehicle Identity & Avatar -->
+                      <div class="vehicle-identity">
+                        <div class="v-avatar-circle">
+                          <span class="v-emoji">{{ getVehicleIcon(v.category) }}</span>
+                        </div>
+                        <div class="v-details">
+                          <h4 class="v-name">{{ v.vehicle }}</h4>
+                          <span class="v-tamil-name">{{ translationService.isTamil() ? v.tamilVehicle : v.category + ' Category' }}</span>
+                        </div>
+                      </div>
+
+                      <!-- Price Showcase -->
+                      <div class="v-pricing-box">
+                        <div class="v-active-price">
+                          <div class="amount-wrap">
+                            <span class="currency-symbol">₹</span>
+                            <span class="price-number">
+                              {{ (selectedSeason() === 'season' ? v.seasonPrice : v.offSeasonPrice) | number }}
+                            </span>
+                            <span class="net-text">/-</span>
+                          </div>
+                          <span class="active-season-tag" [class.is-season]="selectedSeason() === 'season'">
+                            {{ selectedSeason() === 'season' ? translationService.text('☀️ Peak Season', '☀️ சீசன் காலம்') : translationService.text('🌧️ Off-Season', '🌧️ ஆஃப்-சீசன்') }}
+                          </span>
+                        </div>
+
+                        <!-- Dual Season Comparison Bar -->
+                        <div class="v-dual-rates">
+                          <div class="rate-col" [class.highlighted]="selectedSeason() === 'season'">
+                            <span class="rate-lbl">{{ translationService.text('Season:', 'சீசன்:') }}</span>
+                            <strong class="rate-val">₹{{ v.seasonPrice }}</strong>
+                          </div>
+                          <div class="rate-sep">/</div>
+                          <div class="rate-col" [class.highlighted]="selectedSeason() === 'off-season'">
+                            <span class="rate-lbl">{{ translationService.text('Off-Season:', 'ஆஃப்-சீசன்:') }}</span>
+                            <strong class="rate-val">₹{{ v.offSeasonPrice }}</strong>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Vehicle Feature Highlights -->
+                      <ul class="v-features-list">
+                        <li><span class="f-check">✓</span> {{ translationService.text('Private Sanitized Mountain Cab', 'பாதுகாப்பான தனிப்பட்ட மலைப்பாதை கார்') }}</li>
+                        <li><span class="f-check">✓</span> {{ translationService.text('Fuel, Toll & Forest Parking Included', 'எரிபொருள், டோல்கேட் & பார்க்கிங் உள்ளடக்கம்') }}</li>
+                        <li><span class="f-check">✓</span> {{ translationService.text('Experienced Local Guide Chauffeur', 'அனுபவமிக்க உள்ளூர் ஓட்டுநர்') }}</li>
+                        <li><span class="f-check">✓</span> {{ translationService.text('Free Doorstep Hotel Pickup & Drop', 'ஹோட்டல் பிக்-அப் & டிராப் இலவசம்') }}</li>
+                      </ul>
+
+                      <!-- Card Action Buttons -->
+                      <div class="v-card-actions" (click)="$event.stopPropagation()">
+                        <button 
+                          type="button" 
+                          class="btn-select-cab" 
+                          (click)="bookTour(tour, v)">
+                          <span>{{ translationService.text('Book ', 'புக் செய் ') }}{{ v.vehicle.split('/')[0].trim() }}</span>
+                          <span class="btn-arrow">➔</span>
+                        </button>
+
+                        <button 
+                          type="button" 
+                          class="btn-wa-cab" 
+                          (click)="bookViaWhatsApp(tour, v)"
+                          title="WhatsApp Booking">
+                          <span>💬</span>
+                        </button>
+                      </div>
+
+                    </div>
+                  }
+                </div>
+
+                <!-- Bottom Guarantees Strip -->
+                <div class="tour-assurance-strip">
+                  <div class="assurance-pill">
+                    <span class="a-icon">🛡️</span>
+                    <span>{{ translationService.text('100% Fixed Fares • No Hidden Charges', '100% நிலையான கட்டணம் • கூடுதல் கட்டணங்கள் இல்லை') }}</span>
+                  </div>
+                  <div class="assurance-pill">
+                    <span class="a-icon">👨‍✈️</span>
+                    <span>{{ translationService.text('Licensed Mountain Trained Chauffeurs', 'அனுமதி பெற்ற மலைப்பாதை ஓட்டுநர்கள்') }}</span>
+                  </div>
+                  <div class="assurance-pill">
+                    <span class="a-icon">🏨</span>
+                    <span>{{ translationService.text('Free Hotel / Bus Stand Pickup & Drop', 'ஹோட்டல் / பேருந்து நிலையம் பிக்-அப் & டிராப் இலவசம்') }}</span>
+                  </div>
+                  <div class="assurance-pill">
+                    <span class="a-icon">📞</span>
+                    <span>{{ translationService.text('24/7 Travel Desk Support: 9786443258', '24/7 உதவி மையம்: 9786443258') }}</span>
+                  </div>
+                </div>
+
+              </div>
+            }
+          </div>
+        }
+
+        <!-- ALTERNATIVE MATRIX TABLE VIEW (For Side-by-Side Comparison) -->
+        @if (viewMode() === 'table') {
+          <div class="client-cards-stack">
+            @for (tour of displayedSightseeingTours(); track tour.id; let idx = $index) {
+              <div class="client-tariff-card" [id]="tour.id" [style.animation-delay]="(idx * 0.12) + 's'">
+                <div class="card-top-accent"></div>
+                
+                <!-- Centered Title -->
+                <div class="client-card-header">
+                  <div class="card-meta-badge">
+                    <span class="circuit-chip">Circuit #{{ idx + 1 }}</span>
+                    <span class="instant-chip">⚡ {{ translationService.text('Instant Booking', 'உடனடி முன்பதிவு') }}</span>
+                  </div>
+                  <h3 class="client-tour-heading">
+                    {{ translationService.isTamil() && tour.tamilTitle ? tour.tamilTitle : (tour.clientHeading || tour.title) }}
+                  </h3>
+                  <div class="client-heading-sub">
+                    @if (!translationService.isTamil() && tour.tamilTitle) {
+                      <span class="sub-tamil-tag">{{ tour.tamilTitle }}</span>
+                      <span class="meta-dot">•</span>
+                    }
+                    <span class="meta-text"><i class="meta-icon">⏱️</i> {{ tour.duration }}</span>
+                    <span class="meta-dot">•</span>
+                    <span class="meta-text"><i class="meta-icon">📍</i> {{ tour.distanceKm }}</span>
+                  </div>
+                </div>
+
+                <!-- Places Covered Badge Strip -->
+                <div class="card-places-strip">
+                  <span class="strip-title">{{ translationService.text('Sights', 'இடங்கள்') }} ({{ tour.coveredPoints.length }} {{ translationService.text('Spots', 'இடங்கள்') }}):</span>
+                  <div class="strip-tags">
+                    @for (pt of tour.coveredPoints; track pt) {
+                      <span class="spot-tag">{{ pt }}</span>
+                    }
+                  </div>
+                </div>
+
+                <!-- Mobile Scroll Hint -->
+                <div class="mobile-table-hint">
+                  <span>{{ translationService.text('⇄ Swipe horizontally to check all 6 vehicle rates', '⇄ அனைத்து 6 வாகன கட்டணங்களை பார்க்க பக்கவாட்டில் நகர்த்தவும்') }}</span>
+                </div>
+
+                <!-- 7-Column Green Matrix Table -->
+                <div class="client-table-wrapper">
+                  <table class="client-exact-table">
+                    <thead>
+                      <tr class="table-head-row">
+                        <th class="cell-head cell-col-first">{{ translationService.text('VEHICLE', 'வாகனம்') }}</th>
+                        @for (v of tour.vehicles; track v.vehicle) {
+                          <th class="cell-head">{{ translationService.isTamil() && v.tamilVehicle ? v.tamilVehicle : (v.headerLabel || v.vehicle) }}</th>
+                        }
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- Row 1: Season -->
+                      <tr class="table-body-row">
+                        <td class="cell-body cell-col-first">
+                          <div class="cell-green-pill">{{ translationService.text('VEHICLE', 'வாகனம்') }}</div>
+                          <div class="cell-label-text">{{ translationService.text('Season', 'சீசன்') }}</div>
+                        </td>
+                        @for (v of tour.vehicles; track v.vehicle) {
+                          <td class="cell-body" (click)="bookTour(tour, v)" title="Click to book {{ v.vehicle }} for Season">
+                            <div class="cell-green-pill">{{ translationService.isTamil() && v.tamilVehicle ? v.tamilVehicle : (v.headerLabel || v.vehicle) }}</div>
+                            <div class="cell-price-text">Rs.{{ v.seasonPrice }}/-</div>
+                          </td>
+                        }
+                      </tr>
+
+                      <!-- Row 2: Off Season -->
+                      <tr class="table-body-row">
+                        <td class="cell-body cell-col-first">
+                          <div class="cell-green-pill">{{ translationService.text('VEHICLE', 'வாகனம்') }}</div>
+                          <div class="cell-label-text">{{ translationService.text('Off Season', 'ஆஃப் சீசன்') }}</div>
+                        </td>
+                        @for (v of tour.vehicles; track v.vehicle) {
+                          <td class="cell-body" (click)="bookTour(tour, v)" title="Click to book {{ v.vehicle }} for Off Season">
+                            <div class="cell-green-pill">{{ translationService.isTamil() && v.tamilVehicle ? v.tamilVehicle : (v.headerLabel || v.vehicle) }}</div>
+                            <div class="cell-price-text">Rs.{{ v.offSeasonPrice }}/-</div>
+                          </td>
+                        }
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Center-Aligned Red Action Button & WhatsApp CTA -->
+                <div class="client-card-actions">
+                  <button 
+                    type="button" 
+                    class="btn-book-this-tour" 
+                    (click)="bookTour(tour)">
+                    <span>{{ translationService.text('BOOK THIS TOUR', 'இந்த சுற்றை புக் செய்') }}</span>
+                    <span class="btn-arrow">➔</span>
+                  </button>
+
+                  <button 
+                    type="button" 
+                    class="btn-wa-compact" 
+                    (click)="bookViaWhatsApp(tour)">
+                    <span class="wa-icon">💬</span>
+                    <span>{{ translationService.text('WhatsApp Booking', 'வாட்ஸ்அப் முன்பதிவு') }}</span>
+                  </button>
+                </div>
+
+              </div>
+            }
+          </div>
+        }
+
+        <!-- Image Lightbox Modal -->
+        @if (selectedModalImage()) {
+          <div class="image-modal-backdrop" (click)="closeImage()">
+            <div class="modal-dialog-content" (click)="$event.stopPropagation()">
+              <button type="button" class="modal-close-btn" (click)="closeImage()">✕</button>
+              <img [src]="selectedModalImage()" alt="Enlarged Taxi Fleet" />
+            </div>
+          </div>
+        }
+
+        <!-- Bottom Assistance Callout -->
+        <div class="taxi-bottom-support glass-panel">
+          <div class="support-left">
+            <span class="support-icon">📞</span>
+            <div>
+              <h3>{{ translationService.isTamil() ? 'நேரடி டாக்சி முன்பதிவு உதவி மையம்' : 'Need Custom Taxi Itinerary or Multi-Day Package?' }}</h3>
+              <p>{{ translationService.isTamil() ? 'எங்கள் 24/7 உதவி மையத்தை அழைத்து உடனடியாக கட்டண விபரங்களைப் பெறுங்கள்.' : 'Speak with our Kodaikanal local dispatch team for custom routes, outstation packages, and group discounts.' }}</p>
+            </div>
+          </div>
+          <div class="support-right">
+            <a href="tel:+919786443258" class="btn btn-gold">Call: +91 9786443258</a>
+            <a href="tel:+918838269450" class="btn btn-secondary">Call: +91 8838269450</a>
+          </div>
+        </div>
+
+      </div>
+    }
+
+
+    <!-- TAB 2: Kodaikanal Pickup & Drop Service (Client Requirement) -->
+    @if (activeTab() === 'pickup') {
+      <div class="pickup-section-wrapper animate-fade-in">
+        
+        <!-- Section Header matching Image 1 -->
+        <div class="client-pickup-header">
+          <span class="pickup-call-title">{{ translationService.text('Call Taxi in Kodaikanal | Kodaikanal Cab Service', 'கொடைக்கானல் கால் டாக்சி | சிறந்த கேப் சேவை') }}</span>
+          <h3 class="pickup-main-heading">
+            {{ translationService.isTamil() ? 'கொடைக்கானல் பிக்-அப் & டிராப் டாக்சி சேவை' : 'Kodaikanal Pickup & Drop Taxi Service' }}
+          </h3>
+          <p class="pickup-sub-desc">
+            {{ translationService.isTamil() ? 'கொடைக்கானலிலிருந்து அனைத்து முக்கிய நகரங்களுக்கும் விரைவான மற்றும் சௌகரியமான பயண கட்டணங்கள்.' : 'Transparent fixed tariffs for AC and Non-AC cabs from Kodaikanal to major rail junctions and cities.' }}
+          </p>
+        </div>
+
+        <!-- Toolbar: Route Filter & AC / Non-AC Switcher -->
+        <div class="tariff-controls-bar">
+          <!-- Route Filter Pills -->
+          <div class="circuit-filter-pills">
+            <button 
+              type="button"
+              class="filter-pill" 
+              [class.active]="activePickupRouteFilter() === 'all'" 
+              (click)="setPickupRouteFilter('all')">
+              🌟 {{ translationService.text('All 6 Routes', 'அனைத்து 6 வழித்தடங்கள்') }}
+            </button>
+            <button 
+              type="button"
+              class="filter-pill" 
+              [class.active]="activePickupRouteFilter() === 'kodai-road'" 
+              (click)="setPickupRouteFilter('kodai-road')">
+              1. {{ translationService.text('Kodai Road', 'கொடை ரோடு') }} (80 km)
+            </button>
+            <button 
+              type="button"
+              class="filter-pill" 
+              [class.active]="activePickupRouteFilter() === 'coimbatore'" 
+              (click)="setPickupRouteFilter('coimbatore')">
+              2. {{ translationService.text('Coimbatore', 'கோயம்புத்தூர்') }} (180 km)
+            </button>
+            <button 
+              type="button"
+              class="filter-pill" 
+              [class.active]="activePickupRouteFilter() === 'dindigul'" 
+              (click)="setPickupRouteFilter('dindigul')">
+              3. {{ translationService.text('Dindigul', 'திண்டுக்கல்') }} (98 km)
+            </button>
+            <button 
+              type="button"
+              class="filter-pill" 
+              [class.active]="activePickupRouteFilter() === 'madurai'" 
+              (click)="setPickupRouteFilter('madurai')">
+              4. {{ translationService.text('Madurai', 'மதுரை') }} (120 km)
+            </button>
+            <button 
+              type="button"
+              class="filter-pill" 
+              [class.active]="activePickupRouteFilter() === 'munnar'" 
+              (click)="setPickupRouteFilter('munnar')">
+              5. {{ translationService.text('Munnar', 'மூணார்') }} (170 km)
+            </button>
+            <button 
+              type="button"
+              class="filter-pill" 
+              [class.active]="activePickupRouteFilter() === 'palani'" 
+              (click)="setPickupRouteFilter('palani')">
+              6. {{ translationService.text('Palani', 'பழனி') }} (65 km)
+            </button>
+          </div>
+
+          <!-- AC / Non-AC Switcher -->
+          <div class="season-toggle-wrapper">
+            <span class="season-label">{{ translationService.text('Cab Type:', 'வாகன வகை:') }}</span>
+            <div class="season-toggle-btns">
+              <button 
+                type="button" 
+                class="btn-season" 
+                [class.active]="pickupAcFilter() === 'ac'" 
+                (click)="setPickupAc('ac')">
+                ❄️ {{ translationService.text('AC Fares', 'AC கட்டணங்கள்') }}
+              </button>
+              <button 
+                type="button" 
+                class="btn-season" 
+                [class.active]="pickupAcFilter() === 'non-ac'" 
+                (click)="setPickupAc('non-ac')">
+                🍃 {{ translationService.text('Non-AC Fares', 'நான்-AC கட்டணங்கள்') }}
+              </button>
+            </div>
+          </div>
+
+          <!-- View Mode Toggle -->
+          <div class="view-mode-wrapper">
+            <span class="view-mode-label">{{ translationService.text('View:', 'பார்வை:') }}</span>
+            <div class="view-mode-btns">
+              <button 
+                type="button" 
+                class="btn-view-mode" 
+                [class.active]="viewMode() === 'cards'" 
+                (click)="setViewMode('cards')">
+                🎴 {{ translationService.text('Modern Cards', 'நவீன கார்டுகள்') }}
+              </button>
+              <button 
+                type="button" 
+                class="btn-view-mode" 
+                [class.active]="viewMode() === 'table'" 
+                (click)="setViewMode('table')">
+                📊 {{ translationService.text('Matrix Table', 'அட்டவணை வடிவம்') }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. MODERN CARDS VIEW (New Look for Pickup & Drop) -->
+        @if (viewMode() === 'cards') {
+          <div class="modern-tours-stack">
+            @for (route of displayedPickupRoutes(); track route.id; let idx = $index) {
+              <div class="modern-tour-card" [id]="route.id" [style.animation-delay]="(idx * 0.12) + 's'">
+                
+                <div class="tour-glow-header-line"></div>
+
+                <!-- Card Header -->
+                <div class="tour-card-banner">
+                  <div class="banner-content-left">
+                    <div class="banner-tag-strip">
+                      <span class="circuit-chip">ROUTE 0{{ idx + 1 }}</span>
+                      <span class="badge-accent">{{ translationService.text('DIRECT TRANSFER', 'நேரடி பயணம்') }}</span>
+                      <span class="spots-chip">📍 {{ route.distanceKm }}</span>
+                      <span class="instant-book-chip">⏱️ {{ route.approxDuration }}</span>
+                    </div>
+
+                    <h3 class="client-route-heading">
+                      {{ translationService.isTamil() && route.tamilSubheading ? route.tamilSubheading : route.subheading }}
+                    </h3>
+
+                    <div class="modern-tour-meta">
+                      @if (!translationService.isTamil() && route.tamilSubheading) {
+                        <span class="meta-tamil">{{ route.tamilSubheading }}</span>
+                        <span class="meta-dot">•</span>
+                      }
+                      <span class="meta-item"><i class="meta-icon">🛣️</i> {{ translationService.text('Scenic Mountain Highway', 'இயற்கை எழில் கொஞ்சும் மலைப்பாதை') }}</span>
+                      <span class="meta-dot">•</span>
+                      <span class="meta-item"><i class="meta-icon">🛡️</i> {{ translationService.text('Toll & Parking Included', 'டோல் & பார்க்கிங் உள்ளடக்கம்') }}</span>
+                    </div>
+                  </div>
+
+                  <div class="banner-content-right">
+                    <div class="starting-price-tag">
+                      <span class="label">{{ translationService.text('Starting From', 'கட்டணம் தொடக்கம்') }}</span>
+                      <div class="price-val">
+                        <span class="curr">₹</span>
+                        <span class="val">{{ (pickupAcFilter() === 'ac' ? route.vehicles[0].acPrice : route.vehicles[0].nonAcPrice) | number }}</span>
+                        <span class="unit">{{ translationService.text('/ trip', '/ பயணம்') }}</span>
+                      </div>
+                      <span class="season-pill-hint">
+                        {{ pickupAcFilter() === 'ac' ? translationService.text('❄️ AC Vehicle', '❄️ AC வாகனம்') : translationService.text('🍃 Non-AC Vehicle', '🍃 நான்-AC வாகனம்') }}
+                      </span>
+                    </div>
+
+                    <div class="banner-btn-row">
+                      <button 
+                        type="button" 
+                        class="btn-banner-book" 
+                        (click)="bookPickup(route, undefined, pickupAcFilter() === 'ac')">
+                        <span>{{ translationService.text('Book Transfer', 'பயணத்தை புக் செய்') }}</span>
+                        <span class="btn-icon">➔</span>
+                      </button>
+                      <button 
+                        type="button" 
+                        class="btn-banner-wa" 
+                        (click)="bookPickupViaWhatsApp(route, undefined, pickupAcFilter() === 'ac')"
+                        title="Inquire on WhatsApp">
+                        <span>💬 WhatsApp</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 8 Vehicles Grid -->
+                <div class="modern-vehicles-header">
+                  <span class="vehicles-header-title">
+                    🚘 {{ translationService.text('Available Cabs for ', 'கிடைக்கும் வாகனங்கள்: ') }}{{ route.toLocation }} ({{ route.vehicles.length }} {{ translationService.text('Vehicle Classes', 'வகைகள்') }})
+                  </span>
+                  <span class="vehicles-header-sub">
+                    {{ translationService.text('Direct one-way pickup & drop with sanitized cab and experienced mountain driver.', 'சுத்தமான வாகனம் மற்றும் அனுபவமிக்க மலைப்பாதை ஓட்டுநருடன் ஒரு வழி நேரடி பிக்-அப் & டிராப் சேவை.') }}
+                  </span>
+                </div>
+
+                <div class="modern-vehicles-grid">
+                  @for (v of route.vehicles; track v.vehicle) {
+                    <div 
+                      class="modern-vehicle-card" 
+                      [class.popular-highlight]="v.vehicle === 'Innova' || v.vehicle === 'Etios' || v.vehicle === 'Swift'"
+                      (click)="bookPickup(route, v, pickupAcFilter() === 'ac')">
+                      
+                      <!-- Card Top Tag & Capacity -->
+                      <div class="vehicle-card-top">
+                        <span class="v-class-chip" [ngClass]="getVehicleBadge(v.vehicle).class">
+                          {{ getVehicleBadge(v.vehicle).label }}
+                        </span>
+                        <span class="v-seats-chip">
+                          👥 {{ v.seats ? (translationService.isTamil() ? v.seats.replace('Seater', 'இருக்கைகள்') : v.seats) : translationService.text('4+1 Seater', '4+1 இருக்கைகள்') }}
+                        </span>
+                      </div>
+
+                      <!-- Vehicle Identity & Avatar -->
+                      <div class="vehicle-identity">
+                        <div class="v-avatar-circle">
+                          <span class="v-emoji">{{ getVehicleIcon(v.category || 'Sedan') }}</span>
+                        </div>
+                        <div class="v-details">
+                          <h4 class="v-name">{{ v.headerLabel }}</h4>
+                          <span class="v-tamil-name">{{ v.vehicle }} {{ translationService.text('Class', 'வகை') }}</span>
+                        </div>
+                      </div>
+
+                      <!-- Price Showcase -->
+                      <div class="v-pricing-box">
+                        <div class="v-active-price">
+                          <div class="amount-wrap">
+                            <span class="currency-symbol">₹</span>
+                            <span class="price-number">
+                              {{ (pickupAcFilter() === 'ac' ? v.acPrice : v.nonAcPrice) | number }}
+                            </span>
+                            <span class="net-text">/-</span>
+                          </div>
+                          <span class="active-season-tag" [class.is-season]="pickupAcFilter() === 'ac'">
+                            {{ pickupAcFilter() === 'ac' ? translationService.text('❄️ AC Rate', '❄️ AC கட்டணம்') : translationService.text('🍃 Non-AC Rate', '🍃 நான்-AC கட்டணம்') }}
+                          </span>
+                        </div>
+
+                        <!-- Dual AC vs Non-AC Rates -->
+                        <div class="v-dual-rates">
+                          <div class="rate-col" [class.highlighted]="pickupAcFilter() === 'ac'">
+                            <span class="rate-lbl">AC:</span>
+                            <strong class="rate-val">₹{{ v.acPrice }}</strong>
+                          </div>
+                          <div class="rate-sep">/</div>
+                          <div class="rate-col" [class.highlighted]="pickupAcFilter() === 'non-ac'">
+                            <span class="rate-lbl">Non-AC:</span>
+                            <strong class="rate-val">₹{{ v.nonAcPrice }}</strong>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Features -->
+                      <ul class="v-features-list">
+                        <li><span class="f-check">✓</span> {{ translationService.text('Direct Doorstep Pickup & Drop', 'வீடு / ஹோட்டல் வாசல் வரை பிக்-அப் & டிராப்') }}</li>
+                        <li><span class="f-check">✓</span> {{ translationService.text('Toll, Fuel & Hill Permit Included', 'டோல், எரிபொருள் & மலை அனுமதி உள்ளடக்கம்') }}</li>
+                        <li><span class="f-check">✓</span> {{ translationService.text('Hill-Trained Licensed Chauffeur', 'அனுபவம் வாய்ந்த ஓட்டுநர்') }}</li>
+                        <li><span class="f-check">✓</span> {{ translationService.text('Free Flight & Train Delay Waiting', 'ரயில் & விமான தாமதத்திற்கு காத்திருப்பு இலவசம்') }}</li>
+                      </ul>
+
+                      <!-- Action CTA -->
+                      <div class="v-card-actions" (click)="$event.stopPropagation()">
+                        <button 
+                          type="button" 
+                          class="btn-select-cab" 
+                          (click)="bookPickup(route, v, pickupAcFilter() === 'ac')">
+                          <span>{{ translationService.text('Book ', 'புக் செய் ') }}{{ v.headerLabel }}</span>
+                          <span class="btn-arrow">➔</span>
+                        </button>
+
+                        <button 
+                          type="button" 
+                          class="btn-wa-cab" 
+                          (click)="bookPickupViaWhatsApp(route, v, pickupAcFilter() === 'ac')"
+                          title="WhatsApp Booking">
+                          <span>💬</span>
+                        </button>
+                      </div>
+
+                    </div>
+                  }
+                </div>
+
+                <!-- Client Contact Desk from Screenshot -->
+                <div class="client-screenshot-footer">
+                  <button 
+                    type="button" 
+                    class="btn-book-car-screenshot" 
+                    (click)="bookPickup(route, undefined, pickupAcFilter() === 'ac')">
+                    {{ translationService.text('BOOK CAR', 'கார் புக் செய்') }}
+                  </button>
+
+                  <a href="tel:+918838269450" class="screenshot-contact-pill">
+                    <span class="icon-round icon-phone">📞</span>
+                    <div class="pill-texts">
+                      <strong>+91 8838269450</strong>
+                      <small>{{ translationService.text('BOOKING BY PHONE', 'தொலைபேசி முன்பதிவு') }}</small>
+                    </div>
+                  </a>
+
+                  <a href="mailto:kodaitent@gmail.com" class="screenshot-contact-pill">
+                    <span class="icon-round icon-mail">✉️</span>
+                    <div class="pill-texts">
+                      <strong>kodaitent@gmail.com</strong>
+                      <small>{{ translationService.text('BOOKING BY MAIL', 'மின்னஞ்சல் முன்பதிவு') }}</small>
+                    </div>
+                  </a>
+
+                  <a href="https://wa.me/919786443258" target="_blank" class="screenshot-contact-pill">
+                    <span class="icon-round icon-wa">💬</span>
+                    <div class="pill-texts">
+                      <strong>+91 9786443258</strong>
+                      <small>{{ translationService.text('BOOKING BY WHTSAPP', 'வாட்ஸ்அப் முன்பதிவு') }}</small>
+                    </div>
+                  </a>
+                </div>
+
+              </div>
+            }
+          </div>
+        }
+
+        <!-- 2. MATRIX TABLE VIEW (Exact Screenshots Layout) -->
+        @if (viewMode() === 'table') {
+          <div class="client-cards-stack">
+            @for (route of displayedPickupRoutes(); track route.id; let idx = $index) {
+              <div class="client-tariff-card" [id]="route.id">
+                <div class="card-top-accent"></div>
+
+                <!-- Top Red Title for First Card or Route Header -->
+                <div class="client-card-header">
+                  @if (idx === 0) {
+                    <div class="screenshot-red-branding">
+                      {{ translationService.text('Call Taxi in Kodaikanal | Kodaikanal Cab Service', 'கொடைக்கானல் கால் டாக்சி | சிறந்த கேப் சேவை') }}
+                    </div>
+                  }
+                  <h3 class="client-route-screenshot-title">
+                    {{ translationService.isTamil() && route.tamilSubheading ? route.tamilSubheading : route.subheading }}
+                  </h3>
+                </div>
+
+                <!-- Exact 8-Column Green Table from Screenshots -->
+                <div class="client-table-wrapper">
+                  <table class="client-exact-table">
+                    <thead>
+                      <tr class="table-head-row">
+                        <th class="cell-head cell-col-first">{{ translationService.text('VEHICLE', 'வாகனம்') }}</th>
+                        @for (v of route.vehicles; track v.headerLabel) {
+                          <th class="cell-head">{{ v.headerLabel }}</th>
+                        }
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- Row 1: AC -->
+                      <tr class="table-body-row">
+                        <td class="cell-body cell-col-first">
+                          <div class="cell-green-pill">{{ translationService.text('Vehicle', 'வாகனம்') }}</div>
+                          <div class="cell-label-text">AC</div>
+                        </td>
+                        @for (v of route.vehicles; track v.headerLabel) {
+                          <td 
+                            class="cell-body" 
+                            (click)="bookPickup(route, v, true)" 
+                            title="Click to book {{ v.headerLabel }} AC">
+                            <div class="cell-green-pill">{{ v.headerLabel }}</div>
+                            <div class="cell-price-text">Rs.{{ v.acPrice }}/-</div>
+                          </td>
+                        }
+                      </tr>
+
+                      <!-- Row 2: NON AC -->
+                      <tr class="table-body-row">
+                        <td class="cell-body cell-col-first">
+                          <div class="cell-green-pill">{{ translationService.text('Vehicle', 'வாகனம்') }}</div>
+                          <div class="cell-label-text">NON AC</div>
+                        </td>
+                        @for (v of route.vehicles; track v.headerLabel) {
+                          <td 
+                            class="cell-body" 
+                            (click)="bookPickup(route, v, false)" 
+                            title="Click to book {{ v.headerLabel }} Non-AC">
+                            <div class="cell-green-pill">{{ v.headerLabel }}</div>
+                            <div class="cell-price-text">Rs.{{ v.nonAcPrice }}/-</div>
+                          </td>
+                        }
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Exact Footer Contacts from Screenshots -->
+                <div class="client-screenshot-footer">
+                  <button 
+                    type="button" 
+                    class="btn-book-car-screenshot" 
+                    (click)="bookPickup(route)">
+                    {{ translationService.text('BOOK CAR', 'கார் புக் செய்') }}
+                  </button>
+
+                  <a href="tel:+918838269450" class="screenshot-contact-pill">
+                    <span class="icon-round icon-phone">📞</span>
+                    <div class="pill-texts">
+                      <strong>+91 8838269450</strong>
+                      <small>{{ translationService.text('BOOKING BY PHONE', 'தொலைபேசி முன்பதிவு') }}</small>
+                    </div>
+                  </a>
+
+                  <a href="mailto:kodaitent@gmail.com" class="screenshot-contact-pill">
+                    <span class="icon-round icon-mail">✉️</span>
+                    <div class="pill-texts">
+                      <strong>kodaitent@gmail.com</strong>
+                      <small>{{ translationService.text('BOOKING BY MAIL', 'மின்னஞ்சல் முன்பதிவு') }}</small>
+                    </div>
+                  </a>
+
+                  <a href="https://wa.me/919786443258" target="_blank" class="screenshot-contact-pill">
+                    <span class="icon-round icon-wa">💬</span>
+                    <div class="pill-texts">
+                      <strong>+91 9786443258</strong>
+                      <small>{{ translationService.text('BOOKING BY WHTSAPP', 'வாட்ஸ்அப் முன்பதிவு') }}</small>
+                    </div>
+                  </a>
+                </div>
+
+              </div>
+            }
+          </div>
+        }
+
+      </div>
+    }
+
+    <!-- TAB 3: Day Rentals (Client Requirement: Kodaikanal car rental | best cab service in kodaikanal) -->
+    @if (activeTab() === 'rental') {
+      <div class="day-rental-wrapper animate-fade-in">
+        
+        <!-- Client Hero & Branding Header -->
+        <div class="rental-client-hero">
+          <div class="hero-top-badge">
+            <span class="badge-dot">●</span>
+            <span>{{ translationService.text('Kodaikanal car rental | best cab service in kodaikanal', 'கொடைக்கானல் கார் வாடகை | சிறந்த கேப் சேவை') }}</span>
+          </div>
+
+          <h2 class="rental-main-heading">
+            {{ translationService.text('Kodaikanal Sightseeing Tours – Cab & Taxi Day Rental Services', 'கொடைக்கானல் சுற்றுலா சுற்றுப்பயணங்கள் - ஒரு நாள் கார் வாடகை சேவைகள்') }}
+          </h2>
+          
+          <p class="rental-hero-desc">
+            {{ translationService.isTamil() ? 'கொடைக்கானல் கார் வாடகை & சிறந்த டாக்சி சேவை • சௌகரியமான சுற்றுலா பயணம்' : 'Explore the breathtaking beauty of Kodaikanal with our reliable cab rental in Kodaikanal. Whether you need a call taxi in Kodaikanal for a short trip or a full-day sightseeing tour, we provide the best travel experience with well-maintained vehicles and professional drivers.' }}
+          </p>
+
+          <div class="rental-tagline-bar">
+            <span class="tagline-pill">{{ translationService.text('Kodai Cabs Service for Hassle-Free Travel', 'சிரமமில்லாத பயணத்திற்கான கொடை கேப் சேவை') }}</span>
+            <span class="tagline-desc">{{ translationService.text('Our Kodai taxi services cater to all your travel needs, from visiting famous attractions like Coaker’s Walk, Pillar Rocks, and Bryant Park to exploring hidden gems in the hills. With easy Kodaikanal cab booking, you can hire a taxi at your convenience.', 'கோக்கர்ஸ் வாக், தூண் பாறைகள், பிரையண்ட் பூங்கா போன்ற முக்கிய இடங்கள் மற்றும் மலைப்பகுதியின் மறைக்கப்பட்ட எழில் கொஞ்சும் பகுதிகளை பார்வையிட எங்கள் கொடை டாக்சி சேவை உகந்தது.') }}</span>
+          </div>
+        </div>
+
+        <!-- 5 Client Pillars: Why Choose Our Kodaikanal Cab Service? -->
+        <div class="why-choose-grid">
+          <div class="why-title-wrap">
+            <span class="why-badge">🌟 {{ translationService.text('SERVICE EXCELLENCE', 'சிறந்த சேவை') }}</span>
+            <h3 class="why-heading">{{ translationService.text('Why Choose Our Kodaikanal Cab Service?', 'எங்கள் கொடைக்கானல் கேப் சேவையை ஏன் தேர்வு செய்ய வேண்டும்?') }}</h3>
+          </div>
+
+          <div class="pillars-container">
+            <div class="pillar-card">
+              <div class="pillar-icon">🚖</div>
+              <div class="pillar-info">
+                <h4>{{ translationService.text('Best Cab Service in Kodaikanal', 'கொடைக்கானலின் சிறந்த கேப் சேவை') }}</h4>
+                <p>{{ translationService.text('Comfortable and well-maintained vehicles for smooth hill travel.', 'சௌகரியமான மற்றும் பாதுகாப்பான மலைப்பாதை பயணத்திற்கான சிறந்த வாகனங்கள்.') }}</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon">💰</div>
+              <div class="pillar-info">
+                <h4>{{ translationService.text('Affordable Kodaikanal Car Rental', 'மலிவான கொடைக்கானல் கார் வாடகை') }}</h4>
+                <p>{{ translationService.text('Budget-friendly pricing starting ₹2,999/- with absolutely no hidden charges.', 'மறைமுகக் கட்டணங்கள் இன்றி ₹2,999/- முதல் தொடங்கும் மலிவு விலை.') }}</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon">🕒</div>
+              <div class="pillar-info">
+                <h4>{{ translationService.text('24/7 Kodaikanal Call Taxi Service', '24/7 கொடைக்கானல் கால் டாக்சி சேவை') }}</h4>
+                <p>{{ translationService.text('Book a ride anytime, anywhere with prompt doorstep pickup.', 'எந்த நேரத்திலும் உடனடி பிக்-அப் உடன் பயணத்தை முன்பதிவு செய்யலாம்.') }}</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon">👨‍✈️</div>
+              <div class="pillar-info">
+                <h4>{{ translationService.text('Experienced Drivers', 'அனுபவம் வாய்ந்த ஓட்டுநர்கள்') }}</h4>
+                <p>{{ translationService.text('Friendly and knowledgeable about local mountain routes & scenic spots.', 'உள்ளூர் மலைப்பாதைகள் மற்றும் சிறந்த இடங்களை நன்கறிந்த ஓட்டுநர்கள்.') }}</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon">🗺️</div>
+              <div class="pillar-info">
+                <h4>{{ translationService.text('Customized Sightseeing Tours', 'தனிப்பயனாக்கப்பட்ட சுற்றுலா') }}</h4>
+                <p>{{ translationService.text('Explore Kodaikanal at your own pace without strict itineraries or rush.', 'அவசரமின்றி உங்கள் விருப்பப்படி கொடைக்கானலை சுற்றிப் பார்க்கலாம்.') }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Rental Tariff Section Title & Allowance Badge -->
+        <div class="rental-tariff-header">
+          <div class="tariff-left">
+            <span class="tariff-tag">{{ translationService.text('DAY RENTAL TARIFF', 'ஒரு நாள் வாடகை கட்டணம்') }}</span>
+            <h3 class="tariff-heading">{{ translationService.text('Kodaikanal car rental | best cab service in kodaikanal', 'கொடைக்கானல் கார் வாடகை | சிறந்த கேப் சேவை') }}</h3>
+            <span class="tariff-sub">{{ translationService.text('Transparent full-day tariffs with 250 KM daily limit, driver bata, and low extra km rates.', '250 கி.மீ தினசரி வரம்பு, ஓட்டுநர் படி மற்றும் குறைந்த கூடுதல் கி.மீ கட்டணத்துடன் கூடிய வெளிப்படையான முழு நாள் வாடகை.') }}</span>
+          </div>
+
+          <!-- Allowance Info Box -->
+          <div class="rental-allowance-box">
+            <div class="allowance-item">
+              <span class="a-label">{{ translationService.text('Daily Limit', 'தினசரி வரம்பு') }}</span>
+              <strong class="a-val">{{ translationService.text('250 KM / Day', '250 கி.மீ / நாள்') }}</strong>
+            </div>
+            <div class="a-sep">•</div>
+            <div class="allowance-item">
+              <span class="a-label">{{ translationService.text('Extra KM Rate', 'கூடுதல் கி.மீ கட்டணம்') }}</span>
+              <strong class="a-val">{{ translationService.text('Rs.12.00 / KM', 'ரூ.12.00 / கி.மீ') }}</strong>
+            </div>
+            <div class="a-sep">•</div>
+            <div class="allowance-item">
+              <span class="a-label">{{ translationService.text('Driver Bata', 'ஓட்டுநர் படி') }}</span>
+              <strong class="a-val">{{ translationService.text('Rs.500.00 P/D', 'ரூ.500.00 / நாள்') }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills Toolbar -->
+        <div class="rental-filter-bar">
+          <div class="filter-pills-row">
+            <button 
+              type="button" 
+              class="filter-pill" 
+              [class.active]="activeRentalCategoryFilter() === 'all'" 
+              (click)="setRentalCategoryFilter('all')">
+              🌟 {{ translationService.text('All 8 Vehicles', 'அனைத்து 8 வாகனங்கள்') }}
+            </button>
+            <button 
+              type="button" 
+              class="filter-pill" 
+              [class.active]="activeRentalCategoryFilter() === 'sedan-hatch'" 
+              (click)="setRentalCategoryFilter('sedan-hatch')">
+              🚗 {{ translationService.text('Hatchbacks & Sedans (4)', 'ஹேட்ச்பேக் & செடான் (4)') }}
+            </button>
+            <button 
+              type="button" 
+              class="filter-pill" 
+              [class.active]="activeRentalCategoryFilter() === 'suv'" 
+              (click)="setRentalCategoryFilter('suv')">
+              🚙 {{ translationService.text('SUVs (Innova & Tavera)', 'எஸ்யூவி (இன்னோவா & தவேரா)') }}
+            </button>
+            <button 
+              type="button" 
+              class="filter-pill" 
+              [class.active]="activeRentalCategoryFilter() === 'group'" 
+              (click)="setRentalCategoryFilter('group')">
+              🚐 {{ translationService.text('Tempo & Mini Bus (Group)', 'டெம்போ & மினி பஸ் (குழுக்கள்)') }}
+            </button>
+          </div>
+
+          <div class="rental-cta-callout">
+            <span class="cta-txt">{{ translationService.text('Book Your Kodaikanal Taxi Today!', 'இன்றே உங்கள் கொடைக்கானல் டாக்சியை புக் செய்யுங்கள்!') }}</span>
+            <a href="tel:+918838269450" class="mini-call-link">📞 +91 88382 69450</a>
+          </div>
+        </div>
+
+        <!-- 8 Vehicle Modern Rental Cards Grid -->
+        <div class="rental-cards-grid">
+          @for (v of displayedDayRentals(); track v.vehicle) {
+            <div 
+              class="rental-vehicle-card card-hover-lift" 
+              [class.popular-card]="v.popular">
+              
+              @if (v.popular) {
+                <div class="popular-ribbon">
+                  <span>{{ translationService.text('MOST POPULAR', 'அதிக வரவேற்பு பெற்றது') }}</span>
+                </div>
+              }
+
+              <!-- Vehicle Top Label & Category -->
+              <div class="card-top-bar">
+                <span class="category-chip" [ngClass]="getVehicleBadge(v.vehicle).class">
+                  {{ v.category }}
+                </span>
+                <span class="capacity-chip">
+                  👥 {{ v.seats }} {{ translationService.text('Seats', 'இருக்கைகள்') }}
+                </span>
+              </div>
+
+              <!-- Vehicle Real Photo from Client Assets -->
+              <div class="vehicle-image-wrapper">
+                <img [src]="v.image" [alt]="v.headerLabel" class="vehicle-photo" loading="lazy" />
+              </div>
+
+              <!-- Vehicle Name & Client Header -->
+              <div class="vehicle-info-block">
+                <h4 class="vehicle-card-title">{{ v.headerLabel }}</h4>
+                <div class="vehicle-sub-labels">
+                  <span class="tamil-label">{{ v.tamilVehicle }}</span>
+                  <span class="dot">•</span>
+                  <span class="seats-label">{{ v.seats }} {{ translationService.text('Seating Capacity', 'இருக்கை கொள்ளளவு') }}</span>
+                </div>
+              </div>
+
+              <!-- Pricing Highlight Box -->
+              <div class="card-pricing-badge">
+                <div class="price-main">
+                  <span class="p-curr">₹</span>
+                  <span class="p-amount">{{ v.rate | number }}</span>
+                  <span class="p-suffix">/-</span>
+                </div>
+                <span class="p-period">{{ translationService.text('Per Day Tariff', 'ஒரு நாள் கட்டணம்') }}</span>
+              </div>
+
+              <!-- Specifications Matrix Box matching client card details -->
+              <div class="rental-specs-table">
+                <div class="spec-row">
+                  <span class="spec-name">{{ translationService.text('Seating Capacity:', 'இருக்கைகள்:') }}</span>
+                  <strong class="spec-val">{{ v.seats }}</strong>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-name">{{ translationService.text('Allowed KM Per Day:', 'அனுமதிக்கப்பட்ட கி.மீ:') }}</span>
+                  <strong class="spec-val">{{ v.allowedKmPerDay }}</strong>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-name">{{ translationService.text('Extra KM Rate:', 'கூடுதல் கி.மீ கட்டணம்:') }}</span>
+                  <strong class="spec-val">Rs.{{ v.extraKmRate | number:'1.2-2' }}</strong>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-name">{{ translationService.text('Driver Bata P/D:', 'ஓட்டுநர் படி / நாள்:') }}</span>
+                  <strong class="spec-val">Rs.{{ v.driverBataPerDay | number:'1.2-2' }}</strong>
+                </div>
+              </div>
+
+              <!-- Perks List -->
+              <ul class="rental-perks-list">
+                <li><span class="check-icon">✓</span> {{ translationService.text('250 KM Mountain Travel Included', '250 கி.மீ மலைப்பயணம் உள்ளடக்கம்') }}</li>
+                <li><span class="check-icon">✓</span> {{ translationService.text('Clean Sanitized Tourist Cab', 'சுத்தமான சுற்றுலா கார்') }}</li>
+                <li><span class="check-icon">✓</span> {{ translationService.text('Professional Hill-Trained Driver', 'அனுபவம் வாய்ந்த ஓட்டுநர்') }}</li>
+                <li><span class="check-icon">✓</span> {{ translationService.text('Free Hotel / Villa Pickup', 'ஹோட்டல் பிக்-அப் இலவசம்') }}</li>
+              </ul>
+
+              <!-- Card Action Buttons -->
+              <div class="card-action-btns">
+                <button 
+                  type="button" 
+                  class="btn-rental-book" 
+                  (click)="bookDayRental(v)">
+                  <span>{{ translationService.text('Book Car', 'கார் புக் செய்') }}</span>
+                  <span class="arrow-icon">➔</span>
+                </button>
+
+                <button 
+                  type="button" 
+                  class="btn-rental-wa" 
+                  (click)="bookDayRentalViaWhatsApp(v)"
+                  title="Inquire on WhatsApp">
+                  <span>💬</span>
+                </button>
+              </div>
+
+            </div>
+          }
+        </div>
+
+        <!-- Client Contact Desk from Screenshot & Page -->
+        <div class="client-screenshot-footer rental-footer-bar">
+          <a [routerLink]="['/booking']" [queryParams]="{service: 'taxi', type: 'rental'}" class="btn-book-car-screenshot">
+            {{ translationService.text('BOOK CAR', 'கார் புக் செய்') }}
+          </a>
+
+          <a href="tel:+918838269450" class="screenshot-contact-pill">
+            <span class="icon-round icon-phone">📞</span>
+            <div class="pill-texts">
+              <strong>+91 8838269450</strong>
+              <small>{{ translationService.text('BOOKING BY PHONE', 'தொலைபேசி முன்பதிவு') }}</small>
+            </div>
+          </a>
+
+          <a href="mailto:kodaitent@gmail.com" class="screenshot-contact-pill">
+            <span class="icon-round icon-mail">✉️</span>
+            <div class="pill-texts">
+              <strong>kodaitent@gmail.com</strong>
+              <small>{{ translationService.text('BOOKING BY MAIL', 'மின்னஞ்சல் முன்பதிவு') }}</small>
+            </div>
+          </a>
+
+          <a href="https://wa.me/919786443258" target="_blank" class="screenshot-contact-pill">
+            <span class="icon-round icon-wa">💬</span>
+            <div class="pill-texts">
+              <strong>+91 9786443258</strong>
+              <small>{{ translationService.text('BOOKING BY WHTSAPP', 'வாட்ஸ்அப் முன்பதிவு') }}</small>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    }
+
+    <!-- TAB 4: Bus Ticket Booking (Client Content - Form Removed) -->
+    @if (activeTab() === 'bus') {
+      <div class="bus-client-wrapper animate-fade-in">
+        
+        <!-- Header Banner matching client page -->
+        <div class="bus-page-header">
+          <span class="bus-header-tag">{{ translationService.text('KODAIKANAL', 'கொடைக்கானல்') }}</span>
+          <h2 class="bus-header-title">
+            {{ translationService.text('kodaikanal Bus ticket booking', 'கொடைக்கானல் பஸ் டிக்கெட் முன்பதிவு') }}
+          </h2>
+          <p class="bus-header-desc">
+            {{ translationService.text('Daily luxury coaches, AC sleepers, semi-sleepers & sightseeing mini luxury vans departing directly from Kodaikanal.', 'கொடைக்கானலிலிருந்து தினமும் புறப்படும் சொகுசு பேருந்துகள், ஏசி ஸ்லீப்பர் மற்றும் சுற்றுலா மினி வேன்கள்.') }}
+          </p>
+        </div>
+
+        <!-- Main 2-Column Content Layout matching client page -->
+        <div class="bus-layout-grid">
+          
+          <!-- Left Main Column: Featured Image & 13-Route Timetable -->
+          <div class="bus-main-column">
+            
+            <!-- Daily Bus Service Hero Image -->
+            <div class="bus-hero-image-wrap">
+              <img 
+                src="assets/images/bus/daily-bus-service-kodaikanal.jpg" 
+                alt="daily bus service kodaikanal" 
+                class="bus-hero-photo" />
+              <div class="bus-image-overlay-badge">
+                <span>🚌 {{ translationService.text('DAILY BUS SERVICE KODAIKANAL', 'தினசரி பேருந்து சேவை கொடைக்கானல்') }}</span>
+              </div>
+            </div>
+
+            <!-- Timetable Card Container -->
+            <div class="bus-table-card">
+              <div class="bus-table-title-bar">
+                <h3 class="table-section-title">
+                  {{ translationService.text('kodaikanal Bus ticket booking', 'கொடைக்கானல் புறப்படும் பேருந்து நேரங்கள்') }}
+                </h3>
+                <span class="timetable-subtitle">{{ translationService.text('Daily Confirmed Departures • Booking Available on WhatsApp', 'தினசரி உறுதிசெய்யப்பட்ட புறப்பாடுகள் • வாட்ஸ்அப்பில் முன்பதிவு செய்யலாம்') }}</span>
+              </div>
+
+              <!-- Emerald Green Timetable matching client ha-table exactly -->
+              <div class="client-table-wrapper">
+                <table class="client-exact-table bus-schedule-table">
+                  <thead>
+                    <tr class="table-head-row">
+                      <th class="cell-head cell-col-first">{{ translationService.text('DESTINATION', 'சேருமிடம்') }}</th>
+                      <th class="cell-head">{{ translationService.text('DEPARTURE TIME', 'புறப்படும் நேரம்') }}</th>
+                      <th class="cell-head cell-action-head">{{ translationService.text('ACTION', 'செயல்') }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (item of taxiService.busTimetable(); track item.destination) {
+                      <tr class="table-body-row">
+                        <td class="cell-body cell-col-first">
+                          <div class="bus-destination-name">
+                            <span class="bus-dest-icon">🚌</span>
+                            <strong>{{ item.destination }}</strong>
+                          </div>
+                          @if (item.tag) {
+                            <span class="bus-category-chip">{{ item.tag }}</span>
+                          }
+                        </td>
+                        <td class="cell-body">
+                          <div class="bus-time-display">
+                            <span class="time-clock-icon">⏱️</span>
+                            <span class="time-text">{{ item.departureTime }}</span>
+                          </div>
+                        </td>
+                        <td class="cell-body cell-action-body">
+                          <button 
+                            type="button" 
+                            class="btn-table-inquire" 
+                            (click)="inquireBus(item)"
+                            title="Inquire seat availability on WhatsApp">
+                            <span>{{ translationService.text('Inquire', 'விசாரிக்க') }}</span>
+                            <span class="wa-symbol">💬</span>
+                          </button>
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Notice Strip -->
+              <div class="bus-guarantee-note">
+                <span>ℹ️ <strong>{{ translationService.text('Please Note:', 'குறிப்பு:') }}</strong> {{ translationService.text('Boarding points available at Kodaikanal Bus Stand & select hotel pickup points. Advance booking recommended during weekends & season times.', 'கொடைக்கானல் பேருந்து நிலையம் மற்றும் முக்கிய தங்கும் விடுதிகளில் ஏறும் வசதி உள்ளது. வார இறுதி நாட்கள் மற்றும் சீசன் காலங்களில் முன்கூட்டியே பதிவு செய்ய பரிந்துரைக்கப்படுகிறது.') }}</span>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Right Sidebar Column: Promotional Tour Banners from client page -->
+          <div class="bus-sidebar-column">
+            <div class="sidebar-header-strip">
+              <span class="sidebar-tag">⭐ {{ translationService.text('EXPLORE MORE', 'மேலும் காண்க') }}</span>
+              <h4 class="sidebar-heading">{{ translationService.text('Popular Tours & Stays', 'பிரபலமான சுற்றுலா & தங்குமிடங்கள்') }}</h4>
+            </div>
+
+            <div class="sidebar-banners-list">
+              
+              <!-- Banner 1: Tent Stay -->
+              <a routerLink="/tent-stay" class="sidebar-banner-card card-hover-lift">
+                <img src="assets/images/bus/banner-tent-1.jpg" alt="Tent Stay Kodaikanal" class="banner-img" />
+                <div class="banner-badge-strip">
+                  <span class="banner-chip">{{ translationService.text('CAMPING', 'கூடார முகாம்') }}</span>
+                  <span class="banner-arrow">➔</span>
+                </div>
+              </a>
+
+              <!-- Banner 2: Honeymoon Tours -->
+              <a routerLink="/tours/honeymoon-tour" class="sidebar-banner-card card-hover-lift">
+                <img src="assets/images/bus/honeymoon-tours.jpg" alt="Honeymoon Tours Kodaikanal" class="banner-img" />
+                <div class="banner-badge-strip">
+                  <span class="banner-chip">{{ translationService.text('ROMANTIC SPECIAL', 'ஹனிமூன் ஸ்பெஷல்') }}</span>
+                  <span class="banner-arrow">➔</span>
+                </div>
+              </a>
+
+              <!-- Banner 3: Kerala Tours -->
+              <a routerLink="/tours/kerala-tours" class="sidebar-banner-card card-hover-lift">
+                <img src="assets/images/bus/kerala-tours.jpg" alt="Kerala Tours" class="banner-img" />
+                <div class="banner-badge-strip">
+                  <span class="banner-chip">{{ translationService.text('EXTENDED TOURS', 'கேரளா சுற்றுலா') }}</span>
+                  <span class="banner-arrow">➔</span>
+                </div>
+              </a>
+
+              <!-- Banner 4: Hotels Booking -->
+              <a routerLink="/hotels" class="sidebar-banner-card card-hover-lift">
+                <img src="assets/images/bus/hotels-booking.jpg" alt="Hotels Booking Kodaikanal" class="banner-img" />
+                <div class="banner-badge-strip">
+                  <span class="banner-chip">{{ translationService.text('HOTEL ROOMS', 'ஹோட்டல் அறைகள்') }}</span>
+                  <span class="banner-arrow">➔</span>
+                </div>
+              </a>
+
+              <!-- Banner 5: Taxi Rental -->
+              <div (click)="setTab('rental')" class="sidebar-banner-card card-hover-lift clickable-banner">
+                <img src="assets/images/bus/tax-rental.jpg" alt="Booking tours taxi and hotels in kodaikanal" class="banner-img" />
+                <div class="banner-badge-strip">
+                  <span class="banner-chip">{{ translationService.text('CAR & TAXI RENTAL', 'கார் & டாக்சி வாடகை') }}</span>
+                  <span class="banner-arrow">➔</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Client Section: Exact Contact Strip matching client page -->
+        <div class="client-bus-footer-section">
+          <div class="footer-call-box">
+            <h2 class="footer-phone-text">
+              <span class="phone-ico">📞</span>
+              +91 9786443258, 8838269450
+            </h2>
+            <span class="footer-email-tag">✉️ kodaitent@gmail.com</span>
+          </div>
+
+          <div class="footer-enquiry-box">
+            <button 
+              type="button" 
+              class="btn-client-enquiry" 
+              (click)="inquireBus()">
+              <span class="enquiry-text">{{ translationService.text('ENQUIRY', 'விசாரிக்க') }}</span>
+              <span class="enquiry-wa">💬</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    }
+  </div>
+</div>

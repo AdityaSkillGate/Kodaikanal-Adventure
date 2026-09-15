@@ -1,0 +1,435 @@
+.page-wrapper {
+  padding-bottom: 80px;
+}
+
+.page-hero {
+  background: linear-gradient(135deg, var(--forest) 0%, var(--forest-dark) 100%);
+  padding: 130px 0 60px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.hero-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.live-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(232, 196, 106, 0.4);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--gold);
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2ecc71;
+    animation: pulseGlow 1.8s infinite;
+  }
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  color: #ffffff;
+  margin: 8px 0 14px;
+}
+
+.page-subtitle {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.6;
+}
+
+/* Dashboard Container */
+.dashboard-container {
+  margin-top: -30px;
+  position: relative;
+  z-index: 10;
+}
+
+.telemetry-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.dash-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+
+  .c-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--forest-2);
+    letter-spacing: 1px;
+  }
+
+  .live-tag {
+    background: #27ae60;
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+  }
+
+  h3 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--forest);
+    margin: 0 0 4px;
+  }
+
+  p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin: 0;
+  }
+}
+
+/* Weather Display */
+.weather-display {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+
+  .temp-big {
+    display: flex;
+    align-items: baseline;
+    line-height: 1;
+
+    .temp-num {
+      font-family: var(--font-mono);
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--forest);
+    }
+
+    .temp-unit {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+    }
+  }
+
+  .weather-cond {
+    strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+
+    span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  }
+}
+
+.weather-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-light);
+
+  .m-item {
+    .m-label {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    strong {
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+  }
+}
+
+/* Sun Tracker */
+.sun-times-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+
+  .sun-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--paper-warm);
+    border-radius: var(--radius-sm);
+
+    .sun-icon { font-size: 1.5rem; }
+    .s-label { display: block; font-size: 0.7rem; color: var(--muted); }
+    .s-val { font-family: var(--font-mono); font-size: 1.1rem; color: var(--forest); }
+  }
+}
+
+.golden-hour-highlight {
+  background: rgba(232, 196, 106, 0.15);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+
+  .gh-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--gold-dark);
+    letter-spacing: 0.5px;
+  }
+
+  .gh-time {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 1.2rem;
+    color: var(--forest);
+    margin: 4px 0;
+  }
+
+  .gh-spot {
+    font-size: 0.8rem;
+    color: var(--ink);
+    margin: 0;
+
+    strong { color: var(--forest-2); }
+  }
+}
+
+/* Traffic Card */
+.traffic-content {
+  .traffic-icon-status {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 16px;
+
+    .t-emoji { font-size: 1.8rem; }
+    h4 { font-size: 1rem; color: var(--forest); margin: 0 0 4px; }
+    p { font-size: 0.82rem; color: #27ae60; font-weight: 600; margin: 0; }
+  }
+
+  .travel-advisory {
+    background: var(--paper-warm);
+    padding: 12px;
+    border-radius: var(--radius-sm);
+
+    .adv-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+
+    p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+  }
+}
+
+/* Dashboard Split Grid */
+.dashboard-split-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Crowd list */
+.crowd-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.crowd-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-light);
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .crowd-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    strong { font-size: 0.95rem; color: var(--forest); }
+    .spot-rec { font-size: 0.76rem; color: var(--muted); }
+  }
+
+  .crowd-meter-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    .meter-bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--line-light);
+      border-radius: 4px;
+      overflow: hidden;
+
+      .meter-bar-fill {
+        height: 100%;
+        border-radius: 4px;
+        transition: width 0.5s ease;
+
+        &.meter-low { background: #27ae60; }
+        &.meter-moderate { background: #f39c12; }
+        &.meter-busy { background: #e74c3c; }
+      }
+    }
+
+    .meter-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .crowd-badge-status {
+        font-size: 0.72rem;
+        font-weight: 700;
+
+        &.status-low { color: #27ae60; }
+        &.status-moderate { color: #d35400; }
+        &.status-busy { color: #c0392b; }
+      }
+
+      small {
+        font-size: 0.7rem;
+        color: var(--muted);
+      }
+    }
+  }
+}
+
+/* Seat Availability */
+.seat-status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0 24px;
+}
+
+.seat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--paper);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+
+  .seat-details {
+    .seat-date {
+      display: block;
+      font-size: 0.68rem;
+      font-family: var(--font-mono);
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    h4 {
+      font-size: 0.88rem;
+      color: var(--forest);
+      margin: 2px 0 0;
+    }
+  }
+
+  .seat-action-col {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .seat-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+
+      &.state-limited { background: #fdeeed; color: #c0392b; }
+      &.state-available { background: #e8f8f0; color: #1e824c; }
+    }
+
+    .btn-seat-book {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--forest);
+      text-decoration: underline;
+
+      &:hover { color: var(--gold-dark); }
+    }
+  }
+}
+
+.highlight-day-box {
+  background: linear-gradient(135deg, var(--forest-light), #ffffff);
+  border: 1.5px dashed var(--forest-2);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+
+  .h-tag {
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--gold-dark);
+  }
+
+  h4 {
+    font-size: 1.05rem;
+    color: var(--forest);
+    margin: 4px 0 6px;
+  }
+
+  p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+
+  .h-btn {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--forest-2);
+  }
+}

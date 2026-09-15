@@ -1,0 +1,301 @@
+@if (tour(); as pkg) {
+  <div class="detail-page">
+    <!-- Hero Banner with Background Image -->
+    <div class="detail-hero">
+      <img [src]="pkg.image" [alt]="pkg.title" class="hero-bg-img" />
+      <div class="hero-overlay"></div>
+      <div class="shell hero-content">
+        <a routerLink="/tours" class="back-link">{{ translationService.text('← Back to Tour Packages', '← அனைத்து சுற்றுலா தொகுப்புகளுக்கு திரும்ப') }}</a>
+        <div class="badge-row">
+          @if (pkg.badge) {
+            <span class="detail-badge">{{ pkg.badge }}</span>
+          }
+          <span class="duration-pill">⏱ {{ pkg.duration }}</span>
+          <span class="rating-pill">★ {{ pkg.rating }} ({{ pkg.reviewsCount }} {{ translationService.text('reviews', 'மதிப்பீடுகள்') }})</span>
+        </div>
+        <h1 class="pkg-title">
+          {{ translationService.isTamil() ? pkg.tamilTitle : pkg.title }}
+        </h1>
+      </div>
+    </div>
+
+    <!-- Main Content & Sticky Booking Card Grid -->
+    <div class="shell detail-grid">
+      <div class="detail-main-content">
+        <!-- Overview -->
+        <section class="content-card">
+          <h2>{{ translationService.isTamil() ? 'கண்ணோட்டம் & சிறப்பம்சங்கள்' : 'Overview & Experience' }}</h2>
+          <p class="description-text">
+            {{ translationService.isTamil() ? pkg.tamilDescription : pkg.description }}
+          </p>
+
+          <div class="highlights-grid">
+            @for (hl of (translationService.isTamil() ? pkg.tamilHighlights : pkg.highlights); track hl) {
+              <div class="hl-box">
+                <span class="hl-icon">✓</span>
+                <span>{{ hl }}</span>
+              </div>
+            }
+          </div>
+        </section>
+
+        <!-- Places to Visit (14 Points Client Section) -->
+        @if (pkg.placesToVisit && pkg.placesToVisit.length > 0) {
+          <section class="content-card places-card">
+            <div class="card-title-bar">
+              <div>
+                <h2>{{ translationService.isTamil() ? 'காண வேண்டிய இடங்கள் (' + pkg.placesToVisit.length + ' இடங்கள்)' : 'Places to Visit (' + pkg.placesToVisit.length + ' Signature Spots)' }}</h2>
+                <p class="section-sub">
+                  {{ translationService.isTamil() ? 'இந்த சுற்றுலாவில் நீங்கள் கண்டு ரசிக்கும் பிரதான ' + pkg.placesToVisit.length + ' இடங்கள்:' : 'Complete ' + pkg.placesToVisit.length + ' sightseeing viewpoints covered in this tour package:' }}
+                </p>
+              </div>
+              <span class="spots-badge">{{ pkg.placesToVisit.length }} {{ translationService.text('Landmark Spots', 'சுற்றுலா தலங்கள்') }}</span>
+            </div>
+
+            <div class="places-grid">
+              @for (place of (translationService.isTamil() && pkg.tamilPlacesToVisit ? pkg.tamilPlacesToVisit : pkg.placesToVisit); track place; let i = $index) {
+                <div class="place-chip">
+                  <span class="place-num">{{ i + 1 }}</span>
+                  <span class="place-name">{{ place }}</span>
+                </div>
+              }
+            </div>
+          </section>
+        }
+
+        <!-- Itinerary Timeline -->
+        <section class="content-card itinerary-card">
+          <div class="card-title-bar">
+            <div>
+              <h2>{{ translationService.isTamil() ? 'சுற்றுலா பயண அட்டவணை' : 'Tour Itinerary Timeline' }}</h2>
+              <p class="section-sub">
+                {{ translationService.isTamil() ? pkg.duration + ' வரை அமைதியான சாவகாசப் பயணம்.' : 'Scenic mountain circuit during ' + pkg.duration + ' at a relaxed pace.' }}
+              </p>
+            </div>
+            <span class="timing-badge">⏱ {{ pkg.duration }}</span>
+          </div>
+
+          <div class="timeline-wrapper">
+            @for (item of pkg.itinerary; track item.place) {
+              <div class="timeline-step">
+                <div class="step-marker">
+                  <span class="time-badge">{{ item.time }}</span>
+                </div>
+                <div class="step-body">
+                  <h4>{{ translationService.isTamil() && item.tamilPlace ? item.tamilPlace : item.place }}</h4>
+                  <p>{{ translationService.isTamil() && item.tamilDescription ? item.tamilDescription : item.description }}</p>
+                </div>
+              </div>
+            }
+          </div>
+        </section>
+
+        <!-- Inclusions & Exclusions -->
+        <section class="content-card inc-exc-card">
+          <h2>{{ translationService.isTamil() ? 'சேர்க்கப்பட்டுள்ளவை & விலக்கப்பட்டவை' : 'Inclusions & Exclusions' }}</h2>
+          <p class="section-sub">
+            {{ translationService.isTamil() ? 'வாடிக்கையாளர்களின் வசதிக்காக தெளிவான வழிகாட்டல் விபரம்:' : 'Transparent package terms and inclusions for a hassle-free trip:' }}
+          </p>
+          <div class="inc-exc-grid">
+            <div class="inc-col">
+              <div class="inc-head">
+                <span class="badge-dot green"></span>
+                <h3>{{ translationService.isTamil() ? 'சேர்க்கப்பட்டுள்ளவை (Included)' : "What's Included" }}</h3>
+              </div>
+              <ul class="policy-list">
+                @for (inc of (translationService.isTamil() && pkg.tamilIncluded ? pkg.tamilIncluded : pkg.included); track inc) {
+                  <li><span class="check">✓</span> <span>{{ inc }}</span></li>
+                }
+              </ul>
+            </div>
+            <div class="exc-col">
+              <div class="inc-head">
+                <span class="badge-dot red"></span>
+                <h3>{{ translationService.isTamil() ? 'விலக்கப்பட்டவை (Excluded)' : "What's Excluded" }}</h3>
+              </div>
+              <ul class="policy-list">
+                @for (exc of (translationService.isTamil() && pkg.tamilExcluded ? pkg.tamilExcluded : pkg.excluded); track exc) {
+                  <li><span class="cross">✕</span> <span>{{ exc }}</span></li>
+                }
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Client Tariff Rates Table (Price by Sharing & Price by Car) -->
+        @if (pkg.tariff) {
+          <section class="content-card tariff-card">
+            <h2>{{ translationService.isTamil() ? 'கட்டண விபரம் (Tariff & Rates)' : 'Tour Tariff & Vehicle Rates' }}</h2>
+            <p class="section-sub">
+              {{ translationService.isTamil() ? 'பகிர்வு சுற்றுலா மற்றும் பிரத்யேக சொகுசு கார் கட்டண விபரம்:' : 'Choose between budget-friendly sharing coach or sanitized private car options:' }}
+            </p>
+
+            <!-- Sharing Coach Box -->
+            @if (pkg.tariff.sharing; as sh) {
+              <div class="sharing-banner">
+                <div class="sh-left">
+                  <span class="sh-icon">🚌</span>
+                  <div>
+                    <h4>{{ translationService.isTamil() ? 'பகிர்வு சுற்றுலா கட்டணம் (Price by Sharing)' : 'Price by Sharing' }}</h4>
+                    <p>{{ sh.vehicle }} • {{ translationService.isTamil() ? 'ஒரு நபருக்கான கட்டணம்' : 'Per Person Seat Rate' }}</p>
+                  </div>
+                </div>
+                <div class="sh-rates">
+                  <div class="rate-pill off-season">
+                    <span class="r-tag">{{ translationService.text('Off Season', 'ஆஃப் சீசன்') }}</span>
+                    <strong class="r-val">{{ sh.offSeason }}</strong>
+                  </div>
+                  <div class="rate-pill season">
+                    <span class="r-tag">{{ translationService.text('Season', 'சீசன்') }}</span>
+                    <strong class="r-val">{{ sh.season }}</strong>
+                  </div>
+                </div>
+              </div>
+            }
+
+            <!-- Car Tariff Table -->
+            @if (pkg.tariff.carsHalfSeason || pkg.tariff.carsSeason) {
+              <div class="car-tariff-box">
+                <div class="car-tariff-header">
+                  <h4>🚗 {{ translationService.isTamil() ? 'பிரத்யேக கார் கட்டணங்கள் (Price by Car)' : 'Price by Car (Private Sanitized Vehicles)' }}</h4>
+                  <div class="season-toggle">
+                    <button type="button" class="s-btn" [class.active]="selectedSeasonTab() === 'halfSeason'" (click)="selectedSeasonTab.set('halfSeason')">
+                      {{ translationService.text('Half Season', 'பாதி சீசன்') }}
+                    </button>
+                    <button type="button" class="s-btn" [class.active]="selectedSeasonTab() === 'season'" (click)="selectedSeasonTab.set('season')">
+                      {{ translationService.text('Season', 'சீசன்') }}
+                    </button>
+                  </div>
+                </div>
+
+                <div class="table-responsive">
+                  <table class="tariff-table">
+                    <thead>
+                      <tr>
+                        <th>{{ translationService.text('Vehicle Model', 'வாகனம்') }}</th>
+                        <th>{{ translationService.text('Seating Capacity', 'இருக்கைகள்') }}</th>
+                        <th>{{ translationService.text('Rate (₹)', 'கட்டணம் (₹)') }}</th>
+                        <th>{{ translationService.text('Inclusion', 'உள்ளடக்கம்') }}</th>
+                        <th>{{ translationService.text('Action', 'முன்பதிவு') }}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (item of (selectedSeasonTab() === 'halfSeason' ? pkg.tariff.carsHalfSeason : pkg.tariff.carsSeason); track item.vehicle) {
+                        <tr>
+                          <td class="veh-cell">
+                            <span class="v-name">{{ item.vehicle }}</span>
+                          </td>
+                          <td>
+                            <span class="v-pax">{{ item.capacity || '4-7 Pax' }}</span>
+                          </td>
+                          <td class="v-price">
+                            <strong>₹ {{ item.price | number }}</strong>
+                          </td>
+                          <td class="v-inc">{{ translationService.text('Only Transportation', 'போக்குவரத்து மட்டும்') }}</td>
+                          <td>
+                            <a [routerLink]="['/booking']" [queryParams]="{service: 'tour', id: pkg.id, vehicle: item.vehicle, price: item.price}" class="btn-sm-book">
+                              {{ translationService.text('Book', 'புக் செய்') }}
+                            </a>
+                          </td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            }
+          </section>
+        }
+
+        <!-- Cancellation Policy -->
+        @if (pkg.cancellationPolicy && pkg.cancellationPolicy.length > 0) {
+          <section class="content-card cancellation-card">
+            <div class="cancel-head">
+              <span class="cancel-shield">🛡️</span>
+              <div>
+                <h2>{{ translationService.isTamil() ? 'ரத்து கொள்கை (Cancellation Policy)' : 'Cancellation Policy' }}</h2>
+                <p class="section-sub">{{ translationService.isTamil() ? 'பயண முன்பதிவு ரத்து செய்வதற்கான அதிகாரப்பூர்வ விதிமுறைகள்:' : 'Official refund and cancellation policy terms:' }}</p>
+              </div>
+            </div>
+            <div class="cancel-rules-grid">
+              @for (rule of (translationService.isTamil() && pkg.tamilCancellationPolicy ? pkg.tamilCancellationPolicy : pkg.cancellationPolicy); track rule) {
+                <div class="cancel-rule-card">
+                  <span class="rule-bullet">📌</span>
+                  <span class="rule-text">{{ rule }}</span>
+                </div>
+              }
+            </div>
+          </section>
+        }
+      </div>
+
+      <!-- Right Column: Booking Summary Card -->
+      <aside class="booking-sidebar">
+        <div class="booking-card glass-panel">
+          <div class="price-header">
+            <span class="price-lbl">{{ translationService.text('Starting Package Price', 'தொடக்க பேக்கேஜ் கட்டணம்') }}</span>
+            <div class="price-value">
+              <span class="cur">₹</span>
+              <span class="num">{{ calculatedPrice | number }}</span>
+              <span class="tax-text">{{ selectedSeasonTab() === 'season' ? translationService.text('Season Rate', 'சீசன் கட்டணம்') : translationService.text('Half Season Rate', 'பாதி சீசன் கட்டணம்') }}</span>
+            </div>
+          </div>
+
+          <!-- Vehicle Choice -->
+          <div class="vehicle-selector">
+            <label class="veh-label">{{ translationService.text('Choose Preferred Private Vehicle:', 'விருப்பமான வாகனத்தைத் தேர்ந்தெடுக்கவும்:') }}</label>
+            <div class="veh-options">
+              <button class="veh-btn" [class.selected]="selectedVehicle() === 'sedan'" (click)="setVehicle('sedan')">
+                <span class="veh-icon">🚗</span>
+                <strong>Sedan / Etios</strong>
+                <small>{{ translationService.text('Up to 4 Pax', '4 பேர் வரை') }}</small>
+              </button>
+              <button class="veh-btn" [class.selected]="selectedVehicle() === 'suv'" (click)="setVehicle('suv')">
+                <span class="veh-icon">🚙</span>
+                <strong>Innova / SUV</strong>
+                <small>{{ translationService.text('Up to 7 Pax', '7 பேர் வரை') }}</small>
+              </button>
+              <button class="veh-btn" [class.selected]="selectedVehicle() === 'tempo'" (click)="setVehicle('tempo')">
+                <span class="veh-icon">🚐</span>
+                <strong>Tempo</strong>
+                <small>{{ translationService.text('Up to 14 Pax', '14 பேர் வரை') }}</small>
+              </button>
+            </div>
+          </div>
+
+          <!-- Perks Checklist -->
+          <ul class="perks-list">
+            <li>✓ {{ translationService.text('Sanitized Private Vehicle & Fuel', 'சுத்தமான பிரத்யேக வாகனம் & எரிபொருள்') }}</li>
+            <li>✓ {{ translationService.text('Experienced Mountain Specialist Driver', 'அனுபவமிக்க மலைப்பாதை ஓட்டுநர்') }}</li>
+            <li>✓ {{ translationService.text('Free Hotel Pickup & Drop-off in Kodai', 'கொடையில் இலவச ஹோட்டல் பிக்அப் & டிராப்') }}</li>
+            <li>✓ {{ translationService.text('Tolls, Parking & Checkpost Passes', 'சுங்கச்சாவடி, பார்க்கிங் கட்டணங்கள் உள்ளடக்கம்') }}</li>
+          </ul>
+
+          <!-- Action Buttons -->
+          <div class="sidebar-actions">
+            <a [routerLink]="['/booking']" [queryParams]="{service: 'tour', id: pkg.id, vehicle: selectedVehicle(), price: calculatedPrice}" class="btn btn-gold btn-block">
+              {{ translationService.text('Proceed to Instant Booking', 'உடனடி முன்பதிவு செய்ய') }}
+            </a>
+
+            <a [href]="'https://wa.me/919786443258?text=' + ('Hi Kodai Adventure Tours, I want to book ' + pkg.title + ' with ' + selectedVehicle() + ' (₹' + calculatedPrice + ')')" target="_blank" class="btn btn-whatsapp btn-block">
+              <span>💬 {{ translationService.text('Book on WhatsApp (+91 97864 43258)', 'வாட்ஸ்அப்பில் முன்பதிவு செய்ய (+91 97864 43258)') }}</span>
+            </a>
+          </div>
+
+          <div class="help-box">
+            <span class="help-icon">📞</span>
+            <p>{{ translationService.text('Direct Enquiries & Bookings:', 'நேரடி புக்கிங் & தொலைபேசி உதவி:') }}<br/>
+              <strong><a href="tel:+919786443258" class="call-link">+91 97864 43258</a></strong> / <strong><a href="tel:+918838269450" class="call-link">88382 69450</a></strong>
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+} @else {
+  <div class="shell not-found-wrapper">
+    <h2>Package Not Found</h2>
+    <p>The requested tour package could not be located.</p>
+    <a routerLink="/tours" class="btn btn-primary">Browse All Packages</a>
+  </div>
+}

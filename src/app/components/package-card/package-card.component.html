@@ -1,0 +1,62 @@
+<div class="tour-card card-hover-lift">
+  <!-- Image Header -->
+  <div class="card-media">
+    <img [src]="tour.image" [alt]="tour.title" loading="lazy" class="card-img" />
+    @if (tour.badge) {
+      <span class="card-badge">{{ translationService.isTamil() ? (tour.badge === 'Best Seller' ? 'அதிகம் விற்கப்படுவது' : tour.badge) : tour.badge }}</span>
+    }
+    <div class="duration-tag">
+      <span>⏱</span>
+      <span>{{ tour.duration }}</span>
+    </div>
+  </div>
+
+  <!-- Card Body -->
+  <div class="card-body">
+    <div class="rating-row">
+      <span class="stars">★ {{ tour.rating }}</span>
+      <span class="reviews">({{ tour.reviewsCount }} {{ translationService.text('reviews', 'மதிப்பீடுகள்') }})</span>
+    </div>
+
+    <h3 class="tour-title">
+      {{ translationService.isTamil() ? tour.tamilTitle : tour.title }}
+    </h3>
+
+    <p class="tour-desc">
+      {{ translationService.isTamil() ? tour.tamilDescription : tour.description }}
+    </p>
+
+    <!-- Highlights Pill List -->
+    <div class="highlights-list">
+      @for (hl of (translationService.isTamil() ? tour.tamilHighlights : tour.highlights).slice(0, 3); track hl) {
+        <div class="hl-item">
+          <span class="hl-check">✓</span>
+          <span>{{ hl }}</span>
+        </div>
+      }
+    </div>
+
+    <!-- Pricing and CTAs -->
+    <div class="card-footer-row">
+      <div class="price-col">
+        <span class="price-label">{{ translationService.t('packages.startingFrom') }}</span>
+        <div class="price-amount">
+          <span class="currency">₹</span>
+          <span class="amount">{{ tour.price | number }}</span>
+          @if (tour.originalPrice) {
+            <span class="original-price">₹{{ tour.originalPrice | number }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <a [routerLink]="['/tours', tour.id]" class="btn-details">
+          {{ translationService.t('packages.viewDetails') }}
+        </a>
+        <a [routerLink]="['/booking']" [queryParams]="{service: 'tour', id: tour.id}" class="btn-book">
+          {{ translationService.t('packages.bookTour') }}
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

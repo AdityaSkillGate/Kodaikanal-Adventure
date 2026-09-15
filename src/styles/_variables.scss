@@ -1,0 +1,47 @@
+// Theme variables for Kodaikanal Adventure Tours
+:root {
+  --forest: #12372a;
+  --forest-2: #285d49;
+  --forest-3: #1b4938;
+  --forest-dark: #0a1f18;
+  --forest-light: #eaf1ed;
+  --gold: #e8c46a;
+  --gold-light: #f7e6b8;
+  --gold-dark: #c79e3b;
+  --ink: #16261f;
+  --ink-light: #2c3e35;
+  --muted: #65736b;
+  --muted-light: #8e9e95;
+  --line: #dce2db;
+  --line-light: #edf2ee;
+  --paper: #fbfaf5;
+  --paper-card: #ffffff;
+  --paper-warm: #f4f2e9;
+  
+  // Accents
+  --danger: #d9534f;
+  --warning: #f39c12;
+  --success: #27ae60;
+  --info: #2980b9;
+  
+  // Typography
+  --font-display: 'Cinzel Decorative', Georgia, serif;
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Space Grotesk', monospace;
+  
+  // Shadows & Radii
+  --shadow-sm: 0 4px 15px rgba(18, 55, 42, 0.06);
+  --shadow: 0 20px 55px rgba(18, 55, 42, 0.12);
+  --shadow-lg: 0 30px 70px rgba(18, 55, 42, 0.18);
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 28px;
+  --radius-full: 9999px;
+  
+  // Glassmorphism
+  --glass: rgba(255, 255, 255, 0.88);
+  --glass-dark: rgba(18, 55, 42, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.28);
+}

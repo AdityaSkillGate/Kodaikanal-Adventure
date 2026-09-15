@@ -1,0 +1,52 @@
+// Typography styles for Kodaikanal Adventure Tours
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--forest);
+  margin-top: 0;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  letter-spacing: 1px;
+}
+
+.section-tag {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 2.5px;
+  font-weight: 700;
+  color: var(--forest-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(40, 93, 73, 0.08);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  color: var(--forest);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 680px;
+  line-height: 1.6;
+  margin: 0 auto;
+}
+
+.stat-num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}

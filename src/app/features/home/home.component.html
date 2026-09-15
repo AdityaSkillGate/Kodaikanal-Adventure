@@ -1,0 +1,334 @@
+<!-- Hero Section -->
+<app-hero></app-hero>
+
+<!-- Mini Live Explorer Ticker Strip -->
+<!-- <section class="live-strip-section">
+  <div class="shell live-strip-container">
+    <div class="live-badge">
+      <span class="pulse-dot"></span>
+      <strong>{{ translationService.text('LIVE EXPLORER TELEMETRY', 'நேரலை மலை கண்காணிப்பு') }}</strong>
+    </div>
+
+    <div class="live-scroll-items">
+      <div class="ticker-item">
+        <span>🌦 {{ translationService.text('Weather:', 'வானிலை:') }}</span>
+        <strong>{{ weatherService.weather().temperature }}°C {{ translationService.isTamil() ? weatherService.weather().tamilCondition : weatherService.weather().condition }}</strong>
+      </div>
+      <div class="ticker-sep">•</div>
+      <div class="ticker-item">
+        <span>👥 {{ translationService.text('Tourist Density:', 'கூட்ட நெரிசல்:') }}</span>
+        <strong style="color: #27ae60;">{{ translationService.text('Pine Forest 🟢 Low', 'பைன் காடு 🟢 குறைவு') }}</strong> | <strong style="color: #f39c12;">{{ translationService.text('Kodai Lake 🟡 Moderate', 'கொடை ஏரி 🟡 மிதம்') }}</strong>
+      </div>
+      <div class="ticker-sep">•</div>
+      <div class="ticker-item">
+        <span>🌅 {{ translationService.text('Sunset Golden Hour:', 'சூரிய அஸ்தமன நேரம்:') }}</span>
+        <strong>{{ weatherService.sunTracker().goldenHourPhotography }}</strong>
+      </div>
+      <div class="ticker-sep">•</div>
+      <div class="ticker-item">
+        <span>🚙 {{ translationService.text('Ghat Road:', 'மலைப்பாதை:') }}</span>
+        <strong>{{ translationService.isTamil() ? weatherService.weather().tamilGhatRoadStatus : weatherService.weather().ghatRoadStatus }}</strong>
+      </div>
+    </div>
+
+    <a routerLink="/dashboard" class="live-link-cta">{{ translationService.text('Open Full Dashboard →', 'முழு தகவல் மையம் பார்க்க →') }}</a>
+  </div>
+</section> -->
+
+<!-- Popular Tour Packages Section -->
+<section id="featured-tours" class="section-padded">
+  <div class="shell">
+    <div class="section-header-center">
+      <span class="section-tag">{{ translationService.text('CURATED EXPEDITIONS', 'பிரத்யேக தொகுப்புகள்') }}</span>
+      <h2 class="section-title">{{ translationService.t('packages.title') }}</h2>
+      <p class="section-subtitle">{{ translationService.t('packages.subtitle') }}</p>
+
+      <!-- Category Filter Pills -->
+      <div class="filter-pills-row">
+        <button class="filter-pill" [class.active]="selectedCategory() === 'all'" (click)="filterCategory('all')">
+          {{ translationService.text('All 8 Circuits', 'அனைத்து 8 தொகுப்புகள்') }}
+        </button>
+        <button class="filter-pill" [class.active]="selectedCategory() === 'popular'" (click)="filterCategory('popular')">
+          {{ translationService.text('⭐ Best Sellers', '⭐ அதிகம் விற்பனையானவை') }}
+        </button>
+        <button class="filter-pill" [class.active]="selectedCategory() === 'forest'" (click)="filterCategory('forest')">
+          {{ translationService.text('🌲 Forest & Berijam', '🌲 காடுகள் & பெரிஜம்') }}
+        </button>
+        <button class="filter-pill" [class.active]="selectedCategory() === 'village'" (click)="filterCategory('village')">
+          {{ translationService.text('🌾 Village & Terraces', '🌾 கிராமம் & படிமுறை') }}
+        </button>
+        <button class="filter-pill" [class.active]="selectedCategory() === 'honeymoon'" (click)="filterCategory('honeymoon')">
+          {{ translationService.text('💖 Honeymoon Special', '💖 ஹனிமூன் சிறப்பு') }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Packages Grid -->
+    <div class="grid-responsive-3 packages-grid">
+      @for (tour of filteredPackages; track tour.id) {
+        <app-package-card [tour]="tour"></app-package-card>
+      }
+    </div>
+
+    <div class="section-bottom-action">
+      <a routerLink="/tours" class="btn btn-primary">
+        <span>{{ translationService.text('View All 8 Tour Packages', 'அனைத்து 8 தொகுப்புகளையும் பார்க்க') }}</span>
+        <span>→</span>
+      </a>
+      <a routerLink="/planner" class="btn btn-outline">
+        <span>{{ translationService.text('✨ Custom AI Itinerary Planner', '✨ AI பயண திட்டமிடுதல்') }}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Adventure Activities Section (plan.md) -->
+<section class="section-padded bg-warm">
+  <div class="shell">
+    <div class="section-header-center">
+      <span class="section-tag">{{ translationService.text('THRILL & WILDERNESS', 'சாகச & வனப்பகுதி') }}</span>
+      <h2 class="section-title">{{ translationService.t('adventure.title') }}</h2>
+      <p class="section-subtitle">{{ translationService.t('adventure.subtitle') }}</p>
+    </div>
+
+    <div class="adventure-grid">
+      @for (act of tourService.adventureActivities().slice(0, 6); track act.id) {
+        <div class="adventure-card card-hover-lift">
+          <div class="act-img-wrapper">
+            <img [src]="act.image" [alt]="act.title" loading="lazy" />
+            <span class="difficulty-badge" [ngClass]="'diff-' + act.difficulty.toLowerCase()">
+              {{ act.difficulty }}
+            </span>
+            <span class="act-duration">⏱ {{ act.duration }}</span>
+          </div>
+          <div class="act-body">
+            <h3 class="act-title">{{ translationService.isTamil() ? act.tamilTitle : act.title }}</h3>
+            <p class="act-desc">{{ act.description }}</p>
+            <div class="act-meta">
+              <span>📍 {{ act.location }}</span>
+              <strong class="act-price">₹{{ act.price | number }} <small>{{ translationService.text('/ person', '/ நபர்') }}</small></strong>
+            </div>
+            <a [routerLink]="['/booking']" [queryParams]="{service: 'adventure', id: act.id}" class="act-btn">
+              <span>{{ translationService.t('adventure.joinAdventure') }} →</span>
+            </a>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="section-bottom-action">
+      <a routerLink="/adventure" class="btn btn-primary">
+        <span>{{ translationService.text('Explore All 8 Adventure Activities →', 'அனைத்து 8 சாகசங்களை காண்க →') }}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Top Destinations Section (Interactive Cards) -->
+<section class="section-padded">
+  <div class="shell">
+    <div class="section-header-center">
+      <span class="section-tag">{{ translationService.text('NATURAL WONDERS', 'இயற்கை அதிசயங்கள்') }}</span>
+      <h2 class="section-title">{{ translationService.text('Iconic Kodaikanal Landmarks', 'கொடைக்கானலின் முக்கிய அடையாளங்கள்') }}</h2>
+      <p class="section-subtitle">{{ translationService.text('From cloud-kissing granite pillars to 3,000-year-old terraced green valleys.', 'மேகங்களை முத்தமிடும் கருங்கல் தூண்கள் முதல் 3,000 வருட படிமுறை கிராமங்கள் வரை.') }}</p>
+    </div>
+
+    <div class="grid-responsive-3 dest-grid">
+      @for (dest of tourService.destinations(); track dest.id) {
+        <app-destination-card [destination]="dest"></app-destination-card>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us & Statistics Section -->
+<section class="section-padded why-section">
+  <div class="shell">
+    <div class="why-grid">
+      <div class="why-info">
+        <span class="section-tag">{{ translationService.text('THE LOCAL ADVANTAGE', 'உள்ளூர் நிபுணத்துவம்') }}</span>
+        <h2 class="section-title" style="color:#ffffff;">{{ translationService.text('Why Travel With Kodaikanal Adventure Tours?', 'கொடைக்கானல் அட்வென்ச்சர் டூர்ஸை ஏன் தேர்ந்தெடுக்க வேண்டும்?') }}</h2>
+        <p class="why-lead">
+          {{ translationService.text('We are not a generic outstation aggregator. We are born and raised in these hills, knowing every hairpin bend, mist timing, and hidden trail.', 'நாங்கள் வெறும் இடைத்தரகர் அல்ல. இந்த மலையிலேயே பிறந்து வளர்ந்தவர்கள், ஒவ்வொரு கொண்டை ஊசி வளைவும், பனிமூட்ட நேரமும், மறைக்கப்பட்ட பாதைகளும் எங்களுக்கு அத்துபடி.') }}
+        </p>
+
+        <div class="pillars-list">
+          <div class="pillar-item">
+            <div class="pillar-icon">🛡️</div>
+            <div>
+              <h4>{{ translationService.text('Verified Hill Drivers & Fleet', 'சான்றளிக்கப்பட்ட மலை ஓட்டுநர்கள்') }}</h4>
+              <p>{{ translationService.text('Experienced mountain chauffeurs trained specifically for steep ghat sections, hairpin bends, and heavy mist navigation.', 'செங்குத்தான மலைப்பாதைகள், கொண்டை ஊசி வளைவுகள் மற்றும் அடர்ந்த பனிமூட்டத்தில் ஓட்டுவதில் பயிற்சி பெற்ற அனுபவமிக்க ஓட்டுநர்கள்.') }}</p>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon">🎫</div>
+            <div>
+              <h4>{{ translationService.text('Official Forest E-Permits Handled', 'வனத்துறை இ-பர்மிட் வசதி') }}</h4>
+              <p>{{ translationService.text('Guaranteed entry passes for restricted eco-reserves like Berijam Lake and Silent Valley without waiting in long queues.', 'பெரிஜம் ஏரி மற்றும் சைலண்ட் வேலி போன்ற தடைசெய்யப்பட்ட பகுதிகளுக்கான அனுமதி வரிசையில் நிற்காமல் நேரடியாகப் பெறப்படும்.') }}</p>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon">💎</div>
+            <div>
+              <h4>{{ translationService.text('Transparent Fixed Fares', 'மறைமுக கட்டணங்கள் அற்ற வெளிப்படைத்தன்மை') }}</h4>
+              <p>{{ translationService.text('Zero hidden charges, sudden toll surprises, or forced shopping stops. Pure sightseeing at your own pace.', 'மறைமுக கட்டணங்கள் இல்லை, திடீர் டோல் அதிர்ச்சிகள் இல்லை, கட்டாய கடைகள் நிறுத்தம் இல்லை. உங்கள் விருப்பப்படி சுதந்திரமான சுற்றுலா.') }}</p>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon">🤖</div>
+            <div>
+              <h4>{{ translationService.text('Smart Travel-Tech & 24/7 AI Guide', 'ஸ்மார்ட் டிராவல் டெக் & AI வழிகாட்டி') }}</h4>
+              <p>{{ translationService.text('Kodai Guide AI assistant, live crowd meters, and custom budget estimators to plan the smartest trip possible.', 'AI வழிகாட்டி, நேரலை கூட்ட நெரிசல் அளவீடு மற்றும் பட்ஜெட் கால்குலேட்டர் மூலம் சிறந்த பயணத்தை திட்டமிடுங்கள்.') }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistics Showcase -->
+      <div class="why-stats-panel glass-panel-dark">
+        <h3 class="stats-headline">{{ translationService.text('Our Mountain Milestones', 'எங்கள் மலையக மைல்கற்கள்') }}</h3>
+        <p class="stats-sub">{{ translationService.text('Delivering unforgettable memories across the Western Ghats since 2012.', '2012 முதல் மேற்கு தொடர்ச்சி மலையில் மறக்க முடியாத நினைவுகளை வழங்கி வருகிறோம்.') }}</p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-num">15,000+</span>
+            <span class="stat-label">{{ translationService.text('Happy Explorers Hosted', 'மகிழ்ந்த பயணிகள்') }}</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">98.6%</span>
+            <span class="stat-label">{{ translationService.text('5-Star Google Reviews', '5-ஸ்டார் கூகிள் மதிப்பீடுகள்') }}</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">12+</span>
+            <span class="stat-label">{{ translationService.text('Exclusive Secret Trails', 'பிரத்யேக மறைந்திருக்கும் பாதைகள்') }}</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">24 / 7</span>
+            <span class="stat-label">{{ translationService.text('Ghat Road Breakdown Support', 'மலைப்பாதை அவசர உதவி') }}</span>
+          </div>
+        </div>
+
+        <div class="stats-cta">
+          <span>{{ translationService.text('Ready for your mountain getaway?', 'உங்கள் மலை விடுமுறைக்கு தயாரா?') }}</span>
+          <a routerLink="/booking" class="btn btn-gold" style="width:100%;">
+            {{ translationService.text('Start Your Booking Now', 'இப்போதே முன்பதிவு செய்யுங்கள்') }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Customer Reviews Section (Google Review Style) -->
+<section class="section-padded">
+  <div class="shell">
+    <div class="section-header-center">
+      <span class="section-tag">{{ translationService.text('TESTIMONIALS', 'வாடிக்கையாளர் கருத்துகள்') }}</span>
+      <h2 class="section-title">{{ translationService.text('Loved by Over 15,000 Travelers', '15,000+ பயணிகளின் நன்மதிப்பு பெற்றது') }}</h2>
+      <p class="section-subtitle">{{ translationService.text('Real experiences shared by families, couples, and adventure squads.', 'குடும்பங்கள், தம்பதிகள் மற்றும் சாகச பயணிகளின் உண்மையான அனுபவங்கள்.') }}</p>
+    </div>
+
+    <div class="grid-responsive-3 reviews-grid">
+      @for (rev of testimonials(); track rev.name) {
+        <div class="review-card card-hover-lift">
+          <div class="review-header">
+            <img [src]="rev.avatar" [alt]="rev.name" class="reviewer-avatar" />
+            <div class="reviewer-meta">
+              <strong>{{ rev.name }}</strong>
+              <span>{{ rev.location }} • {{ rev.date }}</span>
+            </div>
+            <div class="google-badge">
+              <span class="g-color">G</span>
+              <span>Review</span>
+            </div>
+          </div>
+
+          <div class="star-rating">
+            ★★★★★
+          </div>
+
+          <p class="review-text">
+            "{{ translationService.isTamil() && rev.tamilText ? rev.tamilText : rev.text }}"
+          </p>
+
+          <div class="review-tour-tag">
+            <span>{{ translationService.text('Tour: ', 'சுற்றுலா: ') }}</span>
+            <strong>{{ rev.tourName }}</strong>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Tourist Photo Wall (#KodaiAdventure) -->
+<section class="section-padded bg-warm">
+  <div class="shell">
+    <div class="section-header-center">
+      <span class="section-tag">{{ translationService.text('COMMUNITY GALLERY', 'புகைப்பட தொகுப்பு') }}</span>
+      <h2 class="section-title">{{ translationService.text('#KodaiAdventure Moments', '#KodaiAdventure நினைவுகள்') }}</h2>
+      <p class="section-subtitle">{{ translationService.text('Captured through the lens of our adventurous guests across mist, pine, and ridge.', 'பனிமூட்டம், பைன் காடுகள் மற்றும் மலை முகடுகளில் எங்கள் பயணிகள் எடுத்த அழகிய புகைப்படங்கள்.') }}</p>
+    </div>
+
+    <div class="gallery-grid">
+      @for (item of galleryItems(); track item.caption) {
+        <div class="gallery-item card-hover-lift">
+          <img [src]="item.image" [alt]="item.caption" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="gallery-tag">{{ item.tag }}</span>
+            <p>{{ item.caption }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Frequently Asked Questions -->
+<section class="section-padded">
+  <div class="shell faq-container">
+    <div class="section-header-center">
+      <span class="section-tag">{{ translationService.text('HAVE QUESTIONS?', 'கேள்விகள் உள்ளதா?') }}</span>
+      <h2 class="section-title">{{ translationService.text('Frequently Asked Questions', 'அடிக்கடி கேட்கப்படும் கேள்விகள்') }}</h2>
+      <p class="section-subtitle">{{ translationService.text('Everything you need to know about tour timings, cab tariffs, and forest permissions.', 'சுற்றுலா நேரம், டாக்சி கட்டணம் மற்றும் வனத்துறை அனுமதிகள் பற்றி நீங்கள் அறிய வேண்டிய அனைத்தும்.') }}</p>
+    </div>
+
+    <div class="faq-accordion-list">
+      @for (faq of faqs(); track faq.question; let i = $index) {
+        <div class="faq-item" [class.is-open]="faq.isOpen">
+          <button class="faq-question-btn" (click)="toggleFaq(i)">
+            <span>{{ translationService.isTamil() ? faq.tamilQuestion : faq.question }}</span>
+            <span class="faq-toggle-icon">{{ faq.isOpen ? '−' : '+' }}</span>
+          </button>
+          @if (faq.isOpen) {
+            <div class="faq-answer-body animate-fade-in">
+              <p>{{ translationService.isTamil() ? faq.tamilAnswer : faq.answer }}</p>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- WhatsApp Direct CTA Banner -->
+<section class="whatsapp-cta-section">
+  <div class="shell cta-box">
+    <div class="cta-content">
+      <span class="cta-tag">{{ translationService.text('PLAN WITH A LOCAL EXPERT', 'உள்ளூர் நிபுணருடன் திட்டமிடுங்கள்') }}</span>
+      <h2>{{ translationService.text('Planning a Trip to Kodaikanal?', 'கொடைக்கானல் பயணம் திட்டமிடுகிறீர்களா?') }}</h2>
+      <p>{{ translationService.text('Chat directly with our senior tour planner on WhatsApp. Get customized itineraries, instant cab rates, and slot confirmations in minutes.', 'எங்கள் சுற்றுலா நிபுணருடன் வாட்ஸ்அப்பில் நேரடியாக பேசுங்கள். விருப்பத்திற்கேற்ற பயண திட்டம், டாக்சி கட்டணங்கள் மற்றும் உடனடி முன்பதிவை சில நிமிடங்களில் பெறுங்கள்.') }}</p>
+    </div>
+    <div class="cta-actions">
+      <a href="https://wa.me/919488212345?text=Hello%20Kodai%20Adventure%20Tours,%20I%20want%20to%20plan%20a%20trip" target="_blank" class="btn btn-whatsapp btn-lg">
+        <span>💬 {{ translationService.text('Chat on WhatsApp (+91 94882 12345)', 'வாட்ஸ்அப்பில் பேச (+91 94882 12345)') }}</span>
+      </a>
+      <button class="btn btn-outline-white btn-lg" (click)="chatbotService.toggleChat()">
+        <span>{{ translationService.text('Ask Kodai Guide AI', 'AI வழிகாட்டியிடம் கேட்க') }}</span>
+      </button>
+    </div>
+  </div>
+</section>

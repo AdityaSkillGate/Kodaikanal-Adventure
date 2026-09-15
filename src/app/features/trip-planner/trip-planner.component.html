@@ -1,0 +1,293 @@
+<div class="page-wrapper">
+  <!-- Hero Section -->
+  <section class="page-hero">
+    <div class="shell hero-inner">
+      <span class="section-tag">{{ translationService.text('TRAVEL-TECH SUITE', 'நவீன பயண வழிகாட்டி') }}</span>
+      <h1 class="page-title">{{ translationService.text('AI Trip Planner & Budget Tools', 'AI பயண திட்டம் & பட்ஜெட் கருவிகள்') }}</h1>
+      <p class="page-subtitle">
+        {{ translationService.text('Generate custom day-wise itineraries, calculate live travel budgets with transparent pricing, and compare tour circuits.', 'நாள் வாரியான தனிப்பயன் பயணத்திட்டம், வெளிப்படையான பட்ஜெட் கணக்கீடு மற்றும் சுற்றுலா தொகுப்புகளின் ஒப்பீடு.') }}
+      </p>
+
+      <!-- Sub Tool Tabs -->
+      <div class="planner-tabs">
+        <button class="tool-tab-btn" [class.active]="activeTool() === 'planner'" (click)="setTool('planner')">
+          🤖 {{ translationService.text('AI Trip Planner', 'AI பயண திட்டம்') }}
+        </button>
+        <button class="tool-tab-btn" [class.active]="activeTool() === 'calculator'" (click)="setTool('calculator')">
+          🧮 {{ translationService.text('Budget Calculator', 'பட்ஜெட் கால்குலேட்டர்') }}
+        </button>
+        <button class="tool-tab-btn" [class.active]="activeTool() === 'compare'" (click)="setTool('compare')">
+          ⚖️ {{ translationService.text('Tour Comparison Tool', 'சுற்றுலா ஒப்பீடு') }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="shell content-container">
+    <!-- TOOL 1: AI Trip Planner -->
+    @if (activeTool() === 'planner') {
+      <div class="planner-workspace animate-fade-in">
+        <!-- Planner Parameters Card -->
+        <div class="planner-config-card glass-panel">
+          <h3>{{ translationService.text('Configure Your Adventure', 'உங்கள் பயணத்தை அமைத்திடுங்கள்') }}</h3>
+
+          <div class="config-row">
+            <label class="cfg-lbl">{{ translationService.text('Trip Duration:', 'பயண நாட்கள்:') }}</label>
+            <div class="pill-selector">
+              <button [class.selected]="planDuration() === 1" (click)="planDuration.set(1); generatePlan()">1 {{ translationService.text('Day', 'நாள்') }}</button>
+              <button [class.selected]="planDuration() === 2" (click)="planDuration.set(2); generatePlan()">2 {{ translationService.text('Days', 'நாட்கள்') }}</button>
+              <button [class.selected]="planDuration() === 3" (click)="planDuration.set(3); generatePlan()">3 {{ translationService.text('Days', 'நாட்கள்') }}</button>
+              <button [class.selected]="planDuration() === 4" (click)="planDuration.set(4); generatePlan()">4+ {{ translationService.text('Days', 'நாட்கள்') }}</button>
+            </div>
+          </div>
+
+          <div class="config-row">
+            <label class="cfg-lbl">{{ translationService.text('Who are you travelling with?', 'யாருடன் பயணிக்கிறீர்கள்?') }}</label>
+            <div class="pill-selector">
+              <button [class.selected]="travelCompanion() === 'couple'" (click)="travelCompanion.set('couple'); generatePlan()">👫 {{ translationService.text('Couple', 'தம்பதியர்') }}</button>
+              <button [class.selected]="travelCompanion() === 'family'" (click)="travelCompanion.set('family'); generatePlan()">👨‍👩‍👧‍👦 {{ translationService.text('Family', 'குடும்பம்') }}</button>
+              <button [class.selected]="travelCompanion() === 'friends'" (click)="travelCompanion.set('friends'); generatePlan()">🏕 {{ translationService.text('Friends Squad', 'நண்பர்கள் குழு') }}</button>
+              <button [class.selected]="travelCompanion() === 'solo'" (click)="travelCompanion.set('solo'); generatePlan()">🎒 {{ translationService.text('Solo Explorer', 'தனிப்பயணி') }}</button>
+            </div>
+          </div>
+
+          <div class="config-row">
+            <label class="cfg-lbl">{{ translationService.text('Travel Pace:', 'பயண வேகம்:') }}</label>
+            <div class="pill-selector">
+              <button [class.selected]="travelPace() === 'scenic'" (click)="travelPace.set('scenic'); generatePlan()">🌄 {{ translationService.text('Scenic & Photo-First', 'இயற்கைக் காட்சிகள் & புகைப்படம்') }}</button>
+              <button [class.selected]="travelPace() === 'relaxed'" (click)="travelPace.set('relaxed'); generatePlan()">☕ {{ translationService.text('Relaxed & Leisure', 'அமைதியான & நிதானமான பயணம்') }}</button>
+              <button [class.selected]="travelPace() === 'adventurous'" (click)="travelPace.set('adventurous'); generatePlan()">🥾 {{ translationService.text('Thrill & Treks', 'சாகச மலையேற்றம்') }}</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generated Day-Wise Itinerary Stream -->
+        <div class="itinerary-stream">
+          @if (isGenerating()) {
+            <div class="generating-box">
+              <span class="gen-spinner">🧭</span>
+              <p>{{ translationService.text('Crafting your custom mountain itinerary...', 'உங்கள் பயணத் திட்டத்தை உருவாக்குகிறது...') }}</p>
+            </div>
+          } @else {
+            @for (day of generatedItinerary(); track day.dayNumber) {
+              <div class="itinerary-day-card glass-panel">
+                <div class="day-head">
+                  <span class="day-badge">{{ translationService.text('DAY ', 'நாள் ') }}{{ day.dayNumber }}</span>
+                  <h4>{{ day.theme }}</h4>
+                </div>
+
+                <div class="day-timeline">
+                  @for (step of day.schedule; track step.activity) {
+                    <div class="time-item">
+                      <span class="time-tag">{{ step.time }}</span>
+                      <div class="time-content">
+                        <strong>{{ step.activity }}</strong>
+                        <p>{{ step.description }}</p>
+                        @if (step.foodStop) {
+                          <span class="food-tag">🍛 {{ translationService.text('Recommended Food Stop: ', 'பரிந்துரைக்கப்படும் உணவகம்: ') }}<em>{{ step.foodStop }}</em></span>
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+
+            <div class="itinerary-actions">
+              <a [href]="'https://wa.me/919488212345?text=Hi%20Kodai%20Adventure%20Tours,%20I%20like%20the%20' + planDuration() + '-day%20itinerary%20for%20' + travelCompanion() + '.%20Please%20quote.'" target="_blank" class="btn btn-whatsapp btn-lg">
+                <span>💬 {{ translationService.text('Book This Exact Itinerary on WhatsApp', 'வாட்ஸ்அப்பில் இந்த திட்டத்தை புக் செய்ய') }}</span>
+              </a>
+              <a routerLink="/booking" class="btn btn-gold btn-lg">
+                <span>{{ translationService.text('Proceed to Online Booking', 'ஆன்லைன் முன்பதிவுக்கு செல்ல') }}</span>
+              </a>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- TOOL 2: Budget Calculator -->
+    @if (activeTool() === 'calculator') {
+      <div class="calculator-workspace animate-fade-in">
+        <div class="calc-inputs-card glass-panel">
+          <h3>{{ translationService.text('Input Trip Parameters', 'பயண விபரங்களை உள்ளிடவும்') }}</h3>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>{{ translationService.text('Number of Adults', 'பெரியவர்கள் எண்ணிக்கை') }}</label>
+              <input type="number" [(ngModel)]="calcAdults" min="1" max="25" />
+            </div>
+            <div class="form-group">
+              <label>{{ translationService.text('Children (Under 10)', 'குழந்தைகள் (10 வயதுக்குட்பட்டோர்)') }}</label>
+              <input type="number" [(ngModel)]="calcChildren" min="0" max="10" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>{{ translationService.text('Trip Duration (Days)', 'பயண நாட்கள்') }}</label>
+            <input type="number" [(ngModel)]="calcDays" min="1" max="10" />
+          </div>
+
+          <div class="form-group">
+            <label>{{ translationService.text('Accommodation Category', 'தங்கும் வசதி வகை') }}</label>
+            <select [(ngModel)]="calcHotelType">
+              <option value="tent">{{ translationService.text('Ridge Tent Stay & BBQ (₹1,699 / Person)', 'கூடார தங்கல் & பார்பிக்யூ (₹1,699 / நபர்)') }}</option>
+              <option value="budget">{{ translationService.text('Comfort Homestay / Cottage (₹1,800 / Room)', 'ஹோம்ஸ்டே / காட்டேஜ் (₹1,800 / அறை)') }}</option>
+              <option value="resort">{{ translationService.text('Valley View Boutique Resort (₹3,800 / Room)', 'பள்ளத்தாக்கு முகப்பு ரிசார்ட் (₹3,800 / அறை)') }}</option>
+              <option value="luxury">{{ translationService.text('Luxury Heritage Villa (₹6,500 / Room)', 'சொகுசு வில்லா (₹6,500 / அறை)') }}</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>{{ translationService.text('Dedicated Sightseeing Cab?', 'தனி சுற்றுலா கார் தேவையா?') }}</label>
+            <div class="toggle-row">
+              <label class="switch-label">
+                <input type="checkbox" [(ngModel)]="calcTaxiRequired" />
+                <span>{{ translationService.text('Include Private Dedicated Cab', 'பிரத்யேக தனி கார் தேவை') }}</span>
+              </label>
+            </div>
+          </div>
+
+          @if (calcTaxiRequired()) {
+            <div class="form-group">
+              <label>{{ translationService.text('Vehicle Model', 'வாகன மாடல்') }}</label>
+              <select [(ngModel)]="calcTaxiType">
+                <option value="sedan">{{ translationService.text('Sedan (Dzire / Etios) — Up to 4 Pax', 'செடான் (டிசையர் / எட்டியோஸ்) — 4 நபர்கள் வரை') }}</option>
+                <option value="suv">{{ translationService.text('Innova / Ertiga SUV — Up to 7 Pax', 'இன்னோவா / எர்டிகா SUV — 7 நபர்கள் வரை') }}</option>
+                <option value="tempo">{{ translationService.text('Tempo Traveller — Up to 14 Pax', 'டெம்போ டிராவலர் — 14 நபர்கள் வரை') }}</option>
+              </select>
+            </div>
+          }
+
+          <div class="optional-addons">
+            <label class="cfg-lbl">{{ translationService.text('Optional Add-ons:', 'கூடுதல் விருப்பங்கள்:') }}</label>
+            <label class="check-inline">
+              <input type="checkbox" [(ngModel)]="includeTrek" />
+              <span>{{ translationService.text('High Altitude Guided Trek (+₹1,200/adult)', 'வழிகாட்டியுடன் மலையேற்றம் (+₹1,200/நபர்)') }}</span>
+            </label>
+            <label class="check-inline">
+              <input type="checkbox" [(ngModel)]="includeCampfire" />
+              <span>{{ translationService.text('Private Campfire & Acoustic Music Setup (+₹800)', 'தனி கேம்ப்ஃபையர் & இசை (+₹800)') }}</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Calculated Summary Card -->
+        <div class="calc-output-card glass-panel">
+          <span class="calc-tag">{{ translationService.text('ESTIMATED TRIP BUDGET', 'தோராயமான பயண பட்ஜெட்') }}</span>
+          
+          <div class="total-display">
+            <span class="tot-curr">₹</span>
+            <span class="tot-val">{{ estimatedBudget.grandTotal | number }}</span>
+          </div>
+          <span class="per-pax">{{ translationService.text('Approx. ₹', 'தோராயமாக ₹') }}{{ estimatedBudget.perPerson | number }} {{ translationService.text('per person (All-inclusive)', 'நபர் ஒன்றுக்கு (அனைத்தும் உள்ளடக்கம்)') }}</span>
+
+          <div class="breakdown-list">
+            <div class="bd-item">
+              <span>🏨 {{ translationService.text('Stay & Accommodation:', 'தங்குமிடம்:') }}</span>
+              <strong>₹{{ estimatedBudget.stayTotal | number }}</strong>
+            </div>
+            <div class="bd-item">
+              <span>🚖 {{ translationService.text('Private Cab & Fuel:', 'தனி கார் & எரிபொருள்:') }}</span>
+              <strong>₹{{ estimatedBudget.cabTotal | number }}</strong>
+            </div>
+            <div class="bd-item">
+              <span>🥾 {{ translationService.text('Activities & Campfire:', 'சாகசங்கள் & கேம்ப்ஃபையர்:') }}</span>
+              <strong>₹{{ estimatedBudget.activityTotal | number }}</strong>
+            </div>
+            <div class="bd-item">
+              <span>🍛 {{ translationService.text('Food & Refreshments (Est.):', 'உணவு & சிற்றுண்டி (தோராயம்):') }}</span>
+              <strong>₹{{ estimatedBudget.foodEstimate | number }}</strong>
+            </div>
+          </div>
+
+          <button class="btn btn-whatsapp btn-block" (click)="shareBudgetOnWhatsApp()">
+            <span>💬 {{ translationService.text('Send This Quote on WhatsApp', 'இந்த மதிப்பீட்டை வாட்ஸ்அப்பில் அனுப்ப') }}</span>
+          </button>
+        </div>
+      </div>
+    }
+
+    <!-- TOOL 3: Tour Comparison Tool -->
+    @if (activeTool() === 'compare') {
+      <div class="compare-workspace animate-fade-in">
+        <div class="compare-card glass-panel">
+          <h3>{{ translationService.text('Circuit Comparison Matrix', 'சுற்றுலா சுற்று ஒப்பீட்டு அட்டவணை') }}</h3>
+          <p class="matrix-sub">{{ translationService.text('Side-by-side breakdown to help you pick the perfect tour.', 'சரியான பயணத்தை தேர்வு செய்ய உதவும் முழுமையான ஒப்பீடு.') }}</p>
+
+          <div class="table-responsive">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>{{ translationService.text('Features', 'அம்சங்கள்') }}</th>
+                  <th>{{ translationService.text('Full Day Local', 'முழு நாள் உள்ளூர்') }}</th>
+                  <th>{{ translationService.text('Forest Eco Tour', 'வனத்துறை சூழல் சுற்றுலா') }}</th>
+                  <th>{{ translationService.text('Poombarai Village', 'பூம்பாறை கிராமம்') }}</th>
+                  <th>{{ translationService.text('Honeymoon Romantic', 'ஹனிமூன் சிறப்பு') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>{{ translationService.text('Duration', 'கால அளவு') }}</strong></td>
+                  <td>{{ translationService.text('1 Full Day', '1 முழு நாள்') }}</td>
+                  <td>{{ translationService.text('6 - 7 Hours', '6 - 7 மணி நேரம்') }}</td>
+                  <td>{{ translationService.text('1 Full Day', '1 முழு நாள்') }}</td>
+                  <td>{{ translationService.text('2 Days / 1 Night', '2 நாட்கள் / 1 இரவு') }}</td>
+                </tr>
+                <tr>
+                  <td><strong>{{ translationService.text('Forest Department Permit', 'வனத்துறை அனுமதி') }}</strong></td>
+                  <td>{{ translationService.text('Not Required', 'தேவையில்லை') }}</td>
+                  <td><span class="badge badge-green">{{ translationService.text('Included', 'உள்ளடக்கம்') }}</span></td>
+                  <td>{{ translationService.text('Not Required', 'தேவையில்லை') }}</td>
+                  <td>{{ translationService.text('Optional', 'விருப்பத் தேர்வு') }}</td>
+                </tr>
+                <tr>
+                  <td><strong>{{ translationService.text('Trekking Level', 'மலையேற்ற நிலை') }}</strong></td>
+                  <td>{{ translationService.text('Soft Walking', 'எளிய நடைபயிற்சி') }}</td>
+                  <td>{{ translationService.text('Nature Shola Walk', 'சோலைக்காட்டு நடைபயணம்') }}</td>
+                  <td>{{ translationService.text('Farm Terrace Walk', 'விவசாய படிமட்ட நடைபயணம்') }}</td>
+                  <td>{{ translationService.text('Mist Cliff Walk', 'பனிமூட்ட மலை விளிம்பு நடை') }}</td>
+                </tr>
+                <tr>
+                  <td><strong>{{ translationService.text('Photography Rating', 'புகைப்பட தரம்') }}</strong></td>
+                  <td>⭐⭐⭐⭐</td>
+                  <td>⭐⭐⭐⭐⭐</td>
+                  <td>⭐⭐⭐⭐⭐</td>
+                  <td>⭐⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                  <td><strong>{{ translationService.text('Crowd Level', 'கூட்ட நெரிசல்') }}</strong></td>
+                  <td>{{ translationService.text('Moderate to Busy', 'மிதமானது முதல் அதிகம் வரை') }}</td>
+                  <td>{{ translationService.text('Quiet & Restricted', 'அமைதியானது & கட்டுப்படுத்தப்பட்டது') }}</td>
+                  <td>{{ translationService.text('Peaceful Scenic', 'அமைதியான இயற்கை எழில்') }}</td>
+                  <td>{{ translationService.text('Exclusive & Private', 'பிரத்யேக தனிமை') }}</td>
+                </tr>
+                <tr>
+                  <td><strong>{{ translationService.text('Private Cab Included', 'தனி கார் உள்ளடக்கம்') }}</strong></td>
+                  <td>✓ {{ translationService.text('Sedan / SUV', 'செடான் / எஸ்யூவி') }}</td>
+                  <td>✓ {{ translationService.text('Sedan / SUV', 'செடான் / எஸ்யூவி') }}</td>
+                  <td>✓ {{ translationService.text('Sedan / SUV', 'செடான் / எஸ்யூவி') }}</td>
+                  <td>✓ {{ translationService.text('Dedicated Sedan', 'பிரத்யேக செடான்') }}</td>
+                </tr>
+                <tr>
+                  <td><strong>{{ translationService.text('Price Starting From', 'தொடக்கக் கட்டணம்') }}</strong></td>
+                  <td><strong>₹2,499</strong></td>
+                  <td><strong>₹3,499</strong></td>
+                  <td><strong>₹3,200</strong></td>
+                  <td><strong>₹6,999</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>{{ translationService.text('Action', 'செயல்') }}</strong></td>
+                  <td><a routerLink="/tours/full-day-local" class="btn-sm-matrix">{{ translationService.text('View', 'பார்க்க') }}</a></td>
+                  <td><a routerLink="/tours/forest-tour" class="btn-sm-matrix">{{ translationService.text('View', 'பார்க்க') }}</a></td>
+                  <td><a routerLink="/tours/village-tour" class="btn-sm-matrix">{{ translationService.text('View', 'பார்க்க') }}</a></td>
+                  <td><a routerLink="/tours/honeymoon-tour" class="btn-sm-matrix">{{ translationService.text('View', 'பார்க்க') }}</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,155 @@
+<!-- Floating AI Trigger Button -->
+<div class="chatbot-trigger-container" [class.is-active]="chatbotService.isOpen()">
+  <button 
+    class="chatbot-launcher-btn animate-pulse-glow" 
+    (click)="chatbotService.toggleChat()" 
+    [attr.aria-label]="chatbotService.isOpen() ? translationService.text('Close Kodai Guide AI', 'கொடை வழிகாட்டி AI-ஐ மூடு') : translationService.text('Open Kodai Guide AI', 'கொடை வழிகாட்டி AI-ஐ திறக்க')">
+    @if (!chatbotService.isOpen()) {
+      <div class="launcher-inner">
+        <!-- Mountain Explorer Avatar -->
+        <span class="explorer-avatar">🏔️</span>
+        <span class="online-indicator"></span>
+      </div>
+      <div class="launcher-tooltip">
+        <span class="tooltip-title">{{ translationService.text('Kodai Guide AI', 'கொடை வழிகாட்டி AI') }}</span>
+        <span class="tooltip-sub">{{ translationService.text('Ask about tours, weather & cabs', 'சுற்றுலா, வானிலை மற்றும் டாக்சிகளைப் பற்றி கேளுங்கள்') }}</span>
+      </div>
+    } @else {
+      <span class="close-icon">✕</span>
+    }
+  </button>
+</div>
+
+<!-- Glassmorphism Chat Window -->
+@if (chatbotService.isOpen()) {
+  <div class="chatbot-window" [class.dark-mode]="chatbotService.isDark()">
+    <!-- Window Header -->
+    <div class="chat-header">
+      <div class="header-bot-info">
+        <div class="bot-avatar">
+          <span class="avatar-emoji">🧭</span>
+          <span class="bot-badge-online"></span>
+        </div>
+        <div class="bot-meta">
+          <div class="name-row">
+            <h3 class="bot-title">{{ translationService.text('Kodai Guide AI', 'கொடை வழிகாட்டி AI') }}</h3>
+            <span class="bot-tag">{{ translationService.text('24/7 MOUNTAIN ASSISTANT', '24/7 மலைப்பயண உதவியாளர்') }}</span>
+          </div>
+          <p class="bot-status">{{ translationService.text('Powered by Kodaikanal Adventure Tours', 'கொடைக்கானல் அட்வென்ச்சர் டூர்ஸ் வழங்கும் சேவை') }}</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Dark Mode Toggle -->
+        <button class="icon-btn" (click)="chatbotService.toggleTheme()" [title]="chatbotService.isDark() ? translationService.text('Light Mode', 'வெளிச்ச பயன்முறை') : translationService.text('Dark Mode', 'இருண்ட பயன்முறை')">
+          {{ chatbotService.isDark() ? '☀️' : '🌙' }}
+        </button>
+        <!-- Close Button -->
+        <button class="icon-btn close-chat-btn" (click)="chatbotService.toggleChat()" [title]="translationService.text('Close Chat', 'அரட்டையை மூடு')">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Action Category Chips -->
+    <div class="quick-chips-wrapper">
+      <div class="quick-chips-scroll">
+        @for (chip of chatbotService.quickChips; track chip.id) {
+          <button class="quick-chip-btn" (click)="handleQuickChip(chip.id)">
+            {{ translationService.isTamil() && chip.tamilLabel ? chip.tamilLabel : chip.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Message History Stream -->
+    <div class="chat-body" #messagesScroll>
+      @for (msg of chatbotService.messages(); track msg.id) {
+        <div class="message-bubble-wrapper" [class.is-user]="msg.sender === 'user'">
+          @if (msg.sender === 'ai') {
+            <div class="bubble-avatar">🏔️</div>
+          }
+
+          <div class="message-bubble" [class.user-bubble]="msg.sender === 'user'">
+            <!-- Message Text (bilingual display if available) -->
+            <div class="bubble-text">
+              @if (translationService.isTamil() && msg.tamilText) {
+                <div style="white-space: pre-line;">{{ msg.tamilText }}</div>
+              } @else {
+                <div style="white-space: pre-line;">{{ msg.text }}</div>
+              }
+            </div>
+
+            <!-- Action Button / WhatsApp Escalation -->
+            @if (msg.actionLink) {
+              <div class="bubble-action">
+                @if (msg.actionLink.isWhatsApp) {
+                  <a [href]="msg.actionLink.url" target="_blank" class="btn-whatsapp-bubble">
+                    <span class="wa-icon">💬</span>
+                    <span>{{ translationService.isTamil() && msg.actionLink.tamilLabel ? msg.actionLink.tamilLabel : msg.actionLink.label }}</span>
+                  </a>
+                } @else if (msg.actionLink.route) {
+                  <a [routerLink]="msg.actionLink.route" (click)="chatbotService.toggleChat()" class="btn-action-bubble">
+                    <span>{{ translationService.isTamil() && msg.actionLink.tamilLabel ? msg.actionLink.tamilLabel : msg.actionLink.label }} →</span>
+                  </a>
+                }
+              </div>
+            }
+
+            <!-- Suggested Quick Reply Chips -->
+            @if (msg.quickReplies && msg.quickReplies.length > 0) {
+              <div class="quick-replies-list">
+                @for (reply of msg.quickReplies; track reply) {
+                  <button class="reply-pill" (click)="handleQuickReply(reply)">
+                    {{ reply }}
+                  </button>
+                }
+              </div>
+            }
+
+            <span class="bubble-time">{{ msg.timestamp }}</span>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Voice Listening Feedback Banner -->
+    @if (chatbotService.isListening()) {
+      <div class="voice-listening-banner">
+        <span class="mic-wave">🎙️</span>
+        <span>{{ translationService.text('Listening to your voice... Speak now', 'உங்கள் குரலைக் கேட்கிறது... இப்போது பேசுங்கள்') }}</span>
+      </div>
+    }
+
+    <!-- Chat Input Area -->
+    <form class="chat-footer" (ngSubmit)="handleSend()">
+      <!-- Microphone Voice Button -->
+      <button 
+        type="button" 
+        class="mic-btn" 
+        [class.is-recording]="chatbotService.isListening()"
+        (click)="startVoice()" 
+        [title]="translationService.text('Speak via Microphone', 'மைக்ரோஃபோன் மூலம் பேசுங்கள்')">
+        🎙️
+      </button>
+
+      <!-- Text Input -->
+      <input 
+        type="text" 
+        class="chat-input" 
+        [placeholder]="translationService.text('Ask Kodai Guide anything...', 'உங்கள் கேள்வியை கேட்கவும்...')" 
+        [ngModel]="userInput()" 
+        (ngModelChange)="userInput.set($event)"
+        name="chatInput"
+        autocomplete="off" />
+
+      <!-- Send Button -->
+      <button type="submit" class="send-btn" [disabled]="!userInput().trim()" [attr.aria-label]="translationService.text('Send Message', 'செய்தி அனுப்பவும்')">
+        <svg viewBox="0 0 24 24" class="send-icon" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </form>
+  </div>
+}

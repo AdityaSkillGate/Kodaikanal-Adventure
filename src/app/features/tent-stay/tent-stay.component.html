@@ -1,0 +1,390 @@
+<div class="page-wrapper">
+  <!-- Hero Section -->
+  <section class="page-hero">
+    <div class="shell hero-inner">
+      <div class="badge-pill">
+        <span class="badge-dot"></span>
+        <span>{{ translationService.currentLang() === 'ta' ? 'கொடைக்கானல் கூடார தங்கல் & கேம்பிங்' : 'KODAIKANAL TENT STAY | ADVENTURE CAMPING' }}</span>
+      </div>
+      <h1 class="page-title">
+        {{ translationService.currentLang() === 'ta' ? 'கொடைக்கானல் கூடார தங்கல் முன்பதிவு' : 'Tent Stay Kodaikanal | Kodaikanal Tent Stay Booking' }}
+      </h1>
+      <p class="page-subtitle">
+        {{ translationService.currentLang() === 'ta'
+          ? 'இயற்கையின் மடியில் அமைந்த கொடைக்கானல் கூடார தங்கல். பனிமூட்ட மலைகள், 3 வேளை அறுசுவை உணவு, இரவு கேம்ப்ஃபையர் மற்றும் நட்சத்திரங்களின் கீழ் மறக்கமுடியாத அனுபவம்!'
+          : 'Escape into the heart of nature with a tent stay in Kodaikanal, offering a unique blend of adventure and tranquility. Known as the “Princess of Hill Stations,” Kodaikanal provides the perfect setting for outdoor enthusiasts to enjoy the serenity of the hills while staying close to nature.'
+        }}
+      </p>
+
+      <div class="hero-actions">
+        <a href="#tent-packages" class="btn btn-gold">
+          {{ translationService.currentLang() === 'ta' ? 'கூடார பேக்கேஜ்களை பார்க்க' : 'Explore Tent Packages' }}
+        </a>
+        <a [href]="getGeneralWhatsApp()" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M17.472 14.382c-.301-.15-1.782-.879-2.057-.98-.275-.1-.475-.15-.675.15-.2.3-.775.98-.95 1.18-.175.2-.35.225-.65.075-.3-.15-1.267-.467-2.413-1.489-.892-.796-1.494-1.78-1.669-2.08-.175-.3-.019-.462.131-.611.135-.134.3-.35.45-.525.15-.175.2-.3.3-.5.1-.2.05-.375-.025-.525-.075-.15-.675-1.625-.925-2.225-.244-.585-.492-.506-.675-.515-.175-.009-.375-.011-.575-.011-.2 0-.525.075-.8.375-.275.3-1.05 1.025-1.05 2.5s1.075 2.9 1.225 3.1c.15.2 2.115 3.23 5.124 4.53.716.31 1.275.495 1.71.634.719.229 1.373.197 1.89.12.578-.087 1.782-.728 2.032-1.43.25-.702.25-1.303.175-1.43-.075-.127-.275-.202-.575-.352z"/>
+          </svg>
+          WhatsApp Booking
+        </a>
+        <a href="tel:+919786443258" class="btn btn-outline-light">
+          📞 9786443258
+        </a>
+      </div>
+
+      <!-- Quick Trust Indicators Strip -->
+      <div class="hero-stats">
+        <div class="h-stat-item">
+          <span class="stat-icon">⛺</span>
+          <div>
+            <strong>{{ translationService.text('Alpine & Glamping Domes', 'ஆல்பைன் & க்ளம்பிங் டோம் கூடாரங்கள்') }}</strong>
+            <small>{{ translationService.text('Waterproof & Warm Mattresses', 'மழைப்புகா & கதகதப்பான மெத்தைகள்') }}</small>
+          </div>
+        </div>
+        <div class="h-stat-item">
+          <span class="stat-icon">🍲</span>
+          <div>
+            <strong>{{ translationService.text('3 Times Meals Included', '3 வேளை உணவு சேர்க்கப்பட்டுள்ளது') }}</strong>
+            <small>{{ translationService.text('Veg & Non-Veg Mountain Buffet', 'சைவம் & அசைவ உணவு விருந்து') }}</small>
+          </div>
+        </div>
+        <div class="h-stat-item">
+          <span class="stat-icon">🔥</span>
+          <div>
+            <strong>{{ translationService.text('Campfire & Live Music', 'கேம்ப்ஃபையர் & நேரலை இசை') }}</strong>
+            <small>{{ translationService.text('Stargazing & Shola Treks', 'நட்சத்திரங்களை ரசித்தல் & ட்ரெக்கிங்') }}</small>
+          </div>
+        </div>
+        <div class="h-stat-item">
+          <span class="stat-icon">🚿</span>
+          <div>
+            <strong>{{ translationService.text('Hygienic Clean Restrooms', 'சுத்தமான நவீன கழிப்பறைகள்') }}</strong>
+            <small>{{ translationService.text('24/7 Hot Water Geyser', '24/7 சுடுதண்ணீர் வசதி') }}</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story & Client Article Section -->
+  <section class="shell experience-section">
+    <div class="experience-card">
+      <div class="exp-text-col">
+        <span class="section-tag">{{ translationService.currentLang() === 'ta' ? 'இயற்கை கேம்பிங்' : 'EXPERIENCE NATURE' }}</span>
+        <h2>{{ translationService.currentLang() === 'ta' ? 'கொடைக்கானலில் மறக்கமுடியாத கூடார தங்கல்' : 'Experience Nature with a Memorable Tent Stay in Kodaikanal' }}</h2>
+        <p class="lead-p">
+          {{ translationService.currentLang() === 'ta'
+            ? 'கொடைக்கானலின் பனிமூட்ட இயற்கை அழகில் கூடாரங்களில் தங்கி சாகசத்தையும் அமைதியையும் ஒருங்கே அனுபவியுங்கள்.'
+            : 'Escape into the heart of nature with a tent stay in Kodaikanal, offering a unique blend of adventure and tranquility. Known as the “Princess of Hill Stations,” Kodaikanal provides the perfect setting for outdoor enthusiasts to enjoy the serenity of the hills while staying close to nature.'
+          }}
+        </p>
+        <p>
+          {{ translationService.currentLang() === 'ta'
+            ? 'எங்கள் கூடார விருப்பங்கள் எளிய வசதியான கேம்பிங் அமைப்புகள் முதல் நவீன சொகுசு க்ளம்பிங் டோம் கூடாரங்கள் (Glamping Dome Tents) வரை கிடைக்கின்றன. தடிமனான மெத்தைகள், சுத்தமான கழிப்பறை வசதிகள் மற்றும் பசுமையான மலை பள்ளத்தாக்கு காட்சிகளுடன் நவீன வசதிகள் கொண்டது.'
+            : 'Our tent stay Kodaikanal options range from cozy camping setups to luxurious glamping dome tents in Kodaikanal. Whether you’re looking for a budget-friendly adventure or a premium camping experience, we have something to suit every traveler. These dome tents come equipped with modern amenities, including comfortable bedding, clean washrooms, and stunning views of lush greenery and mist-covered hills.'
+          }}
+        </p>
+        <p>
+          {{ translationService.currentLang() === 'ta'
+            ? 'பறவைகளின் இன்னோசை, காலையில் பனி மூடிய பள்ளத்தாக்கு, ட்ரெக்கிங், இரவு கேம்ப்ஃபையர் மற்றும் வானில் நட்சத்திரங்களை ரசித்தல் என அனைத்தும் உங்கள் விடுமுறையை மேலும் சிறப்பாக்கும். குடும்பங்கள், நண்பர்கள் மற்றும் தம்பதியினருக்கு மிகச் சிறந்த தேர்வு!'
+            : 'For those seeking a more immersive experience, explore our Kodaikanal tent resorts that combine rustic charm with modern comforts. Wake up to the sound of chirping birds and enjoy the scenic beauty right at your doorstep. These resorts offer a range of activities like trekking, bonfires, and stargazing, making your stay even more special.'
+          }}
+        </p>
+
+        <div class="exp-cta-row">
+          <a href="#tent-packages" class="btn btn-forest">{{ translationService.text('View Tent Packages & Rates', 'கூடார பேக்கேஜ்களை பார்க்க') }}</a>
+          <a [href]="getGeneralWhatsApp()" target="_blank" rel="noopener noreferrer" class="btn btn-wa-outline">
+            💬 {{ translationService.text('Enquire on WhatsApp', 'வாட்ஸ்அப் உதவி') }}
+          </a>
+        </div>
+      </div>
+
+      <div class="exp-media-col">
+        <div class="feature-img-card">
+          <img
+            src="https://kodaitent.com/wp-content/uploads/2022/11/WhatsApp-Image-2022-11-27-at-10.29.32fgf.jpg"
+            alt="Tent Stay Kodaikanal"
+            loading="lazy"
+          />
+          <div class="img-badge-overlay">
+            <span>📍 Poombarai Ridge • 7,200 Ft</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tent Packages Cards Section -->
+  <section id="tent-packages" class="shell tent-cards-section">
+    <div class="section-heading text-center">
+      <span class="section-tag">{{ translationService.currentLang() === 'ta' ? 'கூடார தொகுப்புகள்' : 'CURATED PACKAGES' }}</span>
+      <h2>{{ translationService.currentLang() === 'ta' ? 'கொடைக்கானல் கூடார தொகுப்புகள் & கட்டணங்கள்' : 'Popular Tent Stay & Glamping Packages' }}</h2>
+      <p class="section-desc">
+        {{ translationService.currentLang() === 'ta'
+          ? '3 வேளை அறுசுவை உணவு, மாலை கேம்ப்ஃபையர் மற்றும் ட்ரெக்கிங் உள்ளடக்கிய வெளிப்படையான கட்டணங்கள்.'
+          : 'Transparent per-person tariffs including 3-times meals (Veg/Non-Veg), evening campfire with music, sunrise treks, and clean washroom facilities.'
+        }}
+      </p>
+    </div>
+
+    <div class="grid-responsive-3">
+      @for (tent of tentStays; track tent.id) {
+        <div class="tent-card card-hover-lift">
+          <div class="tent-media">
+            <img [src]="tent.image" [alt]="tent.name" loading="lazy" />
+            @if (tent.badge) {
+              <span class="tent-badge">{{ translationService.isTamil() && tent.tamilBadge ? tent.tamilBadge : tent.badge }}</span>
+            }
+            <span class="tent-type-tag">{{ tent.type | uppercase }}</span>
+          </div>
+
+          <div class="tent-body">
+            <div class="rating-row">
+              <span class="stars">★ {{ tent.rating }}</span>
+              <span class="reviews">({{ tent.reviewsCount }} {{ translationService.text('reviews', 'மதிப்பீடுகள்') }})</span>
+            </div>
+
+            <h3 class="tent-name">{{ translationService.isTamil() && tent.tamilName ? tent.tamilName : tent.name }}</h3>
+            <span class="tent-loc">📍 {{ translationService.isTamil() && tent.tamilLocation ? tent.tamilLocation : tent.location }}</span>
+
+            @if (tent.capacity || tent.bedType) {
+              <div class="tent-meta-row">
+                @if (tent.capacity) {
+                  <span class="meta-pill">👥 {{ translationService.isTamil() && tent.tamilCapacity ? tent.tamilCapacity : tent.capacity }}</span>
+                }
+                @if (tent.bedType) {
+                  <span class="meta-pill">🛏️ {{ translationService.isTamil() && tent.tamilBedType ? tent.tamilBedType : tent.bedType }}</span>
+                }
+              </div>
+            }
+
+            <p class="tent-desc">{{ translationService.isTamil() && tent.tamilDescription ? tent.tamilDescription : tent.description }}</p>
+
+            <div class="amenities-list">
+              @for (am of (translationService.isTamil() && tent.tamilAmenities ? tent.tamilAmenities : tent.amenities); track am) {
+                <span class="am-pill">✓ {{ am }}</span>
+              }
+            </div>
+
+            <div class="tent-footer">
+              <div class="price-col">
+                <span class="p-lbl">{{ translationService.text('Per Person / Night', 'நபர் ஒன்றுக்கு / இரவு') }}</span>
+                <span class="p-num">₹{{ tent.pricePerNight | number }}</span>
+                <small class="tax-note">{{ translationService.text('3 Meals & Campfire Included', '3 வேளை உணவு & கேம்ப்ஃபையர் உள்ளடக்கம்') }}</small>
+              </div>
+
+              <div class="action-buttons">
+                <a
+                  [href]="getWhatsAppBooking(tent)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-whatsapp btn-tent-book"
+                >
+                  <span>💬 {{ translationService.text('Book on WhatsApp', 'வாட்ஸ்அப்பில் புக் செய்ய') }}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Complete 12 Facilities Checklist Section (2 Columns from Client HTML) -->
+  <section class="facilities-master-section">
+    <div class="shell">
+      <div class="section-heading text-center">
+        <span class="section-tag">{{ translationService.currentLang() === 'ta' ? 'அனைத்து வசதிகள்' : 'ALL-INCLUSIVE AMENITIES' }}</span>
+        <h2>{{ translationService.currentLang() === 'ta' ? 'கூடார தங்கல் - முழுமையான வசதிகள்' : 'Tent Stay Kodaikanal - Facilities' }}</h2>
+        <p class="section-desc">
+          {{ translationService.currentLang() === 'ta'
+            ? 'எங்கள் கூடார முகாம்களில் தங்கும் அனைத்து பயணிகளுக்கும் வழங்கப்படும் பிரத்யேக 12 இலவச வசதிகள்:'
+            : 'Every tent stay reservation includes complete all-inclusive comforts, mouth-watering mountain meals, recreational activities, and 24/7 guest assistance.'
+          }}
+        </p>
+      </div>
+
+      <div class="facilities-two-col-grid">
+        <!-- Column 1 -->
+        <div class="facility-col-card">
+          <div class="col-head">
+            <h3>{{ translationService.text('Camping Essentials & Support', 'அடிப்படை கேம்பிங் வசதிகள்') }}</h3>
+            <span class="badge-count">6 {{ translationService.text('Facilities', 'வசதிகள்') }}</span>
+          </div>
+          <ul class="facilities-checklist">
+            @for (item of facilitiesCol1; track item.name) {
+              <li class="fac-item">
+                <span class="fac-icon">{{ item.icon }}</span>
+                <div class="fac-content">
+                  <strong class="fac-title">{{ translationService.isTamil() ? item.nameTa : item.name }}</strong>
+                  @if (!translationService.isTamil()) {
+                    <span class="fac-ta">{{ item.nameTa }}</span>
+                  }
+                  <small class="fac-hl">{{ item.highlight }}</small>
+                </div>
+                <span class="fac-check">✓</span>
+              </li>
+            }
+          </ul>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="facility-col-card">
+          <div class="col-head">
+            <h3>{{ translationService.text('Dining, Hospitality & Transit', 'உணவு, விருந்தோம்பல் & பயணம்') }}</h3>
+            <span class="badge-count">6 {{ translationService.text('Facilities', 'வசதிகள்') }}</span>
+          </div>
+          <ul class="facilities-checklist">
+            @for (item of facilitiesCol2; track item.name) {
+              <li class="fac-item">
+                <span class="fac-icon">{{ item.icon }}</span>
+                <div class="fac-content">
+                  <strong class="fac-title">{{ translationService.isTamil() ? item.nameTa : item.name }}</strong>
+                  @if (!translationService.isTamil()) {
+                    <span class="fac-ta">{{ item.nameTa }}</span>
+                  }
+                  <small class="fac-hl">{{ item.highlight }}</small>
+                </div>
+                <span class="fac-check">✓</span>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real Photo Gallery (Exact 6 Client Photos) -->
+  <section class="shell gallery-section">
+    <div class="section-heading text-center">
+      <span class="section-tag">{{ translationService.currentLang() === 'ta' ? 'புகைப்பட தொகுப்பு' : 'REAL CAMP SNAPSHOTS' }}</span>
+      <h2>{{ translationService.currentLang() === 'ta' ? 'கேம்பிங் புகைப்பட தொகுப்பு' : 'Tent Stay Campsite Photo Gallery' }}</h2>
+      <p class="section-desc">
+        {{ translationService.currentLang() === 'ta'
+          ? 'எங்கள் கொடைக்கானல் கூடார முகாம்கள், இரவு கேம்ப்ஃபையர் மற்றும் மலை முகப்பு இயற்கை காட்சிகள்.'
+          : 'Browse verified pictures from our high-altitude campsites, alpine tents, stargazer glamping domes, and evening bonfires in Kodaikanal.'
+        }}
+      </p>
+    </div>
+
+    <div class="gallery-grid">
+      @for (photo of galleryPhotos; track photo.url) {
+        <div class="gallery-tile card-hover-lift" (click)="openLightbox(photo.url)">
+          <img [src]="photo.url" [alt]="photo.title" loading="lazy" />
+          <div class="tile-overlay">
+            <span class="zoom-icon">🔍</span>
+            <h4>{{ translationService.currentLang() === 'ta' ? photo.titleTa : photo.title }}</h4>
+            <small>{{ photo.caption }}</small>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Kodaikanal Overview Section (From Client HTML) -->
+  <section class="shell overview-section">
+    <div class="overview-card">
+      <div class="ov-header">
+        <span class="section-tag">{{ translationService.text('DESTINATION GUIDE', 'சுற்றுலா வழிகாட்டி') }}</span>
+        <h2>{{ translationService.currentLang() === 'ta' ? 'கொடைக்கானல் கண்ணோட்டம்' : 'Kodaikanal Overview' }}</h2>
+      </div>
+      <div class="ov-body">
+        <p>
+          {{ translationService.text(
+            'Nestled in the Western Ghats of Tamil Nadu, Kodaikanal is a charming hill station renowned for its serene landscapes, pleasant climate, and lush greenery. Often referred to as the “Princess of Hill Stations,” this picturesque destination sits at an altitude of 2,133 meters above sea level and offers breathtaking views of misty hills, cascading waterfalls, and dense forests.',
+            'தமிழ்நாட்டின் மேற்குத் தொடர்ச்சி மலையில் அமைந்துள்ள கொடைக்கானல், அமைதியான இயற்கை எழில், இதமான குளிர் மற்றும் பசுமைக்கு பெயர் பெற்ற மலைவாசஸ்தலம். “மலைகளின் இளவரசி” என்று போற்றப்படும் இந்நகரம் கடல் மட்டத்திலிருந்து 2,133 மீட்டர் உயரத்தில் பனிமூட்டக் குன்றுகள், நீர்வீழ்ச்சிகள் மற்றும் அடர்ந்த காடுகளுடன் காட்சியளிக்கிறது.'
+          ) }}
+        </p>
+        <p>
+          {{ translationService.text(
+            'Kodaikanal is famous for its star-shaped Kodaikanal Lake, a hub for activities like boating and cycling. Other must-visit attractions include the Pillar Rocks, Coaker’s Walk, Bryant Park, and Silver Cascade Falls. Adventure enthusiasts can explore trekking trails such as Dolphin’s Nose and Perumal Peak.',
+            'நட்சத்திர வடிவிலான கொடைக்கானல் ஏரி, படகு சவாரி மற்றும் மிதிவண்டி ஓட்டுவதற்கு ஏற்ற மையம். தூண் பாறைகள், கோக்கர்ஸ் வாக், பிரையண்ட் பூங்கா மற்றும் வெள்ளி நீர்வீழ்ச்சி ஆகியவை காண வேண்டிய முக்கிய இடங்கள். சாகச விரும்பிகள் டால்பின் நோஸ் மற்றும் பெருமாள் மலை உச்சிகளில் ட்ரெக்கிங் செய்யலாம்.'
+          ) }}
+        </p>
+        <p>
+          {{ translationService.text(
+            'For couples, families, and nature lovers alike, Kodaikanal provides the perfect escape from the hustle of city life. Whether it’s exploring scenic viewpoints, savoring local delicacies, or enjoying an authentic tent stay in Kodaikanal, this hill station promises an unforgettable experience throughout the year.',
+            'குடும்பங்கள், தம்பதிகள் மற்றும் இயற்கை விரும்பிகளுக்கு நகர பரபரப்பிலிருந்து விடுபட கொடைக்கானல் சிறந்த இடமாகும். எழில்மிகு காட்சிகளைக் காண்பது, உள்ளூர் சுவையான உணவுகளை ருசிப்பது அல்லது கொடைக்கானலில் உண்மையான கூடார தங்கலை அனுபவிப்பது என ஆண்டு முழுவதும் மறக்கமுடியாத அனுபவத்தை வழங்குகிறது.'
+          ) }}
+        </p>
+      </div>
+
+      <div class="ov-pills">
+        <span class="ov-pill">📍 {{ translationService.text('Altitude: 2,133 m (6,998 ft)', 'உயரம்: 2,133 மீ (6,998 அடி)') }}</span>
+        <span class="ov-pill">🌦 {{ translationService.text('Avg Temp: 14°C - 20°C', 'சராசரி வெப்பநிலை: 14°C - 20°C') }}</span>
+        <span class="ov-pill">🚣 {{ translationService.text('Kodai Star Lake Boating', 'கொடைக்கானல் ஏரி படகு சவாரி') }}</span>
+        <span class="ov-pill">🌲 {{ translationService.text('Dense Pine & Shola Reserves', 'அடர்ந்த பைன் மற்றும் சோலைக் காடுகள்') }}</span>
+        <span class="ov-pill">🏕️ {{ translationService.text('High-Altitude Glamping', 'மலை முகப்பு க்ளம்பிங் கூடாரங்கள்') }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Other Travel Services Promo Cards (From Client HTML Sidebar) -->
+  <section class="shell promo-section">
+    <div class="section-heading text-center">
+      <span class="section-tag">{{ translationService.text('COMPLETE TRAVEL ASSISTANCE', 'முழுமையான பயண சேவைகள்') }}</span>
+      <h2>{{ translationService.text('Explore More Travel Services in Kodaikanal', 'கொடைக்கானலின் கூடுதல் சுற்றுலா சேவைகள்') }}</h2>
+      <p class="section-desc">
+        {{ translationService.text(
+          'Seamlessly combine your tent stay with full-day sightseeing cabs, luxury hotel upgrades, or multi-day extended holiday tours.',
+          'கூடார தங்கலுடன் ஒரு நாள் டாக்சி சவாரி, சொகுசு ஹோட்டல் மற்றும் கூடுதல் சுற்றுலாக்களை இணைத்து முன்பதிவு செய்யலாம்.'
+        ) }}
+      </p>
+    </div>
+
+    <div class="promo-grid">
+      @for (serv of promoServices; track serv.title) {
+        <div class="promo-card card-hover-lift">
+          <div class="promo-media">
+            <img [src]="serv.image" [alt]="serv.title" loading="lazy" />
+          </div>
+          <div class="promo-body">
+            <h3>{{ translationService.currentLang() === 'ta' ? serv.titleTa : serv.title }}</h3>
+            <p>{{ serv.desc }}</p>
+            <a [routerLink]="[serv.link]" class="btn btn-outline-forest btn-sm">
+              {{ translationService.text('Explore Service →', 'சேவையை பார்க்க →') }}
+            </a>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Bottom CTA Banner -->
+  <section class="shell booking-cta-section">
+    <div class="cta-banner">
+      <div class="cta-content">
+        <span class="cta-tag">{{ translationService.text('PLAN YOUR ADVENTURE CAMPING TODAY', 'சாகச கேம்பிங்கை இன்றே திட்டமிடுங்கள்') }}</span>
+        <h2>{{ translationService.text('Ready for a Kodaikanal Tent Stay Adventure?', 'கொடைக்கானல் கூடார சாகசத்திற்கு தயாரா?') }}</h2>
+        <p>
+          {{ translationService.text(
+            'Book your tent stay in Kodaikanal now with Kodaikanal Adventure Tours & Travels and experience the perfect balance of adventure, campfires, and total relaxation in the hills!',
+            'கொடைக்கானல் அட்வென்ச்சர் டூர்ஸ் உடன் கூடார முன்பதிவு செய்து, இயற்கை அழகு, இரவு கேம்ப்ஃபையர் மற்றும் நிம்மதியான மலை வாசஸ்தல அனுபவத்தை பெற்றிடுங்கள்!'
+          ) }}
+        </p>
+        <div class="cta-contact-links">
+          <span>📞 Hotline: <a href="tel:+919786443258">+91 9786443258</a> / <a href="tel:+918838269450">+91 8838269450</a></span>
+          <span>✉️ Email: <a href="mailto:kodaitent@gmail.com">kodaitent@gmail.com</a></span>
+        </div>
+      </div>
+      <div class="cta-actions">
+        <a [routerLink]="['/booking']" [queryParams]="{service: 'tent'}" class="btn btn-gold btn-lg">
+          {{ translationService.text('Book Tent Stay Now', 'கூடாரம் புக் செய்ய') }}
+        </a>
+        <a [href]="getGeneralWhatsApp()" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-lg">
+          {{ translationService.text('Chat on WhatsApp', 'வாட்ஸ்அப் உதவி') }}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal for Gallery Photos -->
+  @if (activeLightboxImage()) {
+    <div class="lightbox-modal" (click)="closeLightbox()">
+      <div class="lightbox-content" (click)="$event.stopPropagation()">
+        <button class="lightbox-close" (click)="closeLightbox()">✕</button>
+        <img [src]="activeLightboxImage()" alt="Campsite Photo Enclosure" />
+      </div>
+    </div>
+  }
+</div>
+

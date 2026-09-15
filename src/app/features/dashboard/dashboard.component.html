@@ -1,0 +1,184 @@
+<div class="page-wrapper">
+  <!-- Hero Section -->
+  <section class="page-hero">
+    <div class="shell hero-inner">
+      <div class="live-status-badge">
+        <span class="pulse-dot"></span>
+        <span>{{ translationService.text('TELEMETRY ACTIVE • UPDATED 10 MINS AGO', 'நேரலை மையம் இயங்குகிறது • 10 நிமிடங்களுக்கு முன் புதுப்பிக்கப்பட்டது') }}</span>
+      </div>
+      <h1 class="page-title">{{ translationService.t('dashboard.title') }}</h1>
+      <p class="page-subtitle">
+        {{ translationService.t('dashboard.subtitle') }}
+      </p>
+    </div>
+  </section>
+
+  <!-- Single Screen Dashboard Grid -->
+  <div class="shell dashboard-container">
+    <!-- Top Telemetry Cards -->
+    <div class="telemetry-overview-grid">
+      <!-- Weather Card -->
+      <div class="dash-card weather-hero-card glass-panel">
+        <div class="card-head">
+          <span class="c-tag">{{ translationService.text('MOUNTAIN WEATHER', 'மலைப்பகுதி வானிலை') }}</span>
+          <span class="live-tag">{{ translationService.text('LIVE', 'நேரலை') }}</span>
+        </div>
+        <div class="weather-display">
+          <div class="temp-big">
+            <span class="temp-num">{{ weatherService.weather().temperature }}</span>
+            <span class="temp-unit">°C</span>
+          </div>
+          <div class="weather-cond">
+            <strong>{{ translationService.isTamil() ? weatherService.weather().tamilCondition : weatherService.weather().condition }}</strong>
+            <span>{{ translationService.text('High: ', 'அதிகபட்சம்: ') }}{{ weatherService.weather().high }}°C | {{ translationService.text('Low: ', 'குறைந்தபட்சம்: ') }}{{ weatherService.weather().low }}°C</span>
+          </div>
+        </div>
+        <div class="weather-metrics">
+          <div class="m-item">
+            <span class="m-label">{{ translationService.text('Humidity', 'ஈரப்பதம்') }}</span>
+            <strong>{{ weatherService.weather().humidity }}%</strong>
+          </div>
+          <div class="m-item">
+            <span class="m-label">{{ translationService.text('Wind', 'காற்று') }}</span>
+            <strong>{{ weatherService.weather().windSpeed }}</strong>
+          </div>
+          <div class="m-item">
+            <span class="m-label">{{ translationService.text('Air Quality', 'காற்றுத் தரம்') }}</span>
+            <strong style="color:#27ae60;">{{ weatherService.weather().airQuality }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sun & Golden Hour Tracker (plan.md feature 6) -->
+      <div class="dash-card golden-card glass-panel">
+        <div class="card-head">
+          <span class="c-tag">{{ translationService.text('SUNRISE & SUNSET TRACKER', 'சூரிய உதயம் & மறைவு') }}</span>
+          <span class="c-icon">🌅</span>
+        </div>
+        <div class="sun-times-row">
+          <div class="sun-box">
+            <span class="sun-icon">🌄</span>
+            <div>
+              <span class="s-label">{{ translationService.text('Sunrise Today', 'இன்றைய சூரிய உதயம்') }}</span>
+              <strong class="s-val">{{ weatherService.sunTracker().sunrise }}</strong>
+            </div>
+          </div>
+          <div class="sun-box">
+            <span class="sun-icon">🌇</span>
+            <div>
+              <span class="s-label">{{ translationService.text('Sunset Today', 'இன்றைய சூரிய மறைவு') }}</span>
+              <strong class="s-val">{{ weatherService.sunTracker().sunset }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="golden-hour-highlight">
+          <div class="gh-tag">📸 {{ translationService.text('BEST PHOTOGRAPHY WINDOW', 'சிறந்த புகைப்பட நேரம்') }}</div>
+          <strong class="gh-time">{{ weatherService.sunTracker().goldenHourPhotography }}</strong>
+          <p class="gh-spot">
+            {{ translationService.text('Recommended Spot: ', 'பரிந்துரைக்கப்படும் இடம்: ') }}<strong>{{ translationService.isTamil() ? weatherService.sunTracker().tamilBestSunsetSpotToday : weatherService.sunTracker().bestSunsetSpotToday }}</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- Ghat Road Traffic & Batlagundu Highway Status -->
+      <div class="dash-card traffic-card glass-panel">
+        <div class="card-head">
+          <span class="c-tag">{{ translationService.text('GHAT ROAD TRAFFIC STATUS', 'மலைப்பாதை போக்குவரத்து நிலை') }}</span>
+          <span class="badge badge-green">{{ translationService.text('NORMAL FLOW', 'சீரான போக்குவரத்து') }}</span>
+        </div>
+        <div class="traffic-content">
+          <div class="traffic-icon-status">
+            <span class="t-emoji">🛣️</span>
+            <div>
+              <h4>{{ translationService.text('Batlagundu - Kodaikanal Ghat Section', 'வத்தலகுண்டு - கொடைக்கானல் மலைப்பாதை') }}</h4>
+              <p>{{ translationService.isTamil() ? weatherService.weather().tamilGhatRoadStatus : weatherService.weather().ghatRoadStatus }}</p>
+            </div>
+          </div>
+          <div class="travel-advisory">
+            <span class="adv-label">{{ translationService.text('Mountain Travel Advisory:', 'மலைப்பயண வழிகாட்டுதல்:') }}</span>
+            <p>{{ translationService.text('Hairpin bends dry and clear. Light afternoon fog expected between Machur and Silver Cascade. Descending speed limit: 30 km/h.', 'கொண்டை ஊசி வளைவுகள் தெளிவாக உள்ளன. மச்சூர் மற்றும் வெள்ளி நீர்வீழ்ச்சி இடையே லேசான பனிமூட்டம் இருக்கலாம். கீழ்நோக்கி செல்ல வேக வரம்பு: 30 கி.மீ/மணி.') }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Dashboard Row: Live Crowd Meter & Tour Seat Availability -->
+    <div class="dashboard-split-grid">
+      <!-- Live Crowd Meter (plan.md feature 5) -->
+      <div class="dash-card crowd-card glass-panel">
+        <div class="card-head">
+          <div>
+            <h3>{{ translationService.text('Live Tourist Crowd Meter', 'சுற்றுலா கூட்ட நெரிசல் நிலை') }}</h3>
+            <p>{{ translationService.text('Real-time tourist density across top spots to avoid heavy queues.', 'நீண்ட வரிசையில் நிற்பதைத் தவிர்க்க முக்கிய இடங்களின் நேரலை கூட்ட நிலவரம்.') }}</p>
+          </div>
+          <span class="refresh-badge">{{ translationService.text('Auto-Refreshes', 'தானியங்கி புதுப்பிப்பு') }}</span>
+        </div>
+
+        <div class="crowd-list">
+          @for (spot of weatherService.crowdMeter(); track spot.name) {
+            <div class="crowd-item">
+              <div class="crowd-info">
+                <strong>{{ translationService.isTamil() ? spot.tamilName : spot.name }}</strong>
+                <span class="spot-rec">{{ translationService.isTamil() && spot.tamilRecommendation ? spot.tamilRecommendation : spot.recommendation }}</span>
+              </div>
+
+              <div class="crowd-meter-visual">
+                <div class="meter-bar-track">
+                  <div 
+                    class="meter-bar-fill" 
+                    [ngClass]="'meter-' + spot.status"
+                    [style.width.%]="spot.crowdPercentage">
+                  </div>
+                </div>
+                <div class="meter-meta">
+                  <span class="crowd-badge-status" [ngClass]="'status-' + spot.status">
+                    {{ translationService.isTamil() ? spot.tamilBadgeLabel : spot.badgeLabel }}
+                  </span>
+                  <small>{{ translationService.text('Best time: ', 'சிறந்த நேரம்: ') }}{{ translationService.isTamil() && spot.tamilBestTimeToday ? spot.tamilBestTimeToday : spot.bestTimeToday }}</small>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Real-Time Tour Seat Availability (plan.md feature 16) -->
+      <div class="dash-card availability-card glass-panel">
+        <div class="card-head">
+          <div>
+            <h3>{{ translationService.text('Real-Time Tour Availability', 'இன்றைய இடங்கள் இருப்பு') }}</h3>
+            <p>{{ translationService.text('Daily quota slots for restricted forest zones and camps.', 'வனத்துறை அனுமதி பெற்ற பகுதிகள் மற்றும் முகாம்களின் தினசரி இடங்கள்.') }}</p>
+          </div>
+          <span class="live-dot-pulse"></span>
+        </div>
+
+        <div class="seat-status-list">
+          @for (seat of weatherService.tourSeats(); track seat.tourName) {
+            <div class="seat-item">
+              <div class="seat-details">
+                <span class="seat-date">{{ seat.date }}</span>
+                <h4>{{ translationService.isTamil() ? seat.tamilTourName : seat.tourName }}</h4>
+              </div>
+
+              <div class="seat-action-col">
+                <span class="seat-badge" [ngClass]="'state-' + seat.state">
+                  {{ translationService.isTamil() ? seat.tamilSeatsStatus : seat.seatsStatus }}
+                </span>
+                <a routerLink="/booking" class="btn-seat-book">{{ translationService.text('Reserve', 'முன்பதிவு') }}</a>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Recommended Package of the Day -->
+        <div class="highlight-day-box">
+          <span class="h-tag">{{ translationService.text("EDITOR'S PICK TODAY", 'இன்றைய சிறப்புப் பரிந்துரை') }}</span>
+          <h4>{{ translationService.text('Poombarai Village & Terraces Tour', 'பூம்பாறை கிராமம் & படிமட்ட பண்ணை சுற்றுலா') }}</h4>
+          <p>{{ translationService.text('Weather is crystal clear in the valley today with vibrant green terrace views.', 'பள்ளத்தாக்கில் இன்று வானிலை மிகவும் தெளிவாக உள்ளது. பச்சைப்பசேல் படிமட்ட வயல்களைக் காணலாம்.') }}</p>
+          <a routerLink="/tours/village-tour" class="h-btn">{{ translationService.text('View Special Rate →', 'சிறப்புக் கட்டணம் பார்க்க →') }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

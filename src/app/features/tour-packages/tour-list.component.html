@@ -1,0 +1,49 @@
+<div class="page-wrapper">
+  <!-- Page Header -->
+  <section class="page-hero">
+    <div class="shell hero-inner">
+      <span class="section-tag">{{ translationService.text('OFFICIAL TOUR CIRCUITS', 'அதிகாரப்பூர்வ சுற்றுலா தொகுப்புகள்') }}</span>
+      <h1 class="page-title">{{ translationService.t('packages.title') }}</h1>
+      <p class="page-subtitle">
+        {{ translationService.text('Explore our comprehensive lineup of 8 signature sightseeing and experiential packages across Kodaikanal and the Western Ghats.', 'கொடைக்கானல் மற்றும் மேற்குத் தொடர்ச்சி மலையின் 8 பிரத்யேக சுற்றுலா மற்றும் சாகச தொகுப்புகளைக் கண்டறியுங்கள்.') }}
+      </p>
+
+      <!-- Category Filter Tabs -->
+      <div class="filter-tabs">
+        <button class="tab-btn" [class.active]="selectedFilter() === 'all'" (click)="setFilter('all')">
+          {{ translationService.text('All (8)', 'அனைத்தும் (8)') }}
+        </button>
+        <button class="tab-btn" [class.active]="selectedFilter() === 'popular'" (click)="setFilter('popular')">
+          {{ translationService.text('Local 12 Points', 'உள்ளூர் 12 இடங்கள்') }}
+        </button>
+        <button class="tab-btn" [class.active]="selectedFilter() === 'forest'" (click)="setFilter('forest')">
+          {{ translationService.text('Forest & Berijam', 'காடுகள் & பெரிஜம்') }}
+        </button>
+        <button class="tab-btn" [class.active]="selectedFilter() === 'village'" (click)="setFilter('village')">
+          {{ translationService.text('Poombarai Village', 'பூம்பாறை கிராமம்') }}
+        </button>
+        <button class="tab-btn" [class.active]="selectedFilter() === 'honeymoon'" (click)="setFilter('honeymoon')">
+          {{ translationService.text('Honeymoon', 'ஹனிமூன்') }}
+        </button>
+        <button class="tab-btn" [class.active]="selectedFilter() === 'temples'" (click)="setFilter('temples')">
+          {{ translationService.text('Temples & Heritage', 'கோவில்கள் & ஆன்மீகம்') }}
+        </button>
+        <button class="tab-btn" [class.active]="selectedFilter() === 'hills'" (click)="setFilter('hills')">
+          {{ translationService.text('Hills & Ooty Tour', 'மலைகள் & ஊட்டி சுற்றுலா') }}
+        </button>
+        <button class="tab-btn" [class.active]="selectedFilter() === 'kerala'" (click)="setFilter('kerala')">
+          {{ translationService.text('Kerala Munnar & Alleppey', 'கேரளா மூணார் & ஆலப்புழா') }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages List Grid -->
+  <section class="packages-section shell">
+    <div class="grid-responsive-3">
+      @for (tour of filteredTours; track tour.id) {
+        <app-package-card [tour]="tour"></app-package-card>
+      }
+    </div>
+  </section>
+</div>

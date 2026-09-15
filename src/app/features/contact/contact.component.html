@@ -1,0 +1,118 @@
+<div class="page-wrapper">
+  <!-- Hero Section -->
+  <section class="page-hero">
+    <div class="shell hero-inner">
+      <span class="section-tag">{{ translationService.text('24/7 ASSISTANCE', '24/7 உதவி மையம்') }}</span>
+      <h1 class="page-title">{{ translationService.text('Contact & Help Desk', 'தொடர்பு & உதவி மையம்') }}</h1>
+      <p class="page-subtitle">
+        {{ translationService.text(
+          'Reach our mountain team anytime for custom tour packages, urgent cab bookings, or breakdown assistance in Kodaikanal.',
+          'பிரத்யேக சுற்றுலா தொகுப்புகள், அவசர டாக்சி முன்பதிவு அல்லது கொடைக்கானல் மலைப்பாதை உதவிக்கு எந்நேரமும் எங்கள் குழுவைத் தொடர்பு கொள்ளலாம்.'
+        ) }}
+      </p>
+    </div>
+  </section>
+
+  <div class="shell contact-container">
+    <div class="contact-grid">
+      <!-- Contact Info Cards -->
+      <div class="info-sidebar">
+        <div class="info-box glass-panel">
+          <span class="box-tag">{{ translationService.text('PRIMARY OFFICE', 'முதன்மை அலுவலகம்') }}</span>
+          <h3>{{ translationService.text('Kodaikanal Adventure Tours', 'கொடைக்கானல் அட்வென்ச்சர் டூர்ஸ்') }}</h3>
+          <p class="addr">{{ translationService.text('Laws Ghat Road, Near Coaker\'s Walk & Bryant Park, Kodaikanal, Tamil Nadu - 624101', 'லாஸ் காட் ரோடு, கோக்கர்ஸ் வாக் & பிரையண்ட் பார்க் அருகில், கொடைக்கானல், தமிழ்நாடு - 624101') }}</p>
+
+          <div class="channels-list">
+            <div class="chan-item">
+              <span class="icon">📞</span>
+              <div>
+                <strong>{{ translationService.text('Customer Support Hotline', 'வாடிக்கையாளர் உதவி தொலைபேசி') }}</strong>
+                <a href="tel:+919488212345">+91 94882 12345</a>
+                <a href="tel:+918838269450">+91 8838269450</a>
+              </div>
+            </div>
+
+            <div class="chan-item">
+              <span class="icon">💬</span>
+              <div>
+                <strong>{{ translationService.text('WhatsApp Fast Desk', 'வாட்ஸ்அப் உடனடி உதவி') }}</strong>
+                <a href="https://wa.me/919488212345" target="_blank">+91 9786443258 ({{ translationService.text('Instant Reply', 'உடனடி பதில்') }})</a>
+              </div>
+            </div>
+
+            <div class="chan-item">
+              <span class="icon">✉️</span>
+              <div>
+                <strong>{{ translationService.text('Official Email', 'அதிகாரப்பூர்வ மின்னஞ்சல்') }}</strong>
+                <a href="mailto:booking@kodaikanaladventuretours.com">booking&#64;kodaikanaladventuretours.com</a>
+              </div>
+            </div>
+
+            <div class="chan-item">
+              <span class="icon">⏱</span>
+              <div>
+                <strong>{{ translationService.text('Operating Hours', 'பணி நேரம்') }}</strong>
+                <span>{{ translationService.text('Open 24 Hours / 7 Days a Week', '24 மணி நேரமும் / வாரத்தின் 7 நாட்களும் இயங்கும்') }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Emergency Numbers Box -->
+        <div class="emergency-box glass-panel">
+          <h4>{{ translationService.text('🚨 Emergency Helplines', '🚨 அவசர உதவி எண்கள்') }}</h4>
+          <ul>
+            <li>{{ translationService.text('Van Allen Hospital:', 'வான் ஆலன் மருத்துவமனை:') }} <strong>04542-241292</strong></li>
+            <li>{{ translationService.text('Govt. Hospital:', 'அரசு மருத்துவமனை:') }} <strong>04542-241233</strong></li>
+            <li>{{ translationService.text('Police Station:', 'காவல் நிலையம்:') }} <strong>04542-241100</strong></li>
+            <li>{{ translationService.text('Forest Range Office:', 'வனச்சரக அலுவலகம்:') }} <strong>04542-240287</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="form-container glass-panel">
+        <h3>{{ translationService.text('Send Message or Inquiry', 'தகவல் அல்லது வினவலை அனுப்பவும்') }}</h3>
+        <p class="form-sub">{{ translationService.text('We reply within 15 minutes during daytime hours.', 'பகல் நேரங்களில் 15 நிமிடங்களுக்குள் பதிலளிக்கிறோம்.') }}</p>
+
+        <form (ngSubmit)="handleSubmit()">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>{{ translationService.text('Your Name *', 'உங்கள் பெயர் *') }}</label>
+              <input type="text" [(ngModel)]="contactForm.name" name="name" [placeholder]="translationService.text('Ramesh', 'ரமேஷ்')" required />
+            </div>
+            <div class="form-group">
+              <label>{{ translationService.text('Mobile Number *', 'மொபைல் எண் *') }}</label>
+              <input type="tel" [(ngModel)]="contactForm.phone" name="phone" placeholder="+91 94882 12345" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>{{ translationService.text('Email Address', 'மின்னஞ்சல் முகவரி') }}</label>
+            <input type="email" [(ngModel)]="contactForm.email" name="email" placeholder="name@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label>{{ translationService.text('Subject', 'பொருள்') }}</label>
+            <select [(ngModel)]="contactForm.subject" name="subject">
+              <option value="General Inquiry">{{ translationService.text('General Inquiry', 'பொதுவான வினவல்') }}</option>
+              <option value="Tour Package Customization">{{ translationService.text('Tour Package Customization', 'சுற்றுலா தொகுப்பு தனிப்பயனாக்கம்') }}</option>
+              <option value="Taxi Sightseeing Fare">{{ translationService.text('Taxi Sightseeing Fare', 'டாக்சி சுற்றிப்பார்த்தல் கட்டணம்') }}</option>
+              <option value="Tent Stay & Camping Booking">{{ translationService.text('Tent Stay & Camping Booking', 'கூடார தங்குமிடம் & கேம்பிங் முன்பதிவு') }}</option>
+              <option value="Station Pickup Request">{{ translationService.text('Station Pickup Request', 'ரயில்/பஸ் பிக்கப் கோரிக்கை') }}</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>{{ translationService.text('Message / Trip Plan Notes', 'செய்தி / பயணத் திட்ட குறிப்புகள்') }}</label>
+            <textarea [(ngModel)]="contactForm.message" name="message" rows="4" [placeholder]="translationService.text('Tell us your travel dates, number of people, or any questions.', 'உங்கள் பயணத் தேதிகள், நபர்களின் எண்ணிக்கை அல்லது ஏதேனும் கேள்விகளைப் பகிருங்கள்.')"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-lg" style="width:100%;">
+            {{ translationService.text('Send Inquiry to Desk →', 'உதவி மையத்திற்கு அனுப்பவும் →') }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

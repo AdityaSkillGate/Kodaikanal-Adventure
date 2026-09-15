@@ -1,0 +1,979 @@
+.page-wrapper {
+  padding-bottom: 80px;
+}
+
+.page-hero {
+  background: linear-gradient(135deg, var(--forest) 0%, var(--forest-dark) 100%);
+  padding: 130px 0 70px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.hero-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.section-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  color: #ffffff;
+  margin: 8px 0 14px;
+}
+
+.page-subtitle {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+}
+
+.taxi-content-shell {
+  margin-top: -36px;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* 1. Intro Card */
+.intro-card {
+  background: #ffffff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--line);
+  padding: 32px;
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 36px;
+    align-items: center;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .intro-media {
+    position: relative;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    height: 380px;
+    box-shadow: var(--shadow);
+
+    .intro-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    &:hover .intro-img {
+      transform: scale(1.04);
+    }
+
+    .intro-badge {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(18, 55, 42, 0.9);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      backdrop-filter: blur(8px);
+    }
+  }
+
+  .intro-body {
+    .sub-heading-tag {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--forest-2);
+      letter-spacing: 1.2px;
+      display: block;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      color: var(--forest);
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+
+    .intro-desc {
+      font-size: 0.94rem;
+      line-height: 1.7;
+      color: #4a5568;
+      margin-bottom: 14px;
+    }
+
+    .intro-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+      margin-bottom: 18px;
+
+      @media (max-width: 540px) {
+        grid-template-columns: 1fr;
+      }
+
+      .feat-chip {
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        color: #166534;
+        font-size: 0.84rem;
+        font-weight: 600;
+        padding: 8px 12px;
+        border-radius: var(--radius-xs);
+      }
+    }
+
+    .callout-box {
+      background: #fefce8;
+      border: 1px solid #fef08a;
+      border-radius: var(--radius-xs);
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      color: #854d0e;
+      line-height: 1.5;
+    }
+  }
+}
+
+/* Section Title Wrap */
+.section-title-wrap {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 32px;
+
+  h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    color: var(--forest);
+    margin: 6px 0 10px;
+  }
+
+  .section-desc {
+    font-size: 0.96rem;
+    color: #555555;
+    line-height: 1.6;
+  }
+}
+
+/* 2. Taxi Services Section */
+.taxi-services-section {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+/* Quick Action Buttons Stack - Exactly like Image 2 */
+.action-buttons-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.action-bar-btn {
+  background: #1e4535; /* Dark Forest Green from Image 2 */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+
+  &:hover {
+    transform: translateY(-2px);
+    background: #255743;
+    border-color: rgba(232, 196, 106, 0.4);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+
+    .promo-arrow {
+      transform: translateX(4px);
+      color: #ffffff;
+    }
+  }
+
+  &.highlight-all-tours {
+    background: #147248; /* Brighter Emerald Green like the bottom card in Image 2 */
+    border-color: rgba(255, 255, 255, 0.2);
+
+    &:hover {
+      background: #188655;
+    }
+
+    .promo-tag {
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .promo-arrow {
+      color: #ffffff;
+      font-weight: 700;
+    }
+  }
+
+  .promo-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #a3e635; /* Minty Lime Accent */
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .action-title {
+    font-family: var(--font-heading);
+    font-size: 1.12rem;
+    color: #f7faf5;
+    margin: 0;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+
+    .action-icon {
+      font-size: 1.25rem;
+    }
+
+    .action-text {
+      line-height: 1.3;
+    }
+  }
+
+  .promo-arrow {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--gold);
+    white-space: nowrap;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  @media (max-width: 640px) {
+    padding: 12px 16px;
+    gap: 10px;
+
+    .promo-tag {
+      font-size: 0.6rem;
+      padding: 3px 8px;
+    }
+
+    .action-title {
+      font-size: 0.95rem;
+    }
+
+    .promo-arrow {
+      font-size: 0.82rem;
+    }
+  }
+}
+
+/* 4 Taxi Service Cards Grid */
+.taxi-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 16px;
+
+  @media (max-width: 800px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.taxi-card {
+  background: #ffffff;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+
+    .card-tag-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      background: #fefce8;
+      border: 1px solid #fef08a;
+      padding: 4px 10px;
+      border-radius: 12px;
+      letter-spacing: 1px;
+    }
+
+    .card-icon {
+      font-size: 2rem;
+    }
+  }
+
+  .card-heading {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    color: var(--forest);
+    margin: 0 0 8px;
+  }
+
+  .card-desc {
+    font-size: 0.9rem;
+    color: #64748b;
+    line-height: 1.55;
+    margin-bottom: 16px;
+  }
+
+  .features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    li {
+      font-size: 0.86rem;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      .bullet {
+        color: #16a34a;
+        font-weight: 800;
+      }
+    }
+  }
+
+  .price-strip {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: var(--radius-xs);
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    margin-top: auto;
+
+    .price-note {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+  }
+
+    .taxi-card-actions {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+
+      @media (max-width: 440px) {
+        grid-template-columns: 1fr;
+      }
+
+      .btn-view-tariff {
+        background: #f0fdf4;
+        color: var(--forest);
+        border: 1px solid #bbf7d0;
+        font-size: 0.82rem;
+        font-weight: 700;
+        padding: 10px 10px;
+        border-radius: var(--radius-xs);
+        text-align: center;
+        text-decoration: none;
+        transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &:hover {
+          background: var(--forest);
+          color: #ffffff;
+          border-color: var(--forest);
+          transform: translateY(-2px);
+          box-shadow: 0 6px 14px rgba(18, 55, 42, 0.2);
+        }
+
+        &:active {
+          transform: translateY(0);
+        }
+      }
+
+      .btn-book-wa {
+        background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+        color: #ffffff;
+        border: none;
+        font-size: 0.82rem;
+        font-weight: 700;
+        padding: 10px 10px;
+        border-radius: var(--radius-xs);
+        cursor: pointer;
+        transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 20px rgba(37, 211, 102, 0.45);
+          filter: brightness(1.08);
+        }
+
+        &:active {
+          transform: translateY(0);
+        }
+      }
+    }
+  }
+
+/* 3. Payment Section & QR Codes */
+.payment-section {
+  background: #ffffff;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  padding: 40px;
+  box-shadow: var(--shadow-sm);
+
+  .payment-supertitle {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    color: var(--forest-2);
+    letter-spacing: 1px;
+    margin: 4px 0 6px;
+    font-weight: 700;
+  }
+}
+
+.qr-banner-container {
+  max-width: 900px;
+  margin: 0 auto 36px;
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  border: 2px solid var(--gold);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  padding: 16px;
+
+  .qr-image-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .qr-main-img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius-xs);
+    }
+  }
+}
+
+.payment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto 28px;
+
+  @media (max-width: 850px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.payment-card {
+  background: #fbfbfb;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  padding: 24px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+    background: #ffffff;
+  }
+
+  .pay-icon {
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+  }
+
+  h4 {
+    font-family: var(--font-heading);
+    font-size: 1.18rem;
+    color: var(--forest);
+    margin: 0 0 6px;
+  }
+
+  .pay-name {
+    font-size: 0.92rem;
+    color: #1e293b;
+    margin-bottom: 4px;
+  }
+
+  .pay-number {
+    font-family: var(--font-mono);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--forest-2);
+    margin-bottom: 6px;
+    background: rgba(40, 93, 73, 0.08);
+    padding: 4px 10px;
+    border-radius: var(--radius-xs);
+    word-break: break-all;
+  }
+
+  .pay-sub {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-bottom: 14px;
+  }
+
+  .copy-upi-btn {
+    margin-top: auto;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: var(--gold);
+      color: var(--forest-dark);
+      border-color: var(--gold-dark);
+    }
+  }
+}
+
+.pay-whatsapp-strip {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: var(--radius-sm);
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .strip-text {
+    font-size: 0.92rem;
+    color: #166534;
+    line-height: 1.5;
+
+    strong {
+      display: block;
+      color: #14532d;
+      margin-bottom: 3px;
+    }
+  }
+
+  .btn-whatsapp {
+    white-space: nowrap;
+    padding: 10px 20px;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+}
+
+/* 4. Why Choose Us Section */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+
+  @media (max-width: 1000px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 550px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.why-card {
+  background: #ffffff;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  padding: 24px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+
+  .why-icon {
+    font-size: 2.4rem;
+    margin-bottom: 12px;
+  }
+
+  h4 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    color: var(--forest);
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 0.86rem;
+    color: #555555;
+    line-height: 1.55;
+    margin-bottom: 0;
+  }
+}
+
+/* 5. Contact Strip Section */
+.contact-strip-section {
+  background: #ffffff;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  padding: 32px;
+}
+
+.contact-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.strip-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+
+  .strip-icon {
+    width: 48px;
+    height: 48px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .strip-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+    color: var(--gold-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  h4 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    color: var(--forest);
+    margin: 2px 0 6px;
+  }
+
+  .strip-links {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    font-weight: 700;
+
+    a {
+      color: var(--forest-2);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--gold-dark);
+        text-decoration: underline;
+      }
+    }
+
+    .sep {
+      color: #94a3b8;
+    }
+  }
+
+  .strip-whatsapp-link, .strip-email-link {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--forest-2);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--gold-dark);
+      text-decoration: underline;
+    }
+  }
+}
+
+/* 5. Popular Cabs & Price List Fleet Section */
+.cabs-fleet-section {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.cabs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cab-card {
+  background: #ffffff;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.12);
+  }
+
+  .cab-img-wrap {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    &:hover img {
+      transform: scale(1.06);
+    }
+
+    .cab-tag-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(18, 55, 42, 0.9);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      backdrop-filter: blur(6px);
+      text-transform: uppercase;
+    }
+
+    .cab-seat-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.75);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 20px;
+      backdrop-filter: blur(6px);
+    }
+  }
+
+  .cab-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+
+    .cab-title-row {
+      margin-bottom: 14px;
+
+      .cab-name {
+        font-family: var(--font-heading);
+        font-size: 1.3rem;
+        color: var(--forest);
+        margin: 0 0 4px;
+        line-height: 1.3;
+      }
+
+      .cab-type {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--forest-2);
+        font-weight: 700;
+      }
+    }
+
+    .cab-price-list {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-xs);
+      padding: 14px;
+      margin-bottom: 18px;
+      flex-grow: 1;
+
+      .price-list-title {
+        display: block;
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 0.8px;
+        color: #475569;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 6px;
+      }
+
+      .price-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        .price-row-item {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 12px;
+          font-size: 0.82rem;
+
+          .p-route {
+            color: #334155;
+            font-weight: 500;
+          }
+
+          .p-price {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: var(--forest);
+            white-space: nowrap;
+          }
+        }
+      }
+    }
+
+    .cab-actions {
+      margin-top: auto;
+
+      .btn-whatsapp {
+        width: 100%;
+        padding: 12px 18px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        border-radius: var(--radius-xs);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+        transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 22px rgba(37, 211, 102, 0.45);
+        }
+      }
+    }
+  }
+}
+
+/* Animations & Transitions */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlowBtn {
+  0%, 100% {
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
+  }
+  50% {
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.btn-pulse {
+  animation: pulseGlowBtn 3s infinite ease-in-out;
+}
+
+

@@ -1,0 +1,322 @@
+.page-wrapper {
+  padding-bottom: 80px;
+}
+
+.page-hero {
+  background: linear-gradient(135deg, var(--forest) 0%, var(--forest-dark) 100%);
+  padding: 130px 0 60px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.hero-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  color: #ffffff;
+  margin: 8px 0 14px;
+}
+
+.page-subtitle {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.6;
+}
+
+/* Map Workspace */
+.map-workspace {
+  margin-top: -30px;
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 28px;
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.map-visual-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  font-size: 0.8rem;
+
+  .map-legend {
+    display: flex;
+    gap: 12px;
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--forest);
+      font-weight: 600;
+    }
+  }
+
+  .elevation-label {
+    font-family: var(--font-mono);
+    color: var(--muted);
+  }
+}
+
+/* Mountain Map Canvas */
+.mountain-map-canvas {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  background: radial-gradient(circle at center, #f4f8f5 0%, #e2ece6 100%);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.topography-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.map-lake-anchor {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+
+  .lake-shape {
+    width: 60px;
+    height: 35px;
+    background: #3498db;
+    border-radius: 50%;
+    opacity: 0.7;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 15px rgba(52, 152, 219, 0.5);
+  }
+
+  .lake-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #2980b9;
+    margin-top: 4px;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+}
+
+/* Map Pin Buttons */
+.map-pin-btn {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+  border: 1.5px solid var(--forest);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 5;
+
+  .pin-icon {
+    font-size: 1rem;
+  }
+
+  .pin-name {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--forest);
+    white-space: nowrap;
+  }
+
+  &:hover, &.active {
+    background: var(--forest);
+    transform: translate(-50%, -55%) scale(1.08);
+    box-shadow: 0 8px 24px rgba(18, 55, 42, 0.35);
+    z-index: 10;
+
+    .pin-name {
+      color: #ffffff;
+    }
+  }
+
+  &.active {
+    border-color: var(--gold);
+    background: var(--forest);
+
+    .pin-name {
+      color: var(--gold);
+    }
+  }
+}
+
+/* Spot chips */
+.map-spot-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-light);
+
+  .spot-chip {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--forest);
+    cursor: pointer;
+
+    &:hover { border-color: var(--forest); }
+
+    &.active {
+      background: var(--forest);
+      color: #ffffff;
+      border-color: var(--forest);
+    }
+  }
+}
+
+/* Spot Drawer Card */
+.spot-drawer-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+  height: fit-content;
+
+  .drawer-img {
+    position: relative;
+    height: 220px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .drawer-alt {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(18, 55, 42, 0.85);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+    }
+  }
+
+  .drawer-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+
+    .dist-tag {
+      font-size: 0.75rem;
+      color: var(--forest-2);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .drawer-title {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      color: var(--forest);
+      margin-bottom: 2px;
+    }
+
+    .drawer-tagline {
+      font-size: 0.82rem;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .drawer-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .drawer-meta-table {
+      background: var(--paper-warm);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+
+      .d-meta-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.8rem;
+
+        .d-lbl { color: var(--muted); }
+        .d-val { color: var(--forest); }
+      }
+    }
+
+    .drawer-highlights {
+      margin-bottom: 20px;
+
+      .hl-head {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--forest);
+        margin-bottom: 8px;
+      }
+
+      ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 0.8rem;
+        color: var(--ink);
+      }
+    }
+
+    .drawer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      .btn-block {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  }
+}

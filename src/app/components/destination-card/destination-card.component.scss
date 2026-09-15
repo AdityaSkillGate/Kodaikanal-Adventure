@@ -1,0 +1,138 @@
+.dest-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  height: 380px;
+  box-shadow: var(--shadow);
+}
+
+.dest-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  .dest-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  &:hover .dest-img {
+    transform: scale(1.08);
+  }
+}
+
+.dest-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 55, 42, 0.2) 0%,
+    rgba(18, 55, 42, 0.6) 40%,
+    rgba(10, 31, 24, 0.95) 100%
+  );
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #ffffff;
+}
+
+.badge-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+
+  span {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+  }
+}
+
+.dest-name {
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  color: #ffffff;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.dest-tagline {
+  font-size: 0.82rem;
+  color: var(--gold);
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+.dest-meta-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-xs);
+  margin-bottom: 16px;
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+
+    .meta-lbl {
+      font-size: 0.65rem;
+      color: rgba(255, 255, 255, 0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .meta-val {
+      font-size: 0.75rem;
+      color: #ffffff;
+      font-weight: 600;
+    }
+  }
+}
+
+.dest-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .btn-map-pin {
+    flex: 1;
+    text-align: center;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--radius-full);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: #ffffff;
+      color: var(--forest);
+    }
+  }
+
+  .btn-book-cab {
+    flex: 1;
+    text-align: center;
+    padding: 8px 12px;
+    background: var(--gold);
+    color: var(--forest-dark);
+    border-radius: var(--radius-full);
+    font-size: 0.78rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: var(--gold-light);
+    }
+  }
+}

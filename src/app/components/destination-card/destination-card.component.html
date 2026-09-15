@@ -1,0 +1,36 @@
+<div class="dest-card card-hover-lift">
+  <div class="dest-media">
+    <img [src]="destination.image" [alt]="destination.name" loading="lazy" class="dest-img" />
+    <div class="dest-overlay">
+      <div class="badge-row">
+        <span class="dest-alt">🏔 {{ destination.altitude }}</span>
+        <span class="dest-dist">📍 {{ destination.distanceFromTown }}</span>
+      </div>
+      
+      <h3 class="dest-name">
+        {{ translationService.isTamil() ? destination.tamilName : destination.name }}
+      </h3>
+      <p class="dest-tagline">{{ destination.tagline }}</p>
+
+      <div class="dest-meta-details">
+        <div class="meta-item">
+          <span class="meta-lbl">{{ translationService.text('Best Visiting Hours', 'சிறந்த பார்வை நேரம்') }}</span>
+          <span class="meta-val">{{ destination.bestTime }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-lbl">{{ translationService.text('Entry Fee', 'நுழைவுக் கட்டணம்') }}</span>
+          <span class="meta-val">{{ destination.entryFee }}</span>
+        </div>
+      </div>
+
+      <div class="dest-actions">
+        <a routerLink="/map" [queryParams]="{spot: destination.id}" class="btn-map-pin">
+          <span>{{ translationService.text('View on Map ↗', 'வரைபடத்தில் பார்க்க ↗') }}</span>
+        </a>
+        <a routerLink="/car-taxi" class="btn-book-cab">
+          <span>{{ translationService.text('Book Cab to Spot', 'இங்கு செல்ல டாக்சி புக் செய்') }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

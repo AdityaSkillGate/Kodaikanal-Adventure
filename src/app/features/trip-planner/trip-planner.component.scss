@@ -1,0 +1,401 @@
+.page-wrapper {
+  padding-bottom: 80px;
+}
+
+.page-hero {
+  background: linear-gradient(135deg, var(--forest) 0%, var(--forest-dark) 100%);
+  padding: 130px 0 60px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.hero-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  color: #ffffff;
+  margin: 8px 0 14px;
+}
+
+.page-subtitle {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.planner-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tool-tab-btn {
+  padding: 10px 22px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  &.active {
+    background: var(--gold);
+    color: var(--forest-dark);
+    font-weight: 700;
+    border-color: var(--gold);
+  }
+}
+
+.content-container {
+  margin-top: -30px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Tool 1: AI Trip Planner */
+.planner-workspace {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 28px;
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.planner-config-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  height: fit-content;
+
+  h3 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--forest);
+    margin-bottom: 20px;
+  }
+}
+
+.config-row {
+  margin-bottom: 20px;
+
+  .cfg-lbl {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 8px;
+  }
+}
+
+.pill-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  button {
+    padding: 8px 14px;
+    border-radius: var(--radius-full);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover { border-color: var(--forest); }
+
+    &.selected {
+      background: var(--forest);
+      color: #ffffff;
+      border-color: var(--forest);
+    }
+  }
+}
+
+.generating-box {
+  background: #ffffff;
+  padding: 60px;
+  border-radius: var(--radius);
+  text-align: center;
+  border: 1px solid var(--line);
+
+  .gen-spinner {
+    font-size: 3rem;
+    display: inline-block;
+    animation: float 2s infinite;
+  }
+
+  p {
+    font-size: 1.1rem;
+    color: var(--forest);
+    margin-top: 14px;
+    font-weight: 600;
+  }
+}
+
+.itinerary-day-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+
+  .day-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line-light);
+
+    .day-badge {
+      background: var(--forest);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+    }
+
+    h4 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      color: var(--forest);
+      margin: 0;
+    }
+  }
+}
+
+.day-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  .time-item {
+    display: flex;
+    gap: 14px;
+
+    .time-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--forest-2);
+      font-weight: 700;
+      white-space: nowrap;
+      min-width: 68px;
+      padding-top: 2px;
+    }
+
+    .time-content {
+      strong { display: block; font-size: 0.95rem; color: var(--forest); margin-bottom: 2px; }
+      p { font-size: 0.85rem; color: var(--muted); margin: 0 0 6px; line-height: 1.45; }
+      .food-tag {
+        display: inline-block;
+        font-size: 0.75rem;
+        background: var(--paper-warm);
+        padding: 3px 8px;
+        border-radius: 4px;
+        color: var(--forest);
+      }
+    }
+  }
+}
+
+.itinerary-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+/* Tool 2: Budget Calculator */
+.calculator-workspace {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 28px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.calc-inputs-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px;
+
+  h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--forest);
+    margin-bottom: 24px;
+  }
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.switch-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--forest);
+  cursor: pointer;
+}
+
+.optional-addons {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-light);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .check-inline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--ink);
+    cursor: pointer;
+  }
+}
+
+.calc-output-card {
+  background: #ffffff;
+  border: 2px solid var(--forest);
+  border-radius: var(--radius);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+  height: fit-content;
+
+  .calc-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    color: var(--forest-2);
+    font-weight: 700;
+  }
+
+  .total-display {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin: 8px 0;
+
+    .tot-curr { font-size: 1.5rem; font-weight: 800; color: var(--forest); }
+    .tot-val { font-family: var(--font-mono); font-size: 2.8rem; font-weight: 800; color: var(--forest); }
+  }
+
+  .per-pax {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .breakdown-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+
+    .bd-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+
+      span { color: var(--muted); }
+      strong { font-family: var(--font-mono); color: var(--forest); }
+    }
+  }
+
+  .btn-block {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Tool 3: Compare */
+.compare-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px;
+
+  h3 {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    color: var(--forest);
+    margin-bottom: 4px;
+  }
+
+  .matrix-sub {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    padding: 14px 16px;
+    background: var(--forest-light);
+    color: var(--forest);
+    font-size: 0.85rem;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 2px solid var(--line);
+  }
+
+  td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line-light);
+    font-size: 0.86rem;
+    color: var(--ink);
+  }
+}
+
+.btn-sm-matrix {
+  padding: 5px 12px;
+  background: var(--forest);
+  color: #ffffff;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  &:hover {
+    background: var(--forest-2);
+  }
+}

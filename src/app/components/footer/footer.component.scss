@@ -1,0 +1,243 @@
+.footer-wrapper {
+  background: #0a1f18;
+  color: #ffffff;
+  padding-top: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Emergency strip */
+.emergency-strip {
+  background: #1b4938;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 12px 0;
+}
+
+.emergency-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.emergency-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .emergency-icon {
+    font-size: 1.5rem;
+  }
+
+  strong {
+    display: block;
+    font-size: 0.9rem;
+    color: #ffffff;
+  }
+
+  span {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--gold-light);
+  }
+}
+
+.emergency-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  .em-btn {
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-full);
+    font-size: 0.76rem;
+    color: #ffffff;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    &.em-highlight {
+      background: rgba(232, 196, 106, 0.2);
+      border-color: var(--gold);
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+  }
+}
+
+/* Main Grid */
+.main-footer-grid {
+  padding: 60px 0 40px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 40px;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  .brand-badge {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--gold), var(--forest-2));
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .logo-icon {
+      width: 24px;
+      height: 24px;
+      color: #ffffff;
+    }
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: #ffffff;
+    letter-spacing: 1.5px;
+    margin: 0;
+    line-height: 1;
+  }
+
+  span {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+}
+
+.brand-desc {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.cert-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .cert-pill {
+    font-size: 0.74rem;
+    color: var(--gold);
+    font-family: var(--font-mono);
+  }
+}
+
+.col-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: #ffffff;
+  margin-bottom: 20px;
+  position: relative;
+  padding-bottom: 8px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 32px;
+    height: 2px;
+    background: var(--gold);
+  }
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  li a {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.75);
+    transition: all 0.2s ease;
+    display: inline-block;
+
+    &:hover {
+      color: var(--gold);
+      transform: translateX(4px);
+    }
+  }
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.5;
+
+    .icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+  }
+}
+
+.footer-cta-box {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  span {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+}
+
+.footer-bottom {
+  padding: 24px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.55);
+  flex-wrap: wrap;
+  gap: 12px;
+
+  .footer-bottom-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    a {
+      color: rgba(255, 255, 255, 0.6);
+      &:hover { color: var(--gold); }
+    }
+  }
+}

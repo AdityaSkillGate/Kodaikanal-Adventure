@@ -1,0 +1,117 @@
+<div class="page-wrapper">
+  <!-- Hero Section -->
+  <section class="page-hero">
+    <div class="shell hero-inner">
+      <span class="section-tag">{{ translationService.text('GEOGRAPHIC EXPLORER', 'சுற்றுலா வரைபடம்') }}</span>
+      <h1 class="page-title">{{ translationService.text('Interactive Kodaikanal Map', 'கொடைக்கானல் ஊடாடும் வரைபடம்') }}</h1>
+      <p class="page-subtitle">
+        {{ translationService.text('Click on any pin to discover altitude, road distance, entry fees, photography times, and direct private cab routes.', 'எந்த இடத்தையும் கிளிக் செய்து அதன் உயரம், தூரம், நுழைவுக் கட்டணம், சிறந்த புகைப்படம் எடுக்கும் நேரம் மற்றும் டாக்சி கட்டணங்களை அறியலாம்.') }}
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Map Canvas & Details Drawer Grid -->
+  <div class="shell map-workspace">
+    <!-- Map Canvas Area -->
+    <div class="map-visual-card glass-panel">
+      <div class="map-toolbar">
+        <div class="map-legend">
+          <span class="legend-item"><span class="dot dot-pin">📍</span> {{ translationService.text('Scenic Landmark', 'இயற்கை எழில் இடம்') }}</span>
+          <span class="legend-item"><span class="dot dot-forest">🌲</span> {{ translationService.text('Protected Forest', 'பாதுகாக்கப்பட்ட காடு') }}</span>
+          <span class="legend-item"><span class="dot dot-lake">🌊</span> {{ translationService.text('Eco Lake', 'இயற்கை ஏரி') }}</span>
+        </div>
+        <span class="elevation-label">{{ translationService.text('Elevation: 1,880m - 2,440m', 'உயரம்: 1,880 மீ - 2,440 மீ') }}</span>
+      </div>
+
+      <!-- Mountain Map Canvas with Stylized Mountain Terrain Graphics & Pins -->
+      <div class="mountain-map-canvas">
+        <!-- SVG Mountain Contours Background -->
+        <svg class="topography-svg" viewBox="0 0 800 500" preserveAspectRatio="none">
+          <path d="M0,350 Q200,200 400,320 T800,280 L800,500 L0,500 Z" fill="rgba(40, 93, 73, 0.08)" />
+          <path d="M0,400 Q250,280 500,380 T800,350 L800,500 L0,500 Z" fill="rgba(18, 55, 42, 0.12)" />
+          <!-- Winding Road Line -->
+          <path d="M100,480 Q250,380 320,300 T480,240 T720,180" fill="none" stroke="rgba(232, 196, 106, 0.5)" stroke-width="3" stroke-dasharray="6,6" />
+        </svg>
+
+        <!-- Kodai Lake Central Anchor -->
+        <div class="map-lake-anchor" style="left: 50%; top: 48%;">
+          <div class="lake-shape"></div>
+          <span class="lake-label">{{ translationService.text('Kodai Lake (Town Center)', 'கொடை ஏரி (நகர மையம்)') }}</span>
+        </div>
+
+        <!-- Interactive Pins -->
+        @for (dest of tourService.destinations(); track dest.id) {
+          <button 
+            class="map-pin-btn" 
+            [class.active]="selectedSpot()?.id === dest.id"
+            [style.left.%]="dest.coordinates.x"
+            [style.top.%]="dest.coordinates.y"
+            (click)="selectSpot(dest)">
+            <span class="pin-icon">📍</span>
+            <span class="pin-name">{{ translationService.isTamil() && dest.tamilName ? dest.tamilName : dest.name }}</span>
+          </button>
+        }
+      </div>
+
+      <!-- Quick Spot Selector Bar -->
+      <div class="map-spot-chips">
+        @for (dest of tourService.destinations(); track dest.id) {
+          <button 
+            class="spot-chip" 
+            [class.active]="selectedSpot()?.id === dest.id"
+            (click)="selectSpot(dest)">
+            {{ translationService.isTamil() && dest.tamilName ? dest.tamilName : dest.name }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Selected Spot Details Drawer -->
+    @if (selectedSpot(); as spot) {
+      <div class="spot-drawer-card glass-panel animate-fade-in">
+        <div class="drawer-img">
+          <img [src]="spot.image" [alt]="spot.name" />
+          <span class="drawer-alt">🏔 {{ translationService.text('Altitude: ', 'உயரம்: ') }}{{ spot.altitude }}</span>
+        </div>
+
+        <div class="drawer-body">
+          <span class="dist-tag">📍 {{ spot.distanceFromTown }}</span>
+          <h3 class="drawer-title">
+            {{ translationService.isTamil() ? spot.tamilName : spot.name }}
+          </h3>
+          <p class="drawer-tagline">{{ translationService.isTamil() && spot.tamilTagline ? spot.tamilTagline : spot.tagline }}</p>
+          <p class="drawer-desc">{{ translationService.isTamil() && spot.tamilDescription ? spot.tamilDescription : spot.description }}</p>
+
+          <div class="drawer-meta-table">
+            <div class="d-meta-row">
+              <span class="d-lbl">{{ translationService.text('Best Visiting Time:', 'சிறந்த பார்வை நேரம்:') }}</span>
+              <strong class="d-val">{{ translationService.isTamil() && spot.tamilBestTime ? spot.tamilBestTime : spot.bestTime }}</strong>
+            </div>
+            <div class="d-meta-row">
+              <span class="d-lbl">{{ translationService.text('Entry Fee:', 'நுழைவுக் கட்டணம்:') }}</span>
+              <strong class="d-val">{{ translationService.isTamil() && spot.tamilEntryFee ? spot.tamilEntryFee : spot.entryFee }}</strong>
+            </div>
+          </div>
+
+          <div class="drawer-highlights">
+            <span class="hl-head">{{ translationService.text('Key Highlights:', 'முக்கிய சிறப்பம்சங்கள்:') }}</span>
+            <ul>
+              @for (hl of (translationService.isTamil() && spot.tamilHighlights ? spot.tamilHighlights : spot.highlights); track hl) {
+                <li>✓ {{ hl }}</li>
+              }
+            </ul>
+          </div>
+
+          <div class="drawer-actions">
+            <a routerLink="/car-taxi" class="btn btn-gold btn-block">
+              {{ translationService.text('Book Cab to ', 'டாக்சி புக் செய்ய: ') }}{{ translationService.isTamil() && spot.tamilName ? spot.tamilName : spot.name }}
+            </a>
+            <a [href]="'https://wa.me/919488212345?text=Hi%20Kodai%20Adventure%20Tours,%20I%20want%20to%20visit%20' + spot.name" target="_blank" class="btn btn-whatsapp btn-block">
+              <span>💬 {{ translationService.text('Enquire on WhatsApp', 'வாட்ஸ்அப் உதவி') }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

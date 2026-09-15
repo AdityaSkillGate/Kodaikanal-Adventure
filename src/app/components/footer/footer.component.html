@@ -1,0 +1,121 @@
+<footer class="footer-wrapper">
+  <!-- Emergency Travel Quick Strip (plan.md feature 13) -->
+  <div class="emergency-strip">
+    <div class="shell emergency-container">
+      <div class="emergency-title">
+        <span class="emergency-icon">🚨</span>
+        <div>
+          <strong>{{ translationService.text('24/7 Mountain Travel Assistance', '24/7 மலைப்பயண அவசர உதவி') }}</strong>
+          <span>{{ translationService.text('Instant emergency numbers for Kodaikanal travelers', 'கொடைக்கானல் பயணிகளுக்கான உடனடி அவசர உதவி எண்கள்') }}</span>
+        </div>
+      </div>
+      <div class="emergency-buttons">
+        <a href="tel:108" class="em-btn">
+          <span>🚑 {{ translationService.text('Hospital:', 'மருத்துவமனை:') }} 108 / 04542-241292</span>
+        </a>
+        <a href="tel:100" class="em-btn">
+          <span>🚓 {{ translationService.text('Police:', 'காவல்துறை:') }} 100 / 04542-241100</span>
+        </a>
+        <a href="tel:+919488212345" class="em-btn em-highlight">
+          <span>🔧 {{ translationService.text('24/7 Ghat Breakdown & Towing:', '24/7 மலைப்பாதை பழுது & டோவிங்:') }} +91 94882 12345</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="shell main-footer-grid">
+    <!-- Brand Info Col -->
+    <div class="footer-col brand-col">
+      <div class="footer-brand">
+        <div class="brand-badge">
+          <svg viewBox="0 0 24 24" class="logo-icon" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+            <path d="M4.14 15h15.72"/>
+          </svg>
+        </div>
+        <div>
+          <h3>{{ translationService.text('KODAIKANAL', 'கொடைக்கானல்') }}</h3>
+          <span>{{ translationService.text('ADVENTURE TOURS', 'அட்வென்ச்சர் டூர்ஸ்') }}</span>
+        </div>
+      </div>
+
+      <p class="brand-desc">
+        {{ translationService.t('footer.about') }}
+      </p>
+
+      <div class="cert-badges">
+        <span class="cert-pill">{{ translationService.text('✓ Govt. Registered Operator', '✓ அரசு அங்கீகாரம் பெற்ற நிறுவனம்') }}</span>
+        <span class="cert-pill">{{ translationService.text('✓ Verified Hill Drivers', '✓ அனுபவம் வாய்ந்த மலை ஓட்டுநர்கள்') }}</span>
+        <span class="cert-pill">{{ translationService.text('✓ Forest E-Permits Authorized', '✓ வனத்துறை இ-பாஸ் அனுமதி பெற்றவர்') }}</span>
+      </div>
+    </div>
+
+    <!-- Tour Circuits Col -->
+    <div class="footer-col">
+      <h4 class="col-title">{{ translationService.text('Tour Packages', 'சுற்றுலா தொகுப்புகள்') }}</h4>
+      <ul class="footer-links">
+        <li><a routerLink="/tours/full-day-local">{{ translationService.text('Full Day Local Tour (12 Pts)', 'முழு நாள் உள்ளூர் சுற்றுலா (12 இடங்கள்)') }}</a></li>
+        <li><a routerLink="/tours/forest-tour">{{ translationService.text('Forest Tour & Berijam Lake', 'வனப்பகுதி & பேரிஜம் ஏரி சுற்றுலா') }}</a></li>
+        <li><a routerLink="/tours/village-tour">{{ translationService.text('Poombarai & Mannavanur', 'பூம்பாறை & மன்னவனூர் கிராம உலா') }}</a></li>
+        <li><a routerLink="/tours/honeymoon-tour">{{ translationService.text('Honeymoon Couple Special', 'புதுமணத் தம்பதியர் சிறப்பு தொகுப்பு') }}</a></li>
+        <li><a routerLink="/tours/park-tours">{{ translationService.text('Park & Botanical Gardens', 'பூங்காக்கள் & தாவரவியல் தோட்டம்') }}</a></li>
+        <li><a routerLink="/tours/temples-tour">{{ translationService.text('Temples & Spiritual Circuit', 'ஆன்மீகக் கோயில்கள் சுற்றுலா') }}</a></li>
+        <li><a routerLink="/tours/hills-tour">{{ translationService.text('Kodaikanal - Ooty Hills Tour', 'கொடைக்கானல் - ஊட்டி மலை உலா') }}</a></li>
+        <li><a routerLink="/tours/kerala-tours">{{ translationService.text('Kerala Munnar & Alleppey Tour', 'கேரளா மூணார் & ஆலப்புழை உலா') }}</a></li>
+      </ul>
+    </div>
+
+    <!-- Services & Tools Col -->
+    <div class="footer-col">
+      <h4 class="col-title">{{ translationService.text('Travel Services & Tech', 'பயண சேவைகள் & தொழில்நுட்பம்') }}</h4>
+      <ul class="footer-links">
+        <li><a routerLink="/adventure">{{ translationService.text('Adventure & Trekking', 'சாகசம் & மலையேற்றம்') }}</a></li>
+        <li><a routerLink="/tent-stay">{{ translationService.text('Ridge Tent Stays & BBQ', 'முகாம் கூடார தங்குமிடம் & பார்பிக்யூ') }}</a></li>
+        <li><a routerLink="/hotels">{{ translationService.text('Curated Hotels & Cottages', 'தேர்வு செய்த ஹோட்டல்கள் & காட்டேஜ்கள்') }}</a></li>
+        <li><a routerLink="/car-taxi">{{ translationService.text('Sightseeing Cab Tariffs', 'சுற்றுலா டாக்சி கட்டணங்கள்') }}</a></li>
+        <li><a routerLink="/car-taxi" [queryParams]="{tab: 'pickup'}">{{ translationService.text('Station Pickup & Drop', 'ரயில்/பஸ் பிக்கப் & டிராப்') }}</a></li>
+        <li><a routerLink="/taxi-booking">{{ translationService.text('Taxi Booking Online', 'ஆன்லைன் டாக்சி முன்பதிவு') }}</a></li>
+        <li><a routerLink="/dashboard">{{ translationService.text('Live Explorer Hub', 'நேரலை வானிலை & பயண மையம்') }}</a></li>
+        <li><a routerLink="/planner">{{ translationService.text('AI Trip Planner', 'AI பயணத் திட்டமிடுபவர்') }}</a></li>
+        <li><a routerLink="/map">{{ translationService.text('Interactive Region Map', 'ஊடாடும் வழிகாட்டி வரைபடம்') }}</a></li>
+      </ul>
+    </div>
+
+    <!-- Direct Contact Col -->
+    <div class="footer-col contact-col">
+      <h4 class="col-title">{{ translationService.t('footer.contactInfo') }}</h4>
+      <div class="contact-card">
+        <div class="contact-item">
+          <span class="icon">📍</span>
+          <span>{{ translationService.t('footer.address') }}</span>
+        </div>
+        <div class="contact-item">
+          <span class="icon">📞</span>
+          <span>{{ translationService.t('footer.phone') }}</span>
+        </div>
+        <div class="contact-item">
+          <span class="icon">✉️</span>
+          <span>{{ translationService.t('footer.email') }}</span>
+        </div>
+      </div>
+
+      <div class="footer-cta-box">
+        <span>{{ translationService.text('Need custom itinerary or instant cab booking?', 'தனிப்பயன் திட்டம் அல்லது உடனடி டாக்சி முன்பதிவு தேவையா?') }}</span>
+        <a href="https://wa.me/919488212345?text=Hello%20Kodai%20Adventure%20Tours" target="_blank" class="btn btn-whatsapp btn-sm">
+          <span>{{ translationService.text('💬 WhatsApp Instant Booking', '💬 வாட்ஸ்அப் உடனடி முன்பதிவு') }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="shell footer-bottom">
+    <p>{{ translationService.t('footer.copyright') }}</p>
+    <div class="footer-bottom-links">
+      <a routerLink="/contact">{{ translationService.text('Privacy Policy', 'தனியுரிமைக் கொள்கை') }}</a>
+      <span>•</span>
+      <a routerLink="/contact">{{ translationService.text('Terms & Conditions', 'விதிமுறைகள் & நிபந்தனைகள்') }}</a>
+      <span>•</span>
+      <a routerLink="/contact">{{ translationService.text('Driver Safety Standards', 'ஓட்டுநர் பாதுகாப்பு தரநிலைகள்') }}</a>
+    </div>
+  </div>
+</footer>

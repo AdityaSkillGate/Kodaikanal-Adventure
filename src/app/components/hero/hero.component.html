@@ -1,0 +1,108 @@
+<section class="hero-section">
+  <!-- Full Size Background Video Media & Dark Gradient Overlay -->
+  <div class="hero-media-container">
+    <video 
+      #heroVideo
+      class="hero-video-bg" 
+      autoplay 
+      [muted]="true" 
+      muted 
+      loop 
+      playsinline 
+      preload="auto"
+      poster="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=85">
+      <source src="assets/video/herovideo.mp4" type="video/mp4">
+      <source src="/assets/video/herovideo.mp4" type="video/mp4">
+    </video>
+
+    <!-- Dark Contrast & Cinematic Vignette Overlays -->
+    <div class="hero-gradient-overlay"></div>
+    <div class="mist-layer-1"></div>
+    <div class="mist-layer-2"></div>
+  </div>
+
+  <div class="shell hero-content-wrapper">
+    <div class="hero-main">
+      <!-- Animated Welcome Tag -->
+      <div class="welcome-pill">
+        <span class="pill-sparkle">🏔️</span>
+        <span class="pill-text">{{ translationService.t('hero.welcome') }}</span>
+      </div>
+
+      <!-- Main Animated Headline -->
+      <h1 class="hero-title">
+        {{ translationService.t('hero.title') }}
+      </h1>
+
+      <h2 class="hero-tagline">
+        {{ translationService.t('hero.tagline') }}
+      </h2>
+
+      <p class="hero-desc">
+        {{ translationService.t('hero.subtitle') }}
+      </p>
+
+      <!-- Action Buttons Row -->
+      <div class="hero-cta-group">
+        <a routerLink="/tours" class="btn btn-gold btn-lg">
+          <span>{{ translationService.t('hero.exploreTours') }}</span>
+          <svg viewBox="0 0 24 24" class="btn-arrow" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+
+        <a routerLink="/booking" class="btn btn-outline-white btn-lg">
+          <span>{{ translationService.t('hero.bookNow') }}</span>
+        </a>
+
+        <button class="btn btn-ai-chat btn-lg" (click)="chatbotService.toggleChat()">
+          <span class="ai-icon">✨</span>
+          <span>{{ translationService.t('hero.aiAssistant') }}</span>
+        </button>
+      </div>
+
+      <!-- Live Floating Mountain Telemetry Badges -->
+      <div class="hero-telemetry-bar">
+        <div class="telemetry-chip">
+          <span class="chip-icon">🌦</span>
+          <div>
+            <strong>{{ weatherService.weather().temperature }}°C</strong>
+            <span>{{ translationService.isTamil() ? weatherService.weather().tamilCondition : weatherService.weather().condition }}</span>
+          </div>
+        </div>
+
+        <div class="telemetry-chip">
+          <span class="chip-icon">⛰</span>
+          <div>
+            <strong>2,133 m (7,000 ft)</strong>
+            <span>{{ translationService.text('High Altitude Valley', 'உயர் மலை பள்ளத்தாக்கு') }}</span>
+          </div>
+        </div>
+
+        <div class="telemetry-chip">
+          <span class="chip-icon">⭐</span>
+          <div>
+            <strong>4.9 / 5.0 Rating</strong>
+            <span>{{ translationService.text('1,800+ Mountain Travelers', '1,800+ மலையோர பயணிகள்') }}</span>
+          </div>
+        </div>
+
+        <div class="telemetry-chip">
+          <span class="chip-icon">🌲</span>
+          <div>
+            <strong>{{ translationService.text('Shola Forests & Pines', 'சோலைக் காடுகள் & பைன்') }}</strong>
+            <span>{{ translationService.text('Protected Western Ghats', 'பாதுகாக்கப்பட்ட மேற்குத் தொடர்ச்சி மலை') }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Down Indicator -->
+  <a href="#featured-tours" class="scroll-down-indicator animate-float" aria-label="Scroll to Tours">
+    <span class="mouse-icon">
+      <span class="mouse-wheel"></span>
+    </span>
+    <span class="scroll-txt">{{ translationService.text('SCROLL DOWN', 'கீழே பார்க்க') }}</span>
+  </a>
+</section>
