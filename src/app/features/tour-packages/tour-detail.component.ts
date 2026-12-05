@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute } from '@angular/router';
 import { TourService } from '../../core/services/tour.service';
 import { TranslationService } from '../../core/services/translation.service';
+import { SeoService } from '../../core/services/seo.service';
 import { TourPackage } from '../../core/models/tour.model';
 
 @Component({
@@ -15,6 +16,7 @@ import { TourPackage } from '../../core/models/tour.model';
 export class TourDetailComponent implements OnInit {
   tourService = inject(TourService);
   translationService = inject(TranslationService);
+  private seoService = inject(SeoService);
   route = inject(ActivatedRoute);
 
   tour = signal<TourPackage | undefined>(undefined);
@@ -28,6 +30,21 @@ export class TourDetailComponent implements OnInit {
       if (id) {
         const found = this.tourService.getPackageById(id);
         this.tour.set(found);
+        if (found) {
+          this.seoService.updateTags({
+            title: `${found.title} | Kodaikanal Adventure Tours`,
+            description: found.description.slice(0, 158),
+            canonicalPath: `/tours/${found.id}`,
+            image: found.image
+          });
+        } else {
+          this.seoService.updateTags({
+            title: 'Tour Package Not Found | Kodaikanal Adventure Tours',
+            description: 'The requested Kodaikanal tour package was not found. View all available sightseeing circuits.',
+            canonicalPath: `/tours/${id}`,
+            robots: 'noindex, follow'
+          });
+        }
       }
     });
   }

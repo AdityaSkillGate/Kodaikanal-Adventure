@@ -4,7 +4,7 @@
 
 .page-hero {
   background: linear-gradient(135deg, var(--forest) 0%, var(--forest-dark) 100%);
-  padding: 130px 0 60px;
+  padding: clamp(100px, 14vw, 130px) 0 clamp(44px, 7vw, 60px);
   color: #ffffff;
   text-align: center;
 }
@@ -32,12 +32,18 @@
   margin-top: -30px;
   position: relative;
   z-index: 10;
-  display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  gap: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(18px, 3vw, 28px);
 
-  @media (max-width: 960px) {
-    grid-template-columns: 1fr;
+  .map-visual-card {
+    flex: 1.5 1 min(100%, 480px);
+    min-width: 0;
+  }
+
+  .spot-drawer-card {
+    flex: 1 1 min(100%, 320px);
+    min-width: 0;
   }
 }
 
@@ -80,7 +86,7 @@
 .mountain-map-canvas {
   position: relative;
   width: 100%;
-  height: 480px;
+  min-height: clamp(320px, 45vw, 480px);
   background: radial-gradient(circle at center, #f4f8f5 0%, #e2ece6 100%);
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
@@ -214,7 +220,8 @@
 
   .drawer-img {
     position: relative;
-    height: 220px;
+    aspect-ratio: 16 / 10;
+    width: 100%;
 
     img {
       width: 100%;

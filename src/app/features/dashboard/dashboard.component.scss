@@ -59,8 +59,8 @@
 
 .telemetry-overview-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: clamp(16px, 2.2vw, 24px);
   margin-bottom: 24px;
 }
 
@@ -260,12 +260,13 @@
 
 /* Dashboard Split Grid */
 .dashboard-split-grid {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(18px, 2.5vw, 24px);
 
-  @media (max-width: 960px) {
-    grid-template-columns: 1fr;
+  > * {
+    flex: 1 1 min(100%, 360px);
+    min-width: 0;
   }
 }
 

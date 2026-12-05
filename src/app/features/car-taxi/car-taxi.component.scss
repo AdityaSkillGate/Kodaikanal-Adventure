@@ -85,13 +85,19 @@
 }
 
 .overview-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(20px, 3vw, 32px);
   align-items: start;
 
-  @media (max-width: 960px) {
-    grid-template-columns: 1fr;
+  .overview-text-col {
+    flex: 1.2 1 min(100%, 380px);
+    min-width: 0;
+  }
+
+  .packages-summary-card {
+    flex: 1 1 min(100%, 300px);
+    min-width: 0;
   }
 }
 
@@ -339,12 +345,8 @@
 
 .fleet-gallery-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-  }
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: clamp(16px, 2vw, 20px);
 }
 
 .fleet-gallery-card {
@@ -597,21 +599,16 @@
   position: relative;
   overflow: hidden;
   background: #ffffff;
-  border-radius: 20px;
+  border-radius: clamp(16px, 2vw, 20px);
   border: 1px solid #e2e8f0;
   box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 4px 12px rgba(0, 0, 0, 0.02);
-  padding: 36px 32px 32px;
+  padding: clamp(20px, 3.5vw, 36px) clamp(16px, 3vw, 32px) clamp(20px, 3vw, 32px);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   animation: cardSlideFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 
   &:hover {
     border-color: #86efac;
     box-shadow: 0 22px 50px -10px rgba(0, 176, 80, 0.14), 0 10px 25px -5px rgba(0, 0, 0, 0.06);
-  }
-
-  @media (max-width: 768px) {
-    padding: 24px 16px 20px;
-    border-radius: 16px;
   }
 }
 
@@ -737,21 +734,13 @@
   .banner-content-right {
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
+    align-items: flex-start;
     gap: 12px;
-
-    @media (max-width: 768px) {
-      align-items: flex-start;
-      width: 100%;
-    }
+    flex: 0 1 auto;
   }
 
   .starting-price-tag {
-    text-align: right;
-
-    @media (max-width: 768px) {
-      text-align: left;
-    }
+    text-align: left;
 
     .label {
       display: block;
@@ -933,17 +922,9 @@
 /* 6 Modern Vehicle Cards Grid */
 .modern-vehicles-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: clamp(16px, 2vw, 20px);
   margin-bottom: 24px;
-
-  @media (max-width: 1100px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @media (max-width: 640px) {
-    grid-template-columns: 1fr;
-  }
 }
 
 .modern-vehicle-card {
@@ -1289,9 +1270,9 @@
   overflow: hidden;
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 16px;
+  border-radius: clamp(12px, 2vw, 16px);
   box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 4px 12px rgba(0, 0, 0, 0.03);
-  padding: 38px 32px 34px;
+  padding: clamp(22px, 3.5vw, 38px) clamp(14px, 3vw, 32px) clamp(22px, 3vw, 34px);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   animation: cardSlideFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 
@@ -1299,11 +1280,6 @@
     transform: translateY(-7px);
     box-shadow: 0 20px 45px -10px rgba(0, 176, 80, 0.16), 0 10px 24px -5px rgba(0, 0, 0, 0.08);
     border-color: #bbf7d0;
-  }
-
-  @media (max-width: 600px) {
-    padding: 26px 14px 24px;
-    border-radius: 12px;
   }
 }
 
@@ -1453,24 +1429,20 @@
   }
 }
 
-/* Mobile swipe hint */
+/* Table scroll hint */
 .mobile-table-hint {
-  display: none;
-
-  @media (max-width: 900px) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    font-size: 0.75rem;
-    color: #475569;
-    background: #f8fafc;
-    border: 1px dashed #cbd5e1;
-    padding: 6px 14px;
-    border-radius: 6px;
-    margin-bottom: 12px;
-    font-weight: 600;
-  }
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #475569;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  padding: 6px 14px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-weight: 600;
 }
 
 /* Table container matching the screenshot */
@@ -1900,14 +1872,20 @@
 }
 
 .bus-layout-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(20px, 3vw, 30px);
   align-items: start;
   margin-bottom: 36px;
 
-  @media (max-width: 992px) {
-    grid-template-columns: 1fr;
+  .bus-main-column {
+    flex: 2 1 min(100%, 480px);
+    min-width: 0;
+  }
+
+  .bus-sidebar {
+    flex: 1 1 min(100%, 280px);
+    min-width: 0;
   }
 }
 

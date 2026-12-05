@@ -84,7 +84,7 @@
             @if (msg.actionLink) {
               <div class="bubble-action">
                 @if (msg.actionLink.isWhatsApp) {
-                  <a [href]="msg.actionLink.url" target="_blank" class="btn-whatsapp-bubble">
+                  <a [href]="msg.actionLink.url" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-bubble">
                     <span class="wa-icon">💬</span>
                     <span>{{ translationService.isTamil() && msg.actionLink.tamilLabel ? msg.actionLink.tamilLabel : msg.actionLink.label }}</span>
                   </a>

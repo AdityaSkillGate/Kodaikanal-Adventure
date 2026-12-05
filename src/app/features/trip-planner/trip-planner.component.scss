@@ -67,12 +67,18 @@
 
 /* Tool 1: AI Trip Planner */
 .planner-workspace {
-  display: grid;
-  grid-template-columns: 1fr 1.6fr;
-  gap: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(18px, 3vw, 28px);
 
-  @media (max-width: 960px) {
-    grid-template-columns: 1fr;
+  .planner-config-card {
+    flex: 1 1 min(100%, 320px);
+    min-width: 0;
+  }
+
+  .planner-output-col {
+    flex: 1.6 1 min(100%, 440px);
+    min-width: 0;
   }
 }
 
@@ -228,12 +234,18 @@
 
 /* Tool 2: Budget Calculator */
 .calculator-workspace {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(18px, 3vw, 28px);
 
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr;
+  .calc-inputs-card {
+    flex: 1.2 1 min(100%, 360px);
+    min-width: 0;
+  }
+
+  .calc-output-card {
+    flex: 1 1 min(100%, 300px);
+    min-width: 0;
   }
 }
 
@@ -241,7 +253,7 @@
   background: #ffffff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 32px;
+  padding: clamp(20px, 3.5vw, 32px);
 
   h3 {
     font-family: var(--font-heading);
@@ -253,7 +265,7 @@
 
 .form-row-2 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
   gap: 16px;
 }
 

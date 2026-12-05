@@ -118,37 +118,37 @@ export class TentStayComponent {
   // 6 Real Client Photos from HTML
   galleryPhotos: GalleryPhoto[] = [
     {
-      url: 'https://kodaitent.com/wp-content/uploads/2022/11/WhatsApp-Image-2022-11-27-at-10.29.32fgf.jpg',
+      url: 'assets/images/kodaikanal/kodaikanal-tent-ridge.webp',
       title: 'Misty Ridge Alpine Tents',
       titleTa: 'பனிமூட்ட ஆல்பைன் கூடாரங்கள்',
       caption: 'Poombarai terraced valley ridge campsite'
     },
     {
-      url: 'https://kodaitent.com/wp-content/uploads/2022/11/WhatsApp-Image-2022-11-27-at-10.28.25f.jpg',
+      url: 'assets/images/kodaikanal/kodaikanal-glamping-dome.webp',
       title: 'Luxury Stargazer Dome Tent',
       titleTa: 'சொகுசு டோம் கூடாரம்',
       caption: 'Geodesic luxury glamping dome under misty pines'
     },
     {
-      url: 'https://kodaitent.com/wp-content/uploads/2022/11/WhatsApp-Image-2022-11-27-at-10.28.250.jpg',
+      url: 'assets/images/kodaikanal/kodaikanal-mannavanur-lake.webp',
       title: 'Wilderness Valley Camp Area',
       titleTa: 'இயற்கை வன கேம்பிங் தளம்',
       caption: 'Scenic valley viewpoint campsite at 7,200 ft'
     },
     {
-      url: 'https://kodaitent.com/wp-content/uploads/2022/11/WhatsApp-Image-2022-11-27-at-10.28.25.jpg',
+      url: 'assets/images/kodaikanal/kodaikanal-campfire-night.webp',
       title: 'Campfire & Night Gathering',
       titleTa: 'இரவு கேம்ப்ஃபையர் நிகழ்வு',
       caption: 'Warm crackling bonfires with acoustic music'
     },
     {
-      url: 'https://kodaitent.com/wp-content/uploads/2022/11/WhatsApp-Image-2022-11-27-at-10.17.12.jpg',
+      url: 'assets/images/kodaikanal/kodaikanal-pine-forest.webp',
       title: 'Pine Forest Tent Resort',
       titleTa: 'பைன் காட்டு கூடார ரிசார்ட்',
       caption: 'Peaceful campsite surrounded by towering pine woods'
     },
     {
-      url: 'https://kodaitent.com/wp-content/uploads/2022/11/WhatsApp-Image-2022-11-27-at-10.29.33b.jpg',
+      url: 'assets/images/kodaikanal/kodaikanal-perumal-sunrise.webp',
       title: 'Sunrise Ridge View',
       titleTa: 'சூரிய உதய மலை காட்சி',
       caption: 'Spectacular morning sunrise across Western Ghats'
@@ -161,21 +161,21 @@ export class TentStayComponent {
       title: 'Kerala Extended Tours',
       titleTa: 'கேரளா சுற்றுலா பேக்கேஜ்',
       desc: 'Munnar tea gardens, Thekkady wildlife, and Alleppey luxury houseboat stay.',
-      image: 'https://kodaitent.com/wp-content/uploads/2022/11/kerala-tours.jpg',
+      image: 'assets/images/kodaikanal/kerala-munnar-tea.webp',
       link: '/tours/kerala-tours'
     },
     {
       title: 'Hotels & Cottages Booking',
       titleTa: 'ஹோட்டல்கள் & காட்டேஜ்கள்',
       desc: 'Best budget hotels near bus stand, lake view resorts, and family cottages.',
-      image: 'https://kodaitent.com/wp-content/uploads/2022/11/hotels-booking.jpg',
+      image: 'assets/images/kodaikanal/kodaikanal-lake-resort.webp',
       link: '/hotels'
     },
     {
       title: 'Car & Taxi Rentals',
       titleTa: 'கார் & டாக்சி வாடகை',
       desc: 'Sightseeing cabs, station pickup & drop, and day rental tariffs with verified drivers.',
-      image: 'https://kodaitent.com/wp-content/uploads/2022/11/tax-rental.jpg',
+      image: 'assets/images/taxi/taxi-fleet-2.jpg',
       link: '/car-taxi'
     }
   ];

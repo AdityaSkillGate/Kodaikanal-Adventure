@@ -20,7 +20,7 @@
     <section class="intro-card glass-panel">
       <div class="intro-grid">
         <div class="intro-media">
-          <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80" alt="Kodaikanal Taxi Booking" class="intro-img" />
+          <img src="assets/images/taxi/taxi-fleet-1.jpg" alt="Kodaikanal Sightseeing Taxi Fleet" class="intro-img" />
           <div class="intro-badge">
             <span>🚖 {{ translationService.text('VERIFIED HILL CHAUFFEURS', 'சான்றளிக்கப்பட்ட ஓட்டுநர்கள்') }}</span>
           </div>
@@ -137,7 +137,7 @@
         @for (cab of popularCabs; track cab.id) {
           <div class="cab-card glass-panel animate-fade-in-up">
             <div class="cab-img-wrap">
-              <img [src]="cab.image" [alt]="cab.name" />
+              <img [src]="cab.image" [alt]="cab.name" loading="lazy" decoding="async" />
               <span class="cab-tag-badge">{{ translationService.isTamil() ? cab.tamilTag : cab.tag }}</span>
               <span class="cab-seat-badge">👥 {{ translationService.isTamil() ? cab.tamilSeats : cab.seats }}</span>
             </div>
@@ -245,7 +245,7 @@
           <strong>📸 {{ translationService.text('After Payment Verification:', 'பணம் செலுத்திய பின் உறுதிப்படுத்த:') }}</strong>
           <span>{{ translationService.text('Share transaction screenshot with pickup location and travel date for instant driver assignment.', 'உடனடி டாக்சி உறுதிப்படுத்தலுக்கு பரிவர்த்தனை ஸ்கிரீன்ஷாட்டை வாட்ஸ்அப்பில் அனுப்பவும்.') }}</span>
         </div>
-        <a href="https://wa.me/919786443258?text=Hello,%20I%20have%20completed%20the%20taxi%20payment%20via%20QR.%20Please%20find%20my%20screenshot%20attached." target="_blank" class="btn btn-whatsapp">
+        <a href="https://wa.me/919786443258?text=Hello,%20I%20have%20completed%20the%20taxi%20payment%20via%20QR.%20Please%20find%20my%20screenshot%20attached." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
           💬 {{ translationService.text('WhatsApp Screenshot (+91 97864 43258)', 'வாட்ஸ்அப்பில் ஸ்கிரீன்ஷாட் அனுப்ப (+91 97864 43258)') }}
         </a>
       </div>
@@ -296,7 +296,7 @@
           <div>
             <span class="strip-tag">{{ translationService.text('WHATSAPP 24/7', 'வாட்ஸ்அப் 24/7') }}</span>
             <h4>{{ translationService.text('Instant Cab Dispatch', 'உடனடி டாக்சி முன்பதிவு') }}</h4>
-            <a href="https://wa.me/919786443258" target="_blank" class="strip-whatsapp-link">
+            <a href="https://wa.me/919786443258" target="_blank" rel="noopener noreferrer" class="strip-whatsapp-link">
               {{ translationService.text('Chat with Taxi Dispatcher →', 'டாக்சி கட்டுப்பாட்டாளரிடம் பேச →') }}
             </a>
           </div>

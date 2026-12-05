@@ -1,0 +1,23 @@
+<section class="not-found-section">
+  <div class="shell not-found-card">
+    <span class="error-code">404</span>
+    <h1>{{ translationService.text('Trail Not Found in the Mist', 'பனிமூட்டத்தில் பாதை காணவில்லை') }}</h1>
+    <p>
+      {{ translationService.text(
+        'The Kodaikanal page or route you requested does not exist or may have moved. Explore our tour packages, cabs, and mountain stays below.',
+        'நீங்கள் தேடும் கொடைக்கானல் பக்கம் கிடைக்கவில்லை. கீழே உள்ள சுற்றுலா தொகுப்புகள், டாக்சி மற்றும் தங்குமிடங்களைப் பார்க்கவும்.'
+      ) }}
+    </p>
+    <div class="not-found-actions">
+      <a routerLink="/" class="btn btn-primary">
+        {{ translationService.text('Back to Home', 'முகப்புக்குச் செல்ல') }}
+      </a>
+      <a routerLink="/tours" class="btn btn-gold">
+        {{ translationService.text('Explore Tour Packages', 'சுற்றுலா தொகுப்புகள்') }}
+      </a>
+      <a routerLink="/car-taxi" class="btn btn-outline">
+        {{ translationService.text('Car & Taxi Tariffs', 'டாக்சி கட்டணங்கள்') }}
+      </a>
+    </div>
+  </div>
+</section>

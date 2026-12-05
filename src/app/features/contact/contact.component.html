@@ -36,7 +36,7 @@
               <span class="icon">💬</span>
               <div>
                 <strong>{{ translationService.text('WhatsApp Fast Desk', 'வாட்ஸ்அப் உடனடி உதவி') }}</strong>
-                <a href="https://wa.me/919488212345" target="_blank">+91 9786443258 ({{ translationService.text('Instant Reply', 'உடனடி பதில்') }})</a>
+                <a href="https://wa.me/919488212345" target="_blank" rel="noopener noreferrer">+91 9786443258 ({{ translationService.text('Instant Reply', 'உடனடி பதில்') }})</a>
               </div>
             </div>
 
@@ -107,6 +107,12 @@
             <label>{{ translationService.text('Message / Trip Plan Notes', 'செய்தி / பயணத் திட்ட குறிப்புகள்') }}</label>
             <textarea [(ngModel)]="contactForm.message" name="message" rows="4" [placeholder]="translationService.text('Tell us your travel dates, number of people, or any questions.', 'உங்கள் பயணத் தேதிகள், நபர்களின் எண்ணிக்கை அல்லது ஏதேனும் கேள்விகளைப் பகிருங்கள்.')"></textarea>
           </div>
+
+          @if (errorMessage()) {
+            <p role="alert" style="color: #c0392b; font-size: 0.86rem; font-weight: 600; margin-bottom: 12px;">
+              {{ errorMessage() }}
+            </p>
+          }
 
           <button type="submit" class="btn btn-gold btn-lg" style="width:100%;">
             {{ translationService.text('Send Inquiry to Desk →', 'உதவி மையத்திற்கு அனுப்பவும் →') }}

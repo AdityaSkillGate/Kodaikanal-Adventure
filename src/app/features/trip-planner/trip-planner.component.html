@@ -94,7 +94,7 @@
             }
 
             <div class="itinerary-actions">
-              <a [href]="'https://wa.me/919488212345?text=Hi%20Kodai%20Adventure%20Tours,%20I%20like%20the%20' + planDuration() + '-day%20itinerary%20for%20' + travelCompanion() + '.%20Please%20quote.'" target="_blank" class="btn btn-whatsapp btn-lg">
+              <a [href]="'https://wa.me/919488212345?text=Hi%20Kodai%20Adventure%20Tours,%20I%20like%20the%20' + planDuration() + '-day%20itinerary%20for%20' + travelCompanion() + '.%20Please%20quote.'" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
                 <span>💬 {{ translationService.text('Book This Exact Itinerary on WhatsApp', 'வாட்ஸ்அப்பில் இந்த திட்டத்தை புக் செய்ய') }}</span>
               </a>
               <a routerLink="/booking" class="btn btn-gold btn-lg">

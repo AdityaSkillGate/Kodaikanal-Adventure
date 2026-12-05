@@ -2,7 +2,7 @@
   <div class="detail-page">
     <!-- Hero Banner with Background Image -->
     <div class="detail-hero">
-      <img [src]="pkg.image" [alt]="pkg.title" class="hero-bg-img" />
+      <img [src]="pkg.image" [alt]="pkg.title" fetchpriority="high" decoding="async" class="hero-bg-img" />
       <div class="hero-overlay"></div>
       <div class="shell hero-content">
         <a routerLink="/tours" class="back-link">{{ translationService.text('← Back to Tour Packages', '← அனைத்து சுற்றுலா தொகுப்புகளுக்கு திரும்ப') }}</a>
@@ -277,7 +277,7 @@
               {{ translationService.text('Proceed to Instant Booking', 'உடனடி முன்பதிவு செய்ய') }}
             </a>
 
-            <a [href]="'https://wa.me/919786443258?text=' + ('Hi Kodai Adventure Tours, I want to book ' + pkg.title + ' with ' + selectedVehicle() + ' (₹' + calculatedPrice + ')')" target="_blank" class="btn btn-whatsapp btn-block">
+            <a [href]="'https://wa.me/919786443258?text=' + ('Hi Kodai Adventure Tours, I want to book ' + pkg.title + ' with ' + selectedVehicle() + ' (₹' + calculatedPrice + ')')" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-block">
               <span>💬 {{ translationService.text('Book on WhatsApp (+91 97864 43258)', 'வாட்ஸ்அப்பில் முன்பதிவு செய்ய (+91 97864 43258)') }}</span>
             </a>
           </div>

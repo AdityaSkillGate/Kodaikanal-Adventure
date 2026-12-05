@@ -20,7 +20,7 @@
     <section class="intro-card glass-panel">
       <div class="intro-grid">
         <div class="intro-media">
-          <img src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1200&q=80" alt="Kodaikanal Tours" class="intro-img" />
+          <img src="assets/images/kodaikanal/kodaikanal-pine-forest.webp" alt="Kodaikanal Pine Forest Tours" class="intro-img" />
           <div class="intro-badge">
             <span>⭐ {{ translationService.text('PRINCESS OF HILL STATIONS', 'மலைகளின் இளவரசி') }}</span>
           </div>
@@ -103,7 +103,7 @@
         @for (pkg of tourActionList; track pkg.id) {
           <div class="tour-card glass-panel animate-fade-in-up">
             <div class="tour-card-img-wrap">
-              <img [src]="pkg.image" [alt]="pkg.title" />
+              <img [src]="pkg.image" [alt]="pkg.title" loading="lazy" decoding="async" />
               <div class="tour-badge-strip">
                 <span class="tag-pill">{{ translationService.isTamil() ? pkg.tamilBadge : pkg.badge }}</span>
                 <span class="spots-pill">📍 {{ translationService.isTamil() ? pkg.tamilSpotsCount : pkg.spotsCount }}</span>
@@ -154,7 +154,7 @@
         @for (place of topPlaces; track place.name) {
           <div class="place-card glass-panel">
             <div class="place-img-wrap">
-              <img [src]="place.image" [alt]="place.name" />
+              <img [src]="place.image" [alt]="place.name" loading="lazy" decoding="async" />
               <span class="place-icon">{{ place.icon }}</span>
             </div>
             <div class="place-content">
@@ -236,7 +236,7 @@
           <strong>📸 {{ translationService.text('After Payment Verification:', 'பணம் செலுத்திய பின் உறுதிப்படுத்த:') }}</strong>
           <span>{{ translationService.text('Share transaction screenshot with guest name and travel date for immediate voucher confirmation.', 'உடனடி வவுச்சருக்கு பரிவர்த்தனை ஸ்கிரீன்ஷாட்டை வாட்ஸ்அப்பில் அனுப்பவும்.') }}</span>
         </div>
-        <a href="https://wa.me/919786443258?text=Hello,%20I%20have%20completed%20the%20payment%20via%20QR.%20Please%20find%20my%20screenshot%20attached." target="_blank" class="btn btn-whatsapp">
+        <a href="https://wa.me/919786443258?text=Hello,%20I%20have%20completed%20the%20payment%20via%20QR.%20Please%20find%20my%20screenshot%20attached." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
           💬 {{ translationService.text('WhatsApp Screenshot (+91 97864 43258)', 'வாட்ஸ்அப்பில் ஸ்கிரீன்ஷாட் அனுப்ப (+91 97864 43258)') }}
         </a>
       </div>
@@ -263,7 +263,7 @@
           <div>
             <span class="strip-tag">{{ translationService.text('WHATSAPP 24/7', 'வாட்ஸ்அப் 24/7') }}</span>
             <h4>{{ translationService.text('Fast Chat Assistance', 'விரைவு வாட்ஸ்அப் உதவி') }}</h4>
-            <a href="https://wa.me/919786443258" target="_blank" class="strip-whatsapp-link">
+            <a href="https://wa.me/919786443258" target="_blank" rel="noopener noreferrer" class="strip-whatsapp-link">
               {{ translationService.text('Chat with Tour Manager →', 'டூர் மேனேஜரிடம் பேச →') }}
             </a>
           </div>

@@ -51,7 +51,7 @@ export class BookingComponent {
       tamilPriceTag: '₹250 / நபர் (பஸ்) | ₹1,300 (கார்)',
       spotsCount: '14 Sightseeing Spots',
       tamilSpotsCount: '14 சுற்றுலா இடங்கள்',
-      image: 'https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=700&q=80',
+      image: 'assets/images/kodaikanal/kodaikanal-coakers-walk.webp',
       desc: 'Covering Coakers Walk, Vaigai Dam View, Upper Lake View, Guna Cave, Pillar Rock, Pine Forest, and Kodai Lake Boating.',
       tamilDesc: 'கோக்கர்ஸ் வாக், வைகை அணை காட்சி, குணா குகை, தூண் பாறை, பைன் காடு மற்றும் கொடை ஏரி படகு சவாரி உள்ளிட்டவை.'
     },
@@ -69,7 +69,7 @@ export class BookingComponent {
       tamilPriceTag: '₹250 / நபர் (பஸ்) | ₹1,500 (கார்)',
       spotsCount: '9 Eco Spots (Permit)',
       tamilSpotsCount: '9 பாதுகாக்கப்பட்ட வன இடங்கள்',
-      image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=700&q=80',
+      image: 'assets/images/kodaikanal/kodaikanal-berijam-lake.webp',
       desc: 'Exclusive deep Shola forest circuit: Moier Point, Silent Valley View, Caps Fly, Mathikettan Solai & Berijam Lake.',
       tamilDesc: 'மோயர் பாயிண்ட், அமைதி பள்ளத்தாக்கு, தொப்பி பறக்கும் இடம், மதிக்கெட்டான் சோலை மற்றும் அமைதியான பெரிஜம் ஏரி.'
     },
@@ -87,7 +87,7 @@ export class BookingComponent {
       tamilPriceTag: '₹300 / நபர் (பஸ்) | ₹1,700 (கார்)',
       spotsCount: '14 Scenic Spots',
       tamilSpotsCount: '14 அழகிய இடங்கள்',
-      image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80',
+      image: 'assets/images/kodaikanal/kodaikanal-poombarai-village.webp',
       desc: '3,000-year-old Kuzhandhai Velappar temple, terraced garlic farms, shooting point, sheep farm & Mannavanur Lake.',
       tamilDesc: '3000 வருட பழமையான குழந்தை வேலப்பர் கோவில், படிக்கட்டு விவசாய பூண்டு நிலங்கள், செம்மறி ஆட்டுப் பண்ணை & ஏரி.'
     },
@@ -105,7 +105,7 @@ export class BookingComponent {
       tamilPriceTag: '₹8,999 முதல் / தம்பதியினர்',
       spotsCount: '19 Romantic Spots + Suite',
       tamilSpotsCount: '19 காதல் இடங்கள் + அறை',
-      image: 'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=700&q=80',
+      image: 'assets/images/kodaikanal/kodaikanal-lake-honeymoon.webp',
       desc: 'Honeymoon suite room, flower bed decoration, fruit basket, candlelight dinner, Shikara boat & private sanitized cab.',
       tamilDesc: 'ஹனிமூன் சூட் அறை, பூ அலங்காரம், பழக்கூடை, மெழுகுவர்த்தி இரவு உணவு, ஷிகாரா படகு மற்றும் பிரத்யேக கார்.'
     },
@@ -123,7 +123,7 @@ export class BookingComponent {
       tamilPriceTag: '₹250 / நபர் (பஸ்) | ₹1,200 (கார்)',
       spotsCount: '6 Relaxing Spots',
       tamilSpotsCount: '6 மன அமைதி பூங்காக்கள்',
-      image: 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=700&q=80',
+      image: 'assets/images/kodaikanal/kodaikanal-bryant-park.webp',
       desc: 'Kurinji Andavar Temple, Palani Viewpoint, Chettiar Park, City View, Jain Temple and tranquil gardens.',
       tamilDesc: 'குறிஞ்சி ஆண்டவர் கோவில், பழனி பார்வை முனை, செட்டியார் பூங்கா, கொடை நகரம் காட்சி மற்றும் சமணர் கோவில்.'
     },
@@ -141,7 +141,7 @@ export class BookingComponent {
       tamilPriceTag: '₹4,999 முதல் / நபர்',
       spotsCount: '19 Pilgrimage Spots',
       tamilSpotsCount: '19 புனித ஆன்மீக தலங்கள்',
-      image: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=700&q=80',
+      image: 'assets/images/kodaikanal/madurai-meenakshi-temple.webp',
       desc: 'Madurai Meenakshi Amman Temple, Pamban Sea Bridge, Rameshwaram Ramanathaswamy & Kanyakumari Triveni Sangam.',
       tamilDesc: 'மதுரை மீனாட்சி அம்மன் கோவில், பாம்பன் பாலம், ராமேஸ்வரம் ராமநாதசுவாமி மற்றும் கன்னியாகுமரி முக்கடல் சங்கமம்.'
     },
@@ -159,7 +159,7 @@ export class BookingComponent {
       tamilPriceTag: '₹6,499 முதல் / நபர்',
       spotsCount: '26+ Scenic Destinations',
       tamilSpotsCount: '26+ முக்கிய மலைப்பகுதி இடங்கள்',
-      image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=80',
+      image: 'assets/images/kodaikanal/ooty-nilgiris-hills.webp',
       desc: 'Explore Kodaikanal, Ooty Lake, Botanical Garden, Doddabetta, Coonoor Sim’s Park, Mysore Palace & Bangalore.',
       tamilDesc: 'கொடைக்கானல், ஊட்டி தாவரவியல் பூங்கா, தொட்டபெட்டா, குன்னூர் சிம்ஸ் பார்க், மைசூர் அரண்மனை & பெங்களூர்.'
     },
@@ -177,7 +177,7 @@ export class BookingComponent {
       tamilPriceTag: '₹7,999 முதல் / நபர்',
       spotsCount: 'Munnar, Thekkady & Houseboat',
       tamilSpotsCount: 'மூணார், தேக்கடி & படகு வீடு',
-      image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=700&q=80',
+      image: 'assets/images/kodaikanal/kerala-munnar-tea.webp',
       desc: 'Munnar tea estates, Mattupetty dam, Periyar boat safari, Alleppey backwaters luxury houseboat & Kochi drop.',
       tamilDesc: 'மூணார் தேயிலை தோட்டங்கள், மாட்டுப்பட்டி அணை, பெரியார் படகு சவாரி மற்றும் ஆலப்புழா உப்பங்கழி படகு வீடு.'
     }
@@ -190,7 +190,7 @@ export class BookingComponent {
       desc: 'A star-shaped man-made lake, perfect for boating, cycling, or just relaxing by the scenic surroundings. The lake is the heart of Kodaikanal and a favorite spot for families and couples alike.',
       tamilDesc: 'படகு சவாரி, சைக்கிள் ஓட்டுதல் மற்றும் அமைதியான இயற்கை அழகை ரசிக்க ஏற்ற நட்சத்திர வடிவ அழகிய ஏரி. குடும்பத்தினர் மற்றும் ஜோடிகளின் விருப்பமான இடம்.',
       icon: '🛶',
-      image: 'https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=600&q=80'
+      image: 'assets/images/kodaikanal/kodaikanal-lake.webp'
     },
     {
       name: "Coaker's Walk",
@@ -198,7 +198,7 @@ export class BookingComponent {
       desc: 'A picturesque pathway on the edge of steep cliffs offering panoramic views of the valleys and surrounding mountains. On clear days, you might even spot a rare "Brocken Spectre" phenomenon.',
       tamilDesc: 'செங்குத்தான மலை முகடுகளின் விளிம்பில் அமைந்திருக்கும் அழகிய நடைபாதை. பள்ளத்தாக்கு மற்றும் மேகங்களின் காட்சிகளை வழங்குகிறது.',
       icon: '🚶',
-      image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80'
+      image: 'assets/images/kodaikanal/kodaikanal-coakers-walk.webp'
     },
     {
       name: 'Pillar Rocks',
@@ -206,7 +206,7 @@ export class BookingComponent {
       desc: 'These three giant rock pillars standing majestically amidst mist and greenery are a stunning sight. It\'s a great spot for photography and a peaceful retreat for nature lovers.',
       tamilDesc: 'மூடுபனி மற்றும் பசுமைக்கு மத்தியில் கம்பீரமாக நிற்கும் மூன்று பிரம்மாண்ட பாறை தூண்கள். புகைப்பட கலைஞர்களின் விருப்பமான இடம்.',
       icon: '🪨',
-      image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80'
+      image: 'assets/images/kodaikanal/kodaikanal-pillar-rocks.webp'
     },
     {
       name: 'Bryant Park',
@@ -214,7 +214,7 @@ export class BookingComponent {
       desc: 'A beautifully landscaped botanical garden near the lake, featuring vibrant flowers, exotic plants, and a glasshouse. It\'s an ideal place for a relaxing stroll or a family picnic.',
       tamilDesc: 'ஏரியின் அருகில் அமைந்துள்ள கண்கவர் தாவரவியல் பூங்கா, வண்ண மலர்கள் மற்றும் கண்ணாடி மாளிகையுடன் குடும்ப சுற்றுலாவுக்கு ஏற்ற இடம்.',
       icon: '🌸',
-      image: 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=600&q=80'
+      image: 'assets/images/kodaikanal/kodaikanal-bryant-park.webp'
     },
     {
       name: "Dolphin's Nose",
@@ -222,7 +222,7 @@ export class BookingComponent {
       desc: 'A popular trekking destination offering breathtaking views of the valley. The cliff resembles a dolphin\'s nose, making it a unique and adventurous spot.',
       tamilDesc: 'டால்பின் மூக்கு வடிவ பாறை முகடு, ஆழமான பள்ளத்தாக்கின் சிலிர்ப்பூட்டும் காட்சிகளை வழங்கும் சாகச மலையேற்ற தளம்.',
       icon: '🐬',
-      image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=600&q=80'
+      image: 'assets/images/kodaikanal/kodaikanal-dolphins-nose.webp'
     },
     {
       name: 'Berijam Lake',
@@ -230,7 +230,7 @@ export class BookingComponent {
       desc: 'Located in a pristine forest reserve, this serene lake is perfect for nature enthusiasts. It\'s accessible with special permits and offers opportunities for birdwatching and photography.',
       tamilDesc: 'சோலைக்காடுகளின் மையத்தில் அமைந்துள்ள அமைதியான பாதுகாக்கப்பட்ட ஏரி. வனத்துறை அனுமதி மூலம் மட்டுமே செல்ல முடியும்.',
       icon: '🌲',
-      image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=600&q=80'
+      image: 'assets/images/kodaikanal/kodaikanal-berijam-lake.webp'
     },
     {
       name: 'Silver Cascade Falls',
@@ -238,7 +238,7 @@ export class BookingComponent {
       desc: 'This 180-ft tall waterfall is a refreshing stop on the way to Kodaikanal, offering stunning views and a chance to capture nature\'s beauty.',
       tamilDesc: 'கொடைக்கானல் செல்லும் வழியில் அமைந்துள்ள 180 அடி உயர இயற்கை நீர்வீழ்ச்சி. பயணிகளுக்கு ஒரு புத்துணர்ச்சியூட்டும் நிறுத்தம்.',
       icon: '💧',
-      image: 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=600&q=80'
+      image: 'assets/images/kodaikanal/kodaikanal-silver-cascade.webp'
     },
     {
       name: 'Green Valley View (Suicide Point)',
@@ -246,7 +246,7 @@ export class BookingComponent {
       desc: 'A mesmerizing viewpoint offering panoramic views of the deep valleys and surrounding greenery.',
       tamilDesc: 'ஆழமான பசுமை பள்ளத்தாக்குகள் மற்றும் வைகை அணையின் பரந்த காட்சிகளை வழங்கும் மிக பிரசித்தி பெற்ற பார்வை தளம்.',
       icon: '🏞',
-      image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80'
+      image: 'assets/images/kodaikanal/kodaikanal-green-valley.webp'
     }
   ];
 

@@ -1,40 +1,25 @@
-// Responsive helpers and breakpoints
-$bp-sm: 576px;
-$bp-md: 768px;
-$bp-lg: 1024px;
-$bp-xl: 1280px;
-
+// Intrinsic responsive layout helpers (pure CSS Grid, Flexbox, and clamp)
 .shell {
-  width: min(1440px, calc(100% - 40px));
+  width: min(100% - clamp(24px, 4vw, 48px), 1400px);
   margin-inline: auto;
-}
-
-@media (max-width: 640px) {
-  .shell {
-    width: min(100% - 28px, 1240px);
-  }
 }
 
 .grid-responsive-3 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: clamp(16px, 2.2vw, 28px);
 }
 
 .grid-responsive-4 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: clamp(16px, 2vw, 24px);
 }
 
-@media (max-width: 768px) {
-  .hide-on-mobile {
-    display: none !important;
-  }
-}
-
-@media (min-width: 769px) {
-  .hide-on-desktop {
-    display: none !important;
-  }
+.image-intrinsic {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
 }

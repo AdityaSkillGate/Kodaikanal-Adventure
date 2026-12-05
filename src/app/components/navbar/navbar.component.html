@@ -7,7 +7,7 @@
           <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
           <path d="M4.14 15h15.72"/>
         </svg> -->
-        <img src="assets/images/kodaikanallogo.png" class="brand-logo-img" alt="Kodaikanal Adventure Tours">
+        <img src="assets/images/kodaikanal/kodaikanallogo.webp" class="brand-logo-img" width="48" height="40" alt="Kodaikanal Adventure Tours">
       <!-- </div> -->
       <div class="brand-text">
         <span class="brand-name">{{ translationService.text('KODAIKANAL', 'கொடைக்கானல்') }}</span>
@@ -16,6 +16,7 @@
     </a>
 
     <!-- Desktop Nav Links -->
+    @if (!isCompactNav()) {
     <nav class="desktop-nav">
       <!-- Home -->
       <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">
@@ -32,6 +33,8 @@
           routerLinkActive="active" 
           class="nav-link dropdown-toggle" 
           [class.active]="activeDropdown() === 'tours'"
+          (mouseenter)="setDropdown('tours')"
+          (focus)="setDropdown('tours')"
           (click)="closeDropdown()">
           {{ translationService.t('nav.tourPackages') }}
           <svg viewBox="0 0 24 24" class="chevron" fill="none" stroke="currentColor" stroke-width="2">
@@ -112,7 +115,7 @@
               <!-- Featured Preview Card -->
               <div class="mega-preview">
                 <div class="preview-card">
-                  <img src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=400&q=80" alt="Berijam Forest" />
+                  <img src="assets/images/kodaikanal/kodaikanal-berijam-lake.webp" alt="Berijam Lake Kodaikanal Forest Tour" loading="lazy" />
                   <div class="preview-overlay">
                     <span class="preview-tag">{{ translationService.text('FOREST PERMIT', 'வனத்துறை அனுமதி') }}</span>
                     <h4>{{ translationService.text('Berijam Lake Safari', 'பெரிஜம் ஏரி சவாரி') }}</h4>
@@ -141,6 +144,8 @@
           routerLinkActive="active" 
           class="nav-link dropdown-toggle" 
           [class.active]="activeDropdown() === 'hotels'"
+          (mouseenter)="setDropdown('hotels')"
+          (focus)="setDropdown('hotels')"
           (click)="closeDropdown()">
           {{ translationService.t('nav.hotels') }}
           <svg viewBox="0 0 24 24" class="chevron" fill="none" stroke="currentColor" stroke-width="2">
@@ -195,6 +200,8 @@
           routerLinkActive="active" 
           class="nav-link dropdown-toggle" 
           [class.active]="activeDropdown() === 'taxi'"
+          (mouseenter)="setDropdown('taxi')"
+          (focus)="setDropdown('taxi')"
           (click)="closeDropdown()">
           {{ translationService.t('nav.carTaxi') }}
           <svg viewBox="0 0 24 24" class="chevron" fill="none" stroke="currentColor" stroke-width="2">
@@ -249,6 +256,8 @@
           routerLinkActive="active" 
           class="nav-link dropdown-toggle" 
           [class.active]="activeDropdown() === 'booking'"
+          (mouseenter)="setDropdown('booking')"
+          (focus)="setDropdown('booking')"
           (click)="closeDropdown()">
           {{ translationService.t('nav.booking') }}
           <svg viewBox="0 0 24 24" class="chevron" fill="none" stroke="currentColor" stroke-width="2">
@@ -299,6 +308,7 @@
         {{ translationService.t('nav.map') }}
       </a>
     </nav>
+    }
 
     <!-- Right Utility Area: Language Switcher + Hamburger -->
     <div class="nav-actions">
@@ -310,11 +320,13 @@
       </button>
 
       <!-- Mobile Hamburger Button -->
-      <button class="hamburger-btn" (click)="toggleMobileMenu()" aria-label="Toggle Navigation">
+      @if (isCompactNav()) {
+      <button class="hamburger-btn" (click)="toggleMobileMenu()" aria-label="Toggle Navigation" [attr.aria-expanded]="isMobileMenuOpen()">
         <span class="bar" [class.open]="isMobileMenuOpen()"></span>
         <span class="bar" [class.open]="isMobileMenuOpen()"></span>
         <span class="bar" [class.open]="isMobileMenuOpen()"></span>
       </button>
+      }
     </div>
   </div>
 
@@ -324,7 +336,7 @@
     <div class="mobile-drawer animate-slide-in">
       <div class="drawer-header">
         <div class="drawer-brand">
-          <img src="assets/images/kodaikanallogo.png" class="brand-logo-img" alt="Kodaikanal Adventure Tours">
+          <img src="assets/images/kodaikanal/kodaikanallogo.webp" class="brand-logo-img" width="48" height="40" alt="Kodaikanal Adventure Tours">
           <div class="brand-text">
             <span class="brand-name">{{ translationService.text('KODAIKANAL', 'கொடைக்கானல்') }}</span>
             <span class="brand-tag">{{ translationService.text('ADVENTURE TOURS', 'அட்வென்ச்சர் டூர்ஸ்') }}</span>
@@ -432,7 +444,7 @@
           <button class="btn btn-primary" style="width:100%" (click)="chatbotService.toggleChat(); closeMobileMenu()">
             💬 {{ translationService.text('Ask Kodai Guide AI', 'AI வழிகாட்டியிடம் கேட்க') }}
           </button>
-          <a href="https://wa.me/919786443258" target="_blank" class="btn btn-whatsapp" style="width:100%; margin-top:10px;">
+          <a href="https://wa.me/919786443258" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width:100%; margin-top:10px;">
             {{ translationService.text('WhatsApp Enquiry', 'வாட்ஸ்அப் உதவி') }}
           </a>
         </div>

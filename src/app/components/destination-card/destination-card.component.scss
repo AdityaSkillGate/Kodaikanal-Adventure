@@ -2,7 +2,9 @@
   border-radius: var(--radius);
   overflow: hidden;
   position: relative;
-  height: 380px;
+  min-height: clamp(320px, 36vw, 390px);
+  aspect-ratio: 4 / 3;
+  width: 100%;
   box-shadow: var(--shadow);
 }
 

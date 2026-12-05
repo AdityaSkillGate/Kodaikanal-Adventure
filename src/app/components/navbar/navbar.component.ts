@@ -20,6 +20,7 @@ export class NavbarComponent {
   isScrolled = signal<boolean>(false);
   isMobileMenuOpen = signal<boolean>(false);
   activeDropdown = signal<string | null>(null);
+  isCompactNav = signal<boolean>(typeof window !== 'undefined' ? window.innerWidth <= 1080 : false);
 
   private closeTimer: any = null;
 
@@ -27,6 +28,17 @@ export class NavbarComponent {
   onWindowScroll() {
     if (typeof window !== 'undefined') {
       this.isScrolled.set(window.scrollY > 30);
+    }
+  }
+
+  @HostListener('window:resize')
+  onWindowResize() {
+    if (typeof window !== 'undefined') {
+      const compact = window.innerWidth <= 1080;
+      this.isCompactNav.set(compact);
+      if (!compact && this.isMobileMenuOpen()) {
+        this.isMobileMenuOpen.set(false);
+      }
     }
   }
 

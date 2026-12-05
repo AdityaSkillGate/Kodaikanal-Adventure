@@ -49,7 +49,7 @@ export class HomeComponent {
     {
       name: 'Karthik & Sneha',
       location: 'Chennai',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+      avatar: 'assets/images/kodaikanal/reviewer-1.webp',
       rating: 5,
       text: 'Our honeymoon in Kodaikanal was unforgettable! The private Shikara boat ride on the misty lake and the candle-lit dinner arranged by Kodaikanal Adventure Tours exceeded our expectations. Driver Murugan anna was so humble and took amazing candid photos!',
       tamilText: 'எங்கள் தேனிலவு சுற்றுலா மிக அற்புதமாக அமைந்தது! பிரத்யேக ஷிகாரா படகு சவாரி மற்றும் டிரைவர் முருகன் அண்ணாவின் கனிவான உபசரிப்பு அருமை. மிகவும் பரிந்துரைக்கிறேன்!',
@@ -59,7 +59,7 @@ export class HomeComponent {
     {
       name: 'Dr. Anand Kumar & Family',
       location: 'Bengaluru',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+      avatar: 'assets/images/kodaikanal/reviewer-2.webp',
       rating: 5,
       text: 'Visited Poombarai and Mannavanur with our parents and two kids. Clean Innova cab, zero rash driving on the steep ghat hairpin bends, and seamless forest department passes for Berijam. The AI assistant on their website helped us pick the exact package we needed!',
       tamilText: 'குடும்பத்துடன் பூம்பாறை மற்றும் மன்னவனூர் சென்றோம். சுத்தமான இன்னோவா கார் மற்றும் பாதுகாப்பான மலைப்பாதை டிரைவிங். அருமையான அனுபவம்!',
@@ -69,7 +69,7 @@ export class HomeComponent {
     {
       name: 'Pooja Menon & Friends',
       location: 'Kochi',
-      avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80',
+      avatar: 'assets/images/kodaikanal/reviewer-3.webp',
       rating: 5,
       text: 'The wilderness ridge tent camping at 7,200 feet was mindblowing! Hot barbecue around the crackling campfire under clear starlit skies, followed by a sunrise trek to Perumal peak. Unmatched mountain hospitality!',
       tamilText: '7,200 அடி உயரத்தில் கூடார கேம்பிங் அனுபவம் வேற லெவல்! நள்ளிரவு கேம்ப்பயர், பார்பிக்யூ மற்றும் சூரிய உதய ட்ரெக் மறக்கவே முடியாது.',
@@ -81,32 +81,32 @@ export class HomeComponent {
   // Photo Wall Gallery items
   galleryItems = signal([
     {
-      image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80',
+      image: 'assets/images/kodaikanal/kodaikanal-pillar-rocks.webp',
       tag: '#KodaiAdventure',
       caption: 'Mist roll-in at Pillar Rocks'
     },
     {
-      image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=600&q=80',
+      image: 'assets/images/kodaikanal/kodaikanal-pine-forest.webp',
       tag: '#PineForestTrails',
       caption: 'Sunbeams through tall pines'
     },
     {
-      image: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&q=80',
+      image: 'assets/images/kodaikanal/kodaikanal-tent-ridge.webp',
       tag: '#RidgeCamping',
       caption: 'Stargazing campsite at Poombarai'
     },
     {
-      image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80',
+      image: 'assets/images/kodaikanal/kodaikanal-poombarai-village.webp',
       tag: '#PoombaraiStepFarms',
       caption: 'Vibrant emerald terraces'
     },
     {
-      image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=80',
+      image: 'assets/images/kodaikanal/kodaikanal-jeep-safari.webp',
       tag: '#JeepSafari',
       caption: '4x4 Offroad to Silent Valley'
     },
     {
-      image: 'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=600&q=80',
+      image: 'assets/images/kodaikanal/kodaikanal-mannavanur-lake.webp',
       tag: '#MannavanurLake',
       caption: 'Coracle ride in calm sheep valley'
     }

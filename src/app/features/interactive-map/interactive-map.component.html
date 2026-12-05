@@ -106,7 +106,7 @@
             <a routerLink="/car-taxi" class="btn btn-gold btn-block">
               {{ translationService.text('Book Cab to ', 'டாக்சி புக் செய்ய: ') }}{{ translationService.isTamil() && spot.tamilName ? spot.tamilName : spot.name }}
             </a>
-            <a [href]="'https://wa.me/919488212345?text=Hi%20Kodai%20Adventure%20Tours,%20I%20want%20to%20visit%20' + spot.name" target="_blank" class="btn btn-whatsapp btn-block">
+            <a [href]="'https://wa.me/919488212345?text=Hi%20Kodai%20Adventure%20Tours,%20I%20want%20to%20visit%20' + spot.name" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-block">
               <span>💬 {{ translationService.text('Enquire on WhatsApp', 'வாட்ஸ்அப் உதவி') }}</span>
             </a>
           </div>

@@ -4,7 +4,7 @@
 
 .page-hero {
   background: linear-gradient(135deg, #12372a 0%, #1f4e3c 50%, #0a1f18 100%);
-  padding: 140px 0 70px;
+  padding: clamp(108px, 14vw, 140px) 0 clamp(44px, 7vw, 70px);
   color: #ffffff;
   text-align: center;
   position: relative;
@@ -157,7 +157,8 @@
 
 .act-media {
   position: relative;
-  height: 230px;
+  aspect-ratio: 16 / 10;
+  width: 100%;
 
   img {
     width: 100%;
@@ -318,7 +319,7 @@
 
 .safety-card {
   background: #ffffff;
-  padding: 36px;
+  padding: clamp(22px, 4vw, 36px);
   border-radius: var(--radius);
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
@@ -391,7 +392,7 @@
 .cta-banner {
   background: linear-gradient(135deg, #12372a 0%, #285d49 100%);
   border-radius: var(--radius);
-  padding: 50px 36px;
+  padding: clamp(28px, 5vw, 50px) clamp(18px, 4vw, 36px);
   color: #ffffff;
   text-align: center;
   position: relative;
@@ -445,19 +446,5 @@
     justify-content: center;
     flex-wrap: wrap;
     gap: 16px;
-  }
-}
-
-@media (max-width: 768px) {
-  .page-hero {
-    padding: 120px 0 50px;
-  }
-
-  .safety-card {
-    padding: 24px;
-  }
-
-  .cta-banner {
-    padding: 36px 20px;
   }
 }

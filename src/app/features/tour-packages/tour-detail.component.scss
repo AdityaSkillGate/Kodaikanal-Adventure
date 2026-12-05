@@ -4,10 +4,10 @@
 
 .detail-hero {
   position: relative;
-  height: 440px;
+  min-height: clamp(320px, 42vw, 440px);
   display: flex;
   align-items: flex-end;
-  padding-bottom: 50px;
+  padding: clamp(100px, 14vw, 140px) 0 clamp(32px, 5vw, 50px);
   color: #ffffff;
   overflow: hidden;
 
@@ -78,16 +78,21 @@
 
 /* Detail Grid */
 .detail-grid {
-  display: grid;
-  grid-template-columns: 1.8fr 1fr;
-  gap: 36px;
-  margin-top: -30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(20px, 3vw, 36px);
+  margin-top: clamp(-30px, -2vw, 12px);
   position: relative;
   z-index: 10;
 
-  @media (max-width: 960px) {
-    grid-template-columns: 1fr;
-    margin-top: 24px;
+  .detail-main-content {
+    flex: 1.8 1 min(100%, 480px);
+    min-width: 0;
+  }
+
+  .booking-sidebar {
+    flex: 1 1 min(100%, 300px);
+    min-width: 0;
   }
 }
 
@@ -95,7 +100,7 @@
   background: #ffffff;
   border-radius: var(--radius);
   border: 1px solid var(--line);
-  padding: 32px;
+  padding: clamp(20px, 3.5vw, 32px);
   margin-bottom: 24px;
   box-shadow: var(--shadow-sm);
 
@@ -122,12 +127,8 @@
 
 .highlights-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 12px;
-
-  @media (max-width: 600px) {
-    grid-template-columns: 1fr;
-  }
 
   .hl-box {
     display: flex;
@@ -229,13 +230,9 @@
 /* Places to Visit Grid */
 .places-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 10px;
   margin-top: 14px;
-
-  @media (max-width: 600px) {
-    grid-template-columns: 1fr;
-  }
 }
 
 .place-chip {
@@ -278,12 +275,8 @@
 /* Inclusions & Exclusions */
 .inc-exc-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-
-  @media (max-width: 600px) {
-    grid-template-columns: 1fr;
-  }
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: clamp(16px, 2.5vw, 24px);
 
   .inc-head {
     display: flex;

@@ -285,7 +285,7 @@ export class TaxiBookingComponent {
       tamilType: 'செடான் (ஏசி & சொகுசு)',
       seats: '4+1 Passengers',
       tamilSeats: '4+1 பயணிகள்',
-      image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=600&q=80',
+      image: 'assets/images/taxi/taxi-fleet-2.jpg',
       tag: 'BEST FOR SMALL FAMILIES',
       tamilTag: 'குடும்பங்களுக்கு ஏற்றது',
       rates: [
@@ -305,7 +305,7 @@ export class TaxiBookingComponent {
       tamilType: 'பிரீமியம் எஸ்யூவி (ஏசி & சொகுசு)',
       seats: '7+1 Passengers',
       tamilSeats: '7+1 பயணிகள்',
-      image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80',
+      image: 'assets/images/taxi/taxi-fleet-1.jpg',
       tag: 'FAMILY & HILL SPECIAL',
       tamilTag: 'ஹில் ஸ்பெஷல் சொகுசு',
       rates: [
@@ -325,7 +325,7 @@ export class TaxiBookingComponent {
       tamilType: 'குழு சுற்றுலா சொகுசு வாகனம்',
       seats: '12-14 Passengers',
       tamilSeats: '12-14 பயணிகள்',
-      image: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=600&q=80',
+      image: 'assets/images/taxi/tempo.png',
       tag: 'BIG GROUPS & FRIENDS',
       tamilTag: 'குழு & நண்பர்கள் சுற்றுலா',
       rates: [
@@ -345,7 +345,7 @@ export class TaxiBookingComponent {
       tamilType: 'சிக்கன ஹேட்ச்பேக் கார்',
       seats: '4+1 Passengers',
       tamilSeats: '4+1 பயணிகள்',
-      image: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=600&q=80',
+      image: 'assets/images/taxi/taxi-fleet-3.jpg',
       tag: 'BUDGET FRIENDLY',
       tamilTag: 'குறைந்த பட்ஜெட்',
       rates: [
