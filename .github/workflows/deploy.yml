@@ -20,14 +20,21 @@ jobs:
           node-version: '22'
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
       - name: Build Angular app
         run: npx ng build --base-href=/
+
+      - name: Find build folder
+        id: find-dir
+        run: |
+          BUILD_DIR=$(find dist -name "index.html" -printf "%h\n" | head -n 1)
+          echo "Found build folder: $BUILD_DIR"
+          echo "dir=$BUILD_DIR" >> $GITHUB_OUTPUT
 
       - name: Deploy to gh-pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
-          folder: dist/Kodaikanal-Adventure/browser
+          folder: ${{ steps.find-dir.outputs.dir }}
           cname: kodaitrip.in
