@@ -1,0 +1,63 @@
+{
+  "nav": {
+    "home": "Home",
+    "tourPackages": "Tour Packages",
+    "adventure": "Adventure Activities",
+    "hotels": "Hotels",
+    "tentStay": "Tent Stay",
+    "carTaxi": "Car/Taxi",
+    "booking": "Book Now",
+    "contact": "Contact",
+    "dashboard": "Live Explorer",
+    "planner": "AI Planner",
+    "map": "Interactive Map"
+  },
+  "hero": {
+    "welcome": "Welcome To",
+    "title": "Kodaikanal Adventure Tours",
+    "tagline": "Explore Hidden Trails, Scenic Landscapes, Unforgettable Adventures",
+    "subtitle": "Immerse yourself in misty pine forests, emerald valleys, thrilling jeep safaris, and starlit tent camps in the Princess of Hill Stations.",
+    "exploreTours": "Explore Tours",
+    "bookNow": "Book Now",
+    "aiAssistant": "Ask Kodai Guide AI"
+  },
+  "packages": {
+    "title": "Signature Tour Packages",
+    "subtitle": "Curated sightseeing and offbeat excursions designed by local mountain experts with verified private cabs and zero rush.",
+    "viewDetails": "View Details",
+    "bookTour": "Book Package",
+    "duration": "Duration",
+    "startingFrom": "Starting from"
+  },
+  "adventure": {
+    "title": "Adventure & Nature Expeditions",
+    "subtitle": "Feel the thrill of the Western Ghats with certified guides, safe gear, and unforgettable vantage points.",
+    "difficulty": "Difficulty",
+    "joinAdventure": "Reserve Slot"
+  },
+  "dashboard": {
+    "title": "Kodaikanal Live Explorer Hub",
+    "subtitle": "Real-time telemetry, weather conditions, crowd meters, and tour availability updated every 15 minutes.",
+    "currentWeather": "Current Mountain Weather",
+    "crowdMeter": "Live Tourist Crowd Status",
+    "sunTimes": "Sunrise & Sunset Golden Hour",
+    "tourAvailability": "Today's Tour Availability"
+  },
+  "taxi": {
+    "title": "Sightseeing Cabs & Outstation Tariffs",
+    "subtitle": "Transparent, fixed fares with verified mountain drivers. No hidden charges or toll surprises.",
+    "sedan": "Sedan (Dzire / Etios)",
+    "suv": "SUV (Ertiga / Innova)",
+    "tempo": "Tempo Traveller (12-18 Seater)",
+    "bookCab": "Book Cab"
+  },
+  "footer": {
+    "about": "Premier tourism, mountain adventure, and travel management company in Kodaikanal. Authorized local tour operator.",
+    "quickLinks": "Quick Links",
+    "contactInfo": "Direct Contact",
+    "address": "Laws Ghat Road, Near Coaker's Walk, Kodaikanal, Tamil Nadu - 624101",
+    "phone": "+91 9786443258/ +91 8838269450",
+    "email": "booking@kodaikanaladventuretours.com",
+    "copyright": "© 2026 Kodaikanal Adventure Tours. All Rights Reserved. Crafted with nature-inspired passion."
+  }
+}
